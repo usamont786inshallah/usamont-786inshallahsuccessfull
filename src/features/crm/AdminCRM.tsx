@@ -6,8 +6,8 @@ import {
   LayoutDashboard, Users, Building2, Briefcase, FileCheck, ShieldCheck, 
   Search, Plus, CheckCircle2, Clock, 
   ExternalLink, Edit3, Trash2, UserCheck, RefreshCw, Filter,
-  ArrowUpRight, ChevronRight, Phone, Mail, MapPin, Calendar, FileText,
-  AlertTriangle, Check, X, ShieldAlert, Award
+  ChevronRight, Mail, MapPin, Calendar, FileText,
+  Check, X, ShieldAlert, Award
 } from 'lucide-react';
 
 interface AdminCRMProps {

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Menu, X, ChevronDown, Briefcase, ArrowRight, Building2, 
-  GraduationCap, Stethoscope, Factory, Phone, CheckCircle2,
-  HeartHandshake, ChevronRight
+  Menu, X, ChevronDown, Briefcase, ArrowRight,
+  GraduationCap, Stethoscope, Factory
 } from 'lucide-react';
 
 interface HeaderNavProps {
