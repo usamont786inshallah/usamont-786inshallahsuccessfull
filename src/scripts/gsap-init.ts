@@ -111,27 +111,13 @@ export function initGsapAnimations() {
     const heroPhotoImg = document.querySelector<HTMLElement>('[data-gsap="hero-photo"] img');
     if (heroPhotoImg) {
       gsap.to(heroPhotoImg, {
-        yPercent: 10,
+        yPercent: 8,
         ease: 'none',
         scrollTrigger: {
           trigger: '[data-gsap="hero-photo"]',
           start: 'top bottom',
           end: 'bottom top',
           scrub: 1.2
-        }
-      });
-    }
-
-    const heroInsetCard = document.querySelector<HTMLElement>('[data-gsap="hero-card"]');
-    if (heroInsetCard) {
-      gsap.to(heroInsetCard, {
-        yPercent: -22,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroInsetCard,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.4
         }
       });
     }
