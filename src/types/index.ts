@@ -133,6 +133,8 @@ export interface StaffingRequestPosition {
   role_title: string;
   vacancies_needed: number;
   vacancies_filled: number;
+  credentials_required?: string;
+  hourly_budget?: string;
   notes?: string;
   created_at?: string;
 }
@@ -141,13 +143,19 @@ export interface StaffingRequest {
   id: string;
   lead_id?: string;
   organization_id?: string;
+  organization_name?: string;
   industry?: Industry;
   contact_name: string;
   email: string;
   phone: string;
   state: string;
   city: string;
+  site_zip_code?: string;
   expected_start_date?: string;
+  start_date?: string;
+  end_date?: string;
+  hours_per_week?: string;
+  hours_per_day?: string;
   contract_duration?: string;
   work_arrangement?: string;
   schedule_type?: string;

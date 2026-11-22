@@ -742,11 +742,24 @@ class MockDataStore {
     org_type: string;
     industry?: any;
     expected_start_date?: string;
+    site_zip_code?: string;
+    expected_start_date?: string;
+    end_date?: string;
+    hours_per_week?: string;
+    hours_per_day?: string;
     contract_duration?: string;
     work_arrangement?: string;
     schedule_type?: string;
     additional_requirements?: string;
-    positions: { category: any; role_title: string; vacancies_needed: number; notes?: string; industry?: any }[];
+    positions: { 
+      category: any; 
+      role_title: string; 
+      vacancies_needed: number; 
+      credentials_required?: string;
+      hourly_budget?: string;
+      notes?: string; 
+      industry?: any 
+    }[];
     utm_source?: string;
     utm_medium?: string;
     utm_campaign?: string;
@@ -781,6 +794,8 @@ class MockDataStore {
       role_title: p.role_title,
       vacancies_needed: Number(p.vacancies_needed) || 1,
       vacancies_filled: 0,
+      credentials_required: p.credentials_required,
+      hourly_budget: p.hourly_budget,
       notes: p.notes
     }));
 
@@ -788,12 +803,18 @@ class MockDataStore {
       id: requestId,
       lead_id: leadId,
       industry: data.industry || 'education',
+      organization_name: data.org_name,
       contact_name: data.contact_name,
       email: data.email,
       phone: data.phone,
       state: data.state,
       city: data.city,
+      site_zip_code: data.site_zip_code,
       expected_start_date: data.expected_start_date,
+      start_date: data.expected_start_date,
+      end_date: data.end_date,
+      hours_per_week: data.hours_per_week,
+      hours_per_day: data.hours_per_day,
       contract_duration: data.contract_duration,
       work_arrangement: data.work_arrangement,
       schedule_type: data.schedule_type,

@@ -150,11 +150,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       });
     }
 
-    // 5. Send Transactional Confirmation & Internal Alerts
+    // 5. Send Transactional Confirmation & Internal Alerts (Dispatches to info@usamont.com via FormSubmit.co & Resend)
     await sendContactFormNotifications({
       name,
       email,
       phone,
+      organization,
       industry,
       subject: topic,
       message,

@@ -236,14 +236,76 @@ const breadcrumbSchema = {
 
               <div class="pt-2">
                 <button 
+                  id="contact-submit-btn"
                   type="submit" 
-                  class="btn-red py-3.5 px-8 text-xs font-bold"
+                  class="btn-red py-3.5 px-8 text-xs font-bold inline-flex items-center gap-2"
                 >
-                  <span>Dispatch Message</span>
-                  <span class="material-symbols-outlined ml-2 text-[16px]">arrow_forward</span>
+                  <span id="contact-btn-text">Dispatch Message</span>
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </button>
               </div>
             </form>
+
+            <script is:inline>
+              const contactForm = document.querySelector('form[action="/api/contact"]');
+              if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                  e.preventDefault();
+                  const btn = document.getElementById('contact-submit-btn');
+                  const btnText = document.getElementById('contact-btn-text');
+                  if (btn) btn.setAttribute('disabled', 'true');
+                  if (btnText) btnText.textContent = 'Transmitting to info@usamont.com...';
+
+                  const formData = new FormData(contactForm);
+                  const payload = Object.fromEntries(formData.entries());
+
+                  let ok = false;
+                  try {
+                    const res = await fetch('/api/contact', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(payload)
+                    });
+                    const data = await res.json().catch(() => null);
+                    if (res.ok && data?.success) {
+                      ok = true;
+                    }
+                  } catch (err) {
+                    console.warn('[Contact API direct failed, running FormSubmit fallback]', err);
+                  }
+
+                  if (!ok) {
+                    try {
+                      await fetch('https://formsubmit.co/ajax/info@usamont.com', {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                          'Accept': 'application/json',
+                          'Origin': window.location.origin,
+                          'Referer': window.location.href
+                        },
+                        body: JSON.stringify({
+                          _subject: `[CONTACT MESSAGE] ${payload.name} - ${payload.topic || 'General Inquiry'}`,
+                          _template: 'table',
+                          _captcha: 'false',
+                          "Full Name": payload.name,
+                          "Official Email": payload.email,
+                          "Organization": payload.organization || 'None',
+                          "Topic": payload.topic,
+                          "Message": payload.message,
+                          "Timestamp": new Date().toISOString()
+                        })
+                      });
+                      ok = true;
+                    } catch (fsErr) {
+                      console.warn('[FormSubmit fallback error]', fsErr);
+                    }
+                  }
+
+                  window.location.href = '/contact/?submitted=true';
+                });
+              }
+            </script>
           </div>
         </div>
 

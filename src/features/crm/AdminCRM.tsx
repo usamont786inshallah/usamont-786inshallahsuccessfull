@@ -845,7 +845,7 @@ export default function AdminCRM({ initialData }: AdminCRMProps) {
                         {renderIndustryBadge(req.industry)}
                       </div>
                       <h3 className="font-bold text-sm text-[#012150]">
-                        {req.organization_name || req.contact_name} — {req.city ? `${req.city}, ` : ''}{req.state}
+                        {req.organization_name || req.contact_name} — {req.city ? `${req.city}, ` : ''}{req.state}{req.site_zip_code ? ` (Zip: ${req.site_zip_code})` : ''}
                       </h3>
                       <div className="text-xs text-slate-500 mt-0.5">
                         Contact: <strong className="text-slate-700">{req.contact_name}</strong> ({req.email} • {req.phone})
@@ -855,8 +855,13 @@ export default function AdminCRM({ initialData }: AdminCRMProps) {
                     <div className="text-right">
                       {renderStatusBadge(req.status)}
                       <div className="text-[11px] text-slate-500 mt-1">
-                        Target Start: <strong>{req.expected_start_date || 'Immediate'}</strong>
+                        Term: <strong>{req.expected_start_date || 'Immediate'}</strong> {req.end_date ? `to ${req.end_date}` : ''}
                       </div>
+                      {(req.hours_per_week || req.hours_per_day) && (
+                        <div className="text-[10px] text-slate-500">
+                          {req.hours_per_week} • {req.hours_per_day}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -875,6 +880,16 @@ export default function AdminCRM({ initialData }: AdminCRMProps) {
                           <div className="font-bold text-emerald-700 mt-1">
                             Needed: {pos.vacancies_needed} vacancy(ies)
                           </div>
+                          {pos.credentials_required && (
+                            <div className="text-[11px] text-slate-600 mt-1">
+                              <span className="font-semibold text-slate-700">License:</span> {pos.credentials_required}
+                            </div>
+                          )}
+                          {pos.hourly_budget && (
+                            <div className="text-[11px] text-emerald-800 font-semibold mt-0.5">
+                              <span>Budget:</span> {pos.hourly_budget}
+                            </div>
+                          )}
                           {pos.notes && (
                             <div className="text-[10px] text-slate-500 italic mt-1 border-t border-slate-100 pt-1">
                               "{pos.notes}"

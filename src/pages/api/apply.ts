@@ -272,13 +272,18 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    // Dispatch Email Notifications
+    // Dispatch Email Notifications (Dispatches to info@usamont.com via FormSubmit.co & Resend)
     await sendApplicationNotifications({
       candidate_name: full_name,
       email,
+      phone,
       job_title,
       reference_code,
-      industry
+      industry,
+      current_state,
+      licenses_held,
+      certifications_held,
+      years_of_experience
     });
 
     return new Response(JSON.stringify({
