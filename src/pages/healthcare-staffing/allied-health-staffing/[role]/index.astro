@@ -1,0 +1,13 @@
+---
+import { ALLIED_HEALTH_ROLES } from '@/data/roles';
+import RoleServicePageTemplate from '@/components/cards/RoleServicePageTemplate.astro';
+
+const { role } = Astro.params;
+const roleData = role ? ALLIED_HEALTH_ROLES[role] : undefined;
+
+if (!roleData) {
+  return Astro.redirect('/healthcare-staffing/allied-health-staffing/');
+}
+---
+
+<RoleServicePageTemplate role={roleData} />

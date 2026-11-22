@@ -1,0 +1,55 @@
+---
+import ServicePageTemplate from '@/components/cards/ServicePageTemplate.astro';
+import { PROFESSIONAL_CATEGORIES } from '@/lib/constants';
+
+const category = PROFESSIONAL_CATEGORIES.behavioral;
+
+const detailedRoles = [
+  {
+    title: 'Board-Certified Behavior Analysts (BCBA)',
+    desc: 'Execute Functional Behavior Assessments (FBAs), write positive Behavior Intervention Plans (BIPs), and coach campus teams in applied behavior analysis.',
+    credentials: 'BACB Board Certified Behavior Analyst + State Licensure'
+  },
+  {
+    title: 'Registered Behavior Technicians (RBT)',
+    desc: 'Deliver 1-on-1 behavioral interventions and collect objective daily data under the direct supervisory protocol of a BCBA.',
+    credentials: 'BACB Registered Behavior Technician (RBT) Credential'
+  },
+  {
+    title: 'School Social Workers (LCSW / MSW)',
+    desc: 'Provide Tier 2 and Tier 3 counseling, connect families with community resources, and coordinate campus mental health initiatives.',
+    credentials: 'State Pupil Personnel / Clinical Social Worker License'
+  },
+  {
+    title: 'Licensed Professional Counselors (LPC)',
+    desc: 'Support emotional wellbeing, trauma-informed coping strategies, and academic social emotional learning (SEL) competencies.',
+    credentials: 'State School Counselor or LPC License'
+  },
+  {
+    title: 'Behavior Intervention Specialists',
+    desc: 'Provide real-time de-escalation, sensory room guidance, and structured behavioral modeling in general and special education classrooms.',
+    credentials: 'Bachelor’s/Master’s in Psychology/SPED + Crisis Training'
+  },
+  {
+    title: 'Crisis De-escalation Coordinators',
+    desc: 'Train campus personnel on crisis response, non-violent physical crisis intervention (CPI/QBS), and post-incident debriefings.',
+    credentials: 'Certified Crisis Prevention Instructor'
+  }
+];
+
+const clinicalFocus = [
+  'Data-driven Functional Behavior Assessments (FBAs)',
+  'Multi-Tiered System of Supports (MTSS) integration',
+  'Crisis de-escalation without unnecessary disciplinary removal',
+  'Collaboration with IEP teams and mental health community agencies',
+  'Strict adherence to federal student privacy and ethical conduct standards'
+];
+---
+
+<ServicePageTemplate
+  category={category}
+  metaTitle="Behavioral & Mental Health Staffing for Schools — USAMont"
+  metaDescription="Contract BCBA, RBT, School Social Worker, and behavioral support staffing for US school districts and educational organizations."
+  detailedRoles={detailedRoles}
+  clinicalFocus={clinicalFocus}
+/>

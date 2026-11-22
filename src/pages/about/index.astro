@@ -1,0 +1,185 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_METADATA } from '@/lib/constants';
+import { ArrowRight, Check, Shield, Users, HeartHandshake, Building2, CheckCircle2 } from 'lucide-react';
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://usamont.com/about/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="About USAMont | Dedicated US Education Staffing & Clinical Workforce"
+  description="Learn about USAMont's mission to bridge education workforce shortages by connecting American school districts with vetted special education teachers and clinical therapists."
+  jsonLd={breadcrumbSchema}
+>
+  {/* =========================================================================
+      1. HERO SECTION — VIBRANT MISSION OPENING
+  ========================================================================== */}
+  <section class="py-12 md:py-20 border-b border-gray-100 bg-white relative overflow-hidden text-left">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#FDF2F2]/30 via-[#F0F4FA]/20 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          <span>About USAMont Education Staffing</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+          The People Behind <span class="text-[#012150]">Better American Education</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
+          Building stronger education teams by connecting American schools, charter networks, and cooperatives with dedicated, credentialed professionals who put students first.
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center gap-2">
+            <span>Request Staffing Support</span>
+            <ArrowRight class="w-4 h-4 ml-1" />
+          </a>
+          <a href="/jobs/" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-bold text-sm text-[#012150] bg-white hover:bg-gray-50 border border-gray-200 transition-all shadow-sm">
+            <span>Explore Career Opportunities</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* =========================================================================
+      2. MISSION & PERSPECTIVE
+  ========================================================================== */}
+  <section class="py-16 md:py-24 bg-white border-b border-gray-100 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block">Our Core Perspective</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-[#012150] font-bold leading-snug">
+            Education Staffing Demands Clinical Understanding, Not Automated Algorithms.
+          </h2>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
+            Every child deserves access to a qualified teacher, an empathetic speech or occupational therapist, and consistent classroom support. Yet across America, educational organizations continually confront staffing shortages that disrupt student progress and overwhelm administrative teams.
+          </p>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
+            USAMont was established to provide school districts with a dependable, responsive workforce partner. We believe staffing should be human-centered, grounded in rigorous credential review, and driven by an earnest commitment to educational outcomes.
+          </p>
+          <div class="pt-2 flex items-center gap-6 text-xs text-[#012150] font-semibold">
+            <span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-[#BC0605]" /> Primary-source credential audits</span>
+            <span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-[#2563EB]" /> Dedicated placement directors</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-3xl border-4 border-white shadow-2xl bg-white">
+            <img 
+              src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80" 
+              alt="Educator and student collaborative learning"
+              class="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* =========================================================================
+      3. CORE OPERATIONAL PRINCIPLES — 4 COLOURFUL PILLARS
+  ========================================================================== */}
+  <section class="py-16 md:py-24 bg-gray-50 border-b border-gray-100 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Our Operating Commitments</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#012150] font-bold">
+          The Principles That <span class="text-[#012150]">Guide Our Work</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        {/* Principle 1: Fresh Green */}
+        <div class="bg-white p-6 rounded-2xl border-2 border-[#FDF2F2] hover:border-[#BC0605] shadow-sm transition-all space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold">
+            <Building2 class="w-6 h-6" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#BC0605] block">Focus</span>
+          <h3 class="text-lg font-bold text-[#012150]">Education-Only Focus</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            We don't staff general corporate or industrial roles. 100% of our recruitment expertise is dedicated to US school district special education and therapy environments.
+          </p>
+        </div>
+
+        {/* Principle 2: Vibrant Blue */}
+        <div class="bg-white p-6 rounded-2xl border-2 border-[#F0F4FA] hover:border-[#2563EB] shadow-sm transition-all space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#F0F4FA] text-[#2563EB] flex items-center justify-center font-bold">
+            <Shield class="w-6 h-6" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] block">Standards</span>
+          <h3 class="text-lg font-bold text-[#012150]">Credentialing Rigor</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Zero shortcuts on student safety. Every placed candidate has primary-source state licensing verified and complete background clearance prior to campus entry.
+          </p>
+        </div>
+
+        {/* Principle 3: Coral */}
+        <div class="bg-white p-6 rounded-2xl border-2 border-[#FDF2F2] hover:border-[#BC0605] shadow-sm transition-all space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold">
+            <HeartHandshake class="w-6 h-6" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#BC0605] block">Ethics</span>
+          <h3 class="text-lg font-bold text-[#012150]">Transparent W-2 Model</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            We treat educators with professional respect through fair W-2 hourly rates, weekly direct deposits, and comprehensive benefits that foster classroom stability.
+          </p>
+        </div>
+
+        {/* Principle 4: Warm Yellow */}
+        <div class="bg-white p-6 rounded-2xl border-2 border-[#F0F4FA] hover:border-[#BC0605] shadow-sm transition-all space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#F0F4FA] text-[#012150] flex items-center justify-center font-bold">
+            <Users class="w-6 h-6" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">Partnership</span>
+          <h3 class="text-lg font-bold text-[#012150]">District Partnerships</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            We operate as an extension of your human resources department, offering honest timelines, clear billing, and responsive candidate coordination.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      4. ACTION BANNER — STRONG FOREST GREEN
+  ========================================================================== */}
+  <section class="py-16 sm:py-20 bg-[#012150] text-white text-center">
+    <div class="max-w-[900px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-[#FDF2F2] text-xs font-bold uppercase tracking-wider">
+        Partner with USAMont
+      </span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
+        Join Us in Elevating Education Staffing
+      </h2>
+      <p class="text-base text-white/90 max-w-xl mx-auto leading-relaxed">
+        Whether you are seeking staffing support for your district or looking for your next school-based assignment, our team is ready to help.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/request-staff/" class="btn-red py-4 px-8 text-sm font-bold shadow-lg">
+          Request Staffing Support
+        </a>
+        <a href="/careers/" class="px-7 py-4 rounded-xl border-2 border-white text-white font-bold text-sm hover:bg-white/10 transition-colors">
+          Explore Educator Careers
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

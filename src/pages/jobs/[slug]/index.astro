@@ -1,0 +1,311 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fetchJobBySlug, fetchPublishedJobs } from '@/lib/supabase';
+import { 
+  ArrowLeft, ArrowRight, MapPin, Clock, Calendar, DollarSign, 
+  Check, Shield, ChevronRight 
+} from 'lucide-react';
+import { SITE_METADATA } from '@/lib/constants';
+
+const { slug } = Astro.params;
+
+if (!slug) {
+  return Astro.redirect('/jobs/');
+}
+
+const job = await fetchJobBySlug(slug);
+
+if (!job || !job.is_active) {
+  return Astro.redirect('/jobs/');
+}
+
+// Fetch related jobs in same category or location
+const allJobs = await fetchPublishedJobs();
+const relatedJobs = allJobs
+  .filter(j => j.id !== job.id && (j.category === job.category || j.state === job.state))
+  .slice(0, 2);
+
+// Canonical URL
+const canonicalJobUrl = `${SITE_METADATA.domain}/jobs/${job.slug}/`;
+
+// Generate Google JobPosting Structured Data
+const jobPostingSchema: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  '@id': `${canonicalJobUrl}#jobposting`,
+  title: job.title,
+  description: job.description,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: SITE_METADATA.name,
+    value: job.id
+  },
+  datePosted: job.created_at || '2026-02-01T00:00:00Z',
+  validThrough: job.application_deadline ? `${job.application_deadline}T23:59:59Z` : '2026-12-31T23:59:59Z',
+  employmentType: 'FULL_TIME',
+  directApply: true,
+  hiringOrganization: {
+    '@type': 'Organization',
+    '@id': `${SITE_METADATA.domain}/#organization`,
+    name: SITE_METADATA.name,
+    sameAs: SITE_METADATA.domain,
+    logo: `${SITE_METADATA.domain}/images/logo.png`
+  },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: job.city || 'Regional Campus',
+      addressRegion: job.state || 'US',
+      addressCountry: 'US'
+    }
+  }
+};
+
+const jobBreadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_METADATA.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Open Assignments', item: `${SITE_METADATA.domain}/jobs/` },
+    { '@type': 'ListItem', position: 3, name: job.title, item: canonicalJobUrl }
+  ]
+};
+---
+
+<BaseLayout 
+  title={`${job.title} — ${job.location_display} | USAMont`}
+  description={job.description.slice(0, 155)}
+  canonical={canonicalJobUrl}
+  jsonLd={[jobPostingSchema, jobBreadcrumbSchema]}
+>
+  {/* Breadcrumbs */}
+  <div class="border-b border-[#E2DDD5] bg-surface py-3">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-left">
+      <nav class="flex items-center gap-2 text-xs text-text-muted" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-primary transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5 text-[#E2DDD5]" />
+        <a href="/jobs/" class="hover:text-primary transition-colors">Jobs</a>
+        <ChevronRight class="w-3.5 h-3.5 text-[#E2DDD5]" />
+        <span class="text-charcoal font-semibold truncate max-w-xs">{job.title}</span>
+      </nav>
+    </div>
+  </div>
+
+  {/* Header Hero Section */}
+  <section class="py-10 md:py-14 border-b border-[#E2DDD5] bg-surface text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-4xl space-y-3">
+        
+        <a href="/jobs/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-secondary mb-1">
+          <ArrowLeft class="w-3.5 h-3.5" />
+          <span>Back to All Openings</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded bg-surface-container border border-[#E2DDD5] text-primary font-bold text-[10px] uppercase">
+            {job.category.replace('_', ' ')}
+          </span>
+          <span class="px-2.5 py-0.5 rounded bg-white border border-[#E2DDD5] text-charcoal font-medium text-[10px]">
+            {job.employment_type}
+          </span>
+          {job.is_featured && (
+            <span class="px-2.5 py-0.5 rounded bg-secondary/15 text-secondary font-bold text-[10px] uppercase">
+              Priority Placement
+            </span>
+          )}
+        </div>
+
+        <h1 class="font-editorial text-3xl sm:text-4xl text-charcoal font-bold leading-tight">
+          {job.title}
+        </h1>
+
+        {/* Quick Highlights Bar */}
+        <div class="pt-2 flex flex-wrap gap-5 text-xs text-charcoal">
+          <div class="flex items-center gap-1.5">
+            <MapPin class="w-4 h-4 text-primary shrink-0" />
+            <span class="font-medium">{job.location_display}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <Clock class="w-4 h-4 text-primary shrink-0" />
+            <span>{job.schedule}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <Calendar class="w-4 h-4 text-primary shrink-0" />
+            <span>{job.contract_duration}</span>
+          </div>
+          {job.salary_range_display && (
+            <div class="flex items-center gap-1.5 font-bold text-secondary">
+              <DollarSign class="w-4 h-4 text-secondary shrink-0" />
+              <span>{job.salary_range_display}</span>
+            </div>
+          )}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* Main Content Layout */}
+  <section class="py-12 md:py-16 bg-white border-b border-[#E2DDD5]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 text-left">
+        
+        {/* Left Column: Role Details */}
+        <div class="lg:col-span-8 space-y-8">
+          
+          {/* Overview */}
+          <div class="space-y-3">
+            <h2 class="font-editorial text-2xl text-charcoal font-bold">Role Overview</h2>
+            <p class="text-sm sm:text-base text-text-muted font-normal leading-relaxed">
+              {job.description}
+            </p>
+          </div>
+
+          {/* Key Responsibilities */}
+          {job.responsibilities && job.responsibilities.length > 0 && (
+            <div class="space-y-3">
+              <h2 class="font-editorial text-2xl text-charcoal font-bold">Primary Responsibilities</h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed font-normal">
+                {job.responsibilities.map((resp) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check class="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>{resp}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Qualifications & Licensure */}
+          {job.requirements && job.requirements.length > 0 && (
+            <div class="space-y-3">
+              <h2 class="font-editorial text-2xl text-charcoal font-bold">Required Qualifications</h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed font-normal">
+                {job.requirements.map((req) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check class="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Certifications Required */}
+          {job.certifications_required && job.certifications_required.length > 0 && (
+            <div class="space-y-2.5 p-5 rounded-xl bg-surface border border-[#E2DDD5]">
+              <h3 class="meta-label text-primary">Mandatory State Licensure & Clearances</h3>
+              <div class="flex flex-wrap gap-2 pt-1">
+                {job.certifications_required.map((cert) => (
+                  <span class="px-2.5 py-1 rounded bg-white border border-[#E2DDD5] text-xs text-charcoal font-medium">
+                    {cert}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Benefits Offered */}
+          {job.benefits && job.benefits.length > 0 && (
+            <div class="space-y-3">
+              <h2 class="font-editorial text-2xl text-charcoal font-bold">Assignment Benefits</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-text-muted">
+                {job.benefits.map((benefit) => (
+                  <div class="p-3 rounded-lg bg-surface border border-[#E2DDD5] flex items-center gap-2">
+                    <Check class="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span class="font-medium text-charcoal">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Bottom Action Bar */}
+          <div class="p-6 rounded-xl border border-[#E2DDD5] bg-surface flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-text-muted">Ready to apply for this assignment?</div>
+              <div class="text-sm font-semibold text-charcoal">Applications reviewed within 2 business days.</div>
+            </div>
+            <a href={`/apply/${job.slug}/`} class="btn-primary text-xs py-2.5 px-6 font-semibold uppercase tracking-wider">
+              <span>Apply for This Position</span>
+              <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+            </a>
+          </div>
+
+        </div>
+
+        {/* Right Column: Sticky Summary & Sidebar */}
+        <div class="lg:col-span-4 space-y-6">
+          
+          <div class="p-6 rounded-xl border border-[#E2DDD5] bg-surface space-y-4 sticky top-24">
+            <h3 class="font-editorial text-xl font-bold text-charcoal border-b border-[#E2DDD5] pb-3">
+              Position Summary
+            </h3>
+
+            <div class="space-y-3 text-xs text-charcoal">
+              <div>
+                <span class="meta-label text-text-muted block">Discipline</span>
+                <span class="font-medium">{job.category.replace('_', ' ')}</span>
+              </div>
+
+              <div>
+                <span class="meta-label text-text-muted block">Location</span>
+                <span class="font-medium">{job.location_display}</span>
+              </div>
+
+              <div>
+                <span class="meta-label text-text-muted block">Contract Duration</span>
+                <span class="font-medium">{job.contract_duration}</span>
+              </div>
+
+              <div>
+                <span class="meta-label text-text-muted block">Weekly Schedule</span>
+                <span class="font-medium">{job.schedule}</span>
+              </div>
+
+              {job.salary_range_display && (
+                <div>
+                  <span class="meta-label text-text-muted block">Compensation</span>
+                  <span class="font-bold text-secondary text-sm">{job.salary_range_display}</span>
+                </div>
+              )}
+            </div>
+
+            <div class="pt-2">
+              <a href={`/apply/${job.slug}/`} class="btn-primary w-full py-3 text-center text-xs font-semibold uppercase tracking-wider">
+                <span>Apply for Position</span>
+                <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+              </a>
+            </div>
+
+            <div class="text-[11px] text-text-muted text-center pt-1 leading-normal">
+              Confidential candidate review. We never submit your resume to a district without your consent.
+            </div>
+          </div>
+
+          {/* Related Opportunities */}
+          {relatedJobs.length > 0 && (
+            <div class="p-6 rounded-xl border border-[#E2DDD5] bg-white space-y-3">
+              <h4 class="font-editorial text-lg font-bold text-charcoal">Related Openings</h4>
+              <div class="space-y-2.5">
+                {relatedJobs.map((rel) => (
+                  <a href={`/jobs/${rel.slug}/`} class="block p-3 rounded-lg bg-surface hover:bg-white transition-colors border border-[#E2DDD5] group">
+                    <div class="text-xs font-bold text-charcoal group-hover:text-primary transition-colors">
+                      {rel.title}
+                    </div>
+                    <div class="text-[11px] text-text-muted mt-0.5">
+                      {rel.location_display} • {rel.employment_type}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

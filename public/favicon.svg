@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#012150" />
+  <!-- Mountain Emblem -->
+  <!-- Left Mountain (Midnight Navy Accent with White Peak) -->
+  <path d="M8 43 L23 19 L35 38 L25 38 L23 33 L16 43 Z" fill="#FFFFFF" />
+  <polygon points="23,19 27,26 23,24 19,26" fill="#BC0605" />
+  <!-- Right Mountain (American Red with White Accent) -->
+  <path d="M27 43 L43 14 L59 43 L49 43 L43 30 L37 43 Z" fill="#BC0605" />
+  <polygon points="43,14 47,22 43,20 39,22" fill="#FFFFFF" />
+  <!-- Dynamic Base Arches -->
+  <path d="M9 49 Q 32 43 55 49 Q 32 45 9 49 Z" fill="#FFFFFF" />
+  <path d="M16 53 Q 32 48 48 53 Q 32 50 16 53 Z" fill="#BC0605" />
+</svg>

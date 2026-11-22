@@ -1,0 +1,7 @@
+---
+import HeaderNav from './HeaderNav';
+
+const currentPath = Astro.url.pathname;
+---
+
+<HeaderNav currentPath={currentPath} client:load />

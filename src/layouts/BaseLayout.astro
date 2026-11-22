@@ -1,0 +1,173 @@
+---
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import '@/styles/global.css';
+import { SITE_METADATA } from '@/lib/constants';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  preloadImage?: string;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const {
+  title = `${SITE_METADATA.name} — ${SITE_METADATA.tagline}`,
+  description = SITE_METADATA.subtitle,
+  ogType = 'website',
+  noindex = false,
+  preloadImage,
+  jsonLd
+} = Astro.props;
+
+// Enforce single preferred domain with consistent trailing slash
+const currentPath = Astro.url.pathname;
+const cleanPath = currentPath === '/' ? '/' : (currentPath.endsWith('/') ? currentPath : `${currentPath}/`);
+const canonical = Astro.props.canonical || `${SITE_METADATA.domain}${cleanPath}`;
+
+// Absolute social sharing image URL
+const rawOg = Astro.props.ogImage || '/images/logo.png';
+const ogImageUrl = rawOg.startsWith('http') ? rawOg : `${SITE_METADATA.domain}${rawOg}`;
+
+const gaId = import.meta.env.PUBLIC_GA_ID;
+
+// High-Authority Knowledge Graph Organization & WebSite Schema
+const baseOrgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['EmploymentAgency', 'EducationalOrganization'],
+  '@id': `${SITE_METADATA.domain}/#organization`,
+  name: SITE_METADATA.name,
+  legalName: SITE_METADATA.legalName,
+  url: SITE_METADATA.domain,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${SITE_METADATA.domain}/#logo`,
+    url: `${SITE_METADATA.domain}/images/logo.png`,
+    caption: 'USAMont Talent & Workforce Solutions'
+  },
+  image: `${SITE_METADATA.domain}/images/logo.png`,
+  description: SITE_METADATA.subtitle,
+  email: SITE_METADATA.primaryEmail,
+  telephone: '+1-800-555-8726',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '3306 S FRY RD APT 1013',
+    addressLocality: 'KATY',
+    addressRegion: 'TX',
+    postalCode: '77450',
+    addressCountry: 'US'
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'United States'
+  },
+  knowsAbout: [
+    'Special Education Staffing',
+    'Speech-Language Pathology Staffing',
+    'School-Based Occupational Therapy',
+    'School-Based Physical Therapy',
+    'School Psychology Staffing',
+    'Board Certified Behavior Analysts (BCBA)',
+    'Classroom Paraprofessionals',
+    'K-12 District Education Staffing'
+  ],
+  sameAs: []
+};
+
+const baseWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_METADATA.domain}/#website`,
+  url: SITE_METADATA.domain,
+  name: 'USAMont Education Staffing',
+  publisher: {
+    '@id': `${SITE_METADATA.domain}/#organization`
+  }
+};
+---
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  {/* Favicons & App Icons */}
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  {/* Metadata */}
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  {/* Robots Directives */}
+  <meta 
+    name="robots" 
+    content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} 
+  />
+
+  {/* Open Graph / Facebook / LinkedIn */}
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:site_name" content={SITE_METADATA.name} />
+
+  {/* Twitter Card */}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  {/* Preconnect to Critical Font Origins */}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  {/* Optional LCP Hero Image Preload */}
+  {preloadImage && (
+    <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+  )}
+
+  {/* Knowledge Graph Organization JSON-LD */}
+  <script type="application/ld+json" set:html={JSON.stringify(baseOrgSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(baseWebSiteSchema)} />
+
+  {/* Additional Page Structured Data */}
+  {jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
+
+  {/* Google Analytics 4 (Conditional) */}
+  {gaId && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+      <script define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    </>
+  )}
+</head>
+<body class="bg-white text-[#333C37] font-sans flex flex-col min-h-screen antialiased">
+  <Header />
+  
+  <main id="main-content" class="flex-grow">
+    <slot />
+  </main>
+
+  <Footer />
+</body>
+</html>

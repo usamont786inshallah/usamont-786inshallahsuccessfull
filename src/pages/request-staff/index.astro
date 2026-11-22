@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RequestStaffForm from '@/features/staffing/RequestStaffForm';
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Request Staffing Support', item: 'https://usamont.com/request-staff/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Request Education Staffing Support | District Intake Portal — USAMont"
+  description="Submit single or multi-vacancy staffing requirements for Special Education Teachers, Speech-Language Pathologists, OTs, School Psychologists, and Paraprofessionals."
+  jsonLd={breadcrumbSchema}
+>
+  {/* Institutional Header Section */}
+  <section class="border-b border-gray-100 bg-white pt-12 pb-14 sm:pt-16 sm:pb-18 relative overflow-hidden text-left">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#F0F4FA]/30 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          <span>District Intake & Workforce Coordination</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+          Request Education <span class="text-[#2563EB]">Staffing Support</span>
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-[#475569] font-normal leading-relaxed">
+          Provide your school or district vacancy requirements below. Our clinical and recruitment directors will review caseload profiles, verify state credential requirements, and deliver candidate portfolios within 24 to 48 business hours.
+        </p>
+
+        {/* Procurement Quick Facts */}
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-gray-100 text-xs text-[#475569]">
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <span class="block font-bold text-[#012150]">Initial Response</span>
+            <span class="text-[11px] text-[#2563EB] font-semibold">Within 24 business hours</span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <span class="block font-bold text-[#012150]">Contracting</span>
+            <span class="text-[11px] text-[#475569]">MSA or direct district SOW</span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <span class="block font-bold text-[#012150]">Credential Audit</span>
+            <span class="text-[11px] text-[#BC0605] font-semibold">Pre-interview verified</span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <span class="block font-bold text-[#012150]">Direct Desk</span>
+            <span class="text-[11px] text-[#475569]">districts@usamont.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Form Section */}
+  <section class="py-12 sm:py-16 bg-gray-50 border-b border-gray-100">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      {/* Interactive Form Island */}
+      <RequestStaffForm client:load />
+
+      {/* Trust & Assistance Strip */}
+      <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-4 shadow-sm text-left">
+        <div class="flex items-center gap-2 text-[#012150] font-bold text-sm">
+          <span class="material-symbols-outlined text-[20px] text-[#BC0605]">verified_user</span>
+          <span>District Intake Protocol & Confidentiality Guarantee</span>
+        </div>
+        <p class="leading-relaxed">
+          Every submission is routed directly to our regional educational staffing coordinator. We never disclose district staffing shortages to third parties, and all student caseload discussions comply with Family Educational Rights and Privacy Act (FERPA) standards.
+        </p>
+        <div class="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4 text-[11px]">
+          <span>Need immediate phone consultation? Call <strong class="text-[#2563EB]">(888) 587-2668</strong></span>
+          <span class="text-gray-400">Hours: Mon–Fri, 7:00 AM – 6:00 PM EST</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

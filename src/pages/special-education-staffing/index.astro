@@ -1,0 +1,55 @@
+---
+import ServicePageTemplate from '@/components/cards/ServicePageTemplate.astro';
+import { PROFESSIONAL_CATEGORIES } from '@/lib/constants';
+
+const category = PROFESSIONAL_CATEGORIES.special_education;
+
+const detailedRoles = [
+  {
+    title: 'Resource Specialist Program (RSP) Teachers',
+    desc: 'Support students identified with mild-to-moderate learning differences through pull-out targeted remediation and push-in general education collaboration.',
+    credentials: 'State Special Education Credential (Mild/Moderate or Cross-Categorical)'
+  },
+  {
+    title: 'Intervention Specialists',
+    desc: 'Deliver individualized diagnostic instruction in literacy and mathematics, tracking progress toward annual IEP goals.',
+    credentials: 'State Intervention Specialist License (K-12)'
+  },
+  {
+    title: 'Self-Contained Classroom Teachers',
+    desc: 'Lead specialized low-incidence classrooms for students requiring functional life skills, sensory accommodation, and high adult-to-student ratios.',
+    credentials: 'State Moderate/Severe Special Education Credential'
+  },
+  {
+    title: 'Early Childhood Special Educators',
+    desc: 'Facilitate developmental screenings and early learning interventions for preschool and transitional kindergarten students.',
+    credentials: 'Early Childhood Special Education (ECSE) Endorsement'
+  },
+  {
+    title: 'Inclusion & Co-Teaching Specialists',
+    desc: 'Partner with general education subject teachers to adapt general curriculum, modify assessments, and co-lead integrated classes.',
+    credentials: 'Dual General / Special Education Certification'
+  },
+  {
+    title: 'Autism Spectrum Support Teachers',
+    desc: 'Implement structured teaching methods (TEACCH, Visual Schedules, Social Stories) for neurodiverse learners across grade spans.',
+    credentials: 'SPED Credential with Autism Authorization / Experience'
+  }
+];
+
+const clinicalFocus = [
+  'IEP compliance and progress tracking expertise',
+  'Differentiated instructional mastery across grade bands',
+  'Experience conducting Triennial & Initial academic evaluations',
+  'Comprehensive state-mandated criminal & fingerprint clearances',
+  'Proficiency with district IEP management platforms'
+];
+---
+
+<ServicePageTemplate
+  category={category}
+  metaTitle="Special Education Staffing Solutions — USAMont"
+  metaDescription="Connect with certified special education teachers, intervention specialists, and resource educators for US public districts and charter schools."
+  detailedRoles={detailedRoles}
+  clinicalFocus={clinicalFocus}
+/>

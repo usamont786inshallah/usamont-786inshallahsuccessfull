@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_METADATA } from '@/lib/constants';
+import { AlertCircle, ShieldAlert, ArrowRight, ExternalLink, Briefcase, CheckCircle2 } from 'lucide-react';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Disclaimer', item: 'https://usamont.com/disclaimer/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Disclaimer — USAMont"
+  description="Important disclosures and disclaimers regarding USAMont Talent & Workforce Solutions website content, external links, and placement services."
+  jsonLd={breadcrumbSchema}
+>
+  {/* Header Section */}
+  <section class="border-b border-slate-200 bg-[#FBFAF8] pt-14 pb-14 sm:pt-18 sm:pb-18">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-bold tracking-wide mb-4">
+          <ShieldAlert class="w-3.5 h-3.5" />
+          <span class="uppercase tracking-wider">LEGAL & REGULATORY NOTICES</span>
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold tracking-tight">
+          Disclaimer
+        </h1>
+        <p class="mt-4 text-sm text-[#475569] leading-relaxed">
+          Last updated: June 2025 • Governing information and services provided by USAMont.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Main Content */}
+  <section class="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 prose prose-stone text-sm text-[#334155] leading-relaxed space-y-10 text-left">
+
+      {/* General Disclaimer */}
+      <div>
+        <p class="text-base text-[#012150] font-medium leading-relaxed">
+          The information provided on this website by USAMont is for general informational purposes only. All content is provided in good faith; however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information.
+        </p>
+      </div>
+
+      {/* Professional Advice Disclaimer */}
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#FBFAF8] border border-slate-200">
+        <h2 class="text-lg sm:text-xl font-bold text-[#012150] mb-2">Professional Advice Disclaimer</h2>
+        <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+          Content on this site is not intended to constitute medical, legal, financial, or professional advice. You should consult qualified professionals before making decisions based on information found here.
+        </p>
+      </div>
+
+      {/* External Links */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">External Links</h2>
+        <p>
+          This website may contain links to third-party websites. We do not investigate, monitor, or check these external sites for accuracy or completeness.
+        </p>
+      </div>
+
+      {/* Employment Disclaimer */}
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#F0F4FA] border border-blue-200/80">
+        <h2 class="text-lg sm:text-xl font-bold text-[#012150] mb-2">Employment Disclaimer</h2>
+        <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+          Job listings and placement opportunities described on this website are subject to change without notice. Availability, compensation, and job responsibilities are provided as indicative estimates and finalized by employer clients.
+        </p>
+      </div>
+
+      {/* No Guarantee */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">No Guarantee</h2>
+        <p>
+          While USAMont strives to match qualified candidates with the right roles, we do not guarantee employment or placement outcomes.
+        </p>
+      </div>
+
+      {/* Contact */}
+      <div class="pt-4 border-t border-slate-200">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Contact</h2>
+        <p>
+          Questions about this disclaimer? Email us at <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  {/* CTA Section */}
+  <section class="py-12 bg-[#012150] text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h3 class="text-2xl font-bold font-editorial">Looking for Compliant Staffing Solutions?</h3>
+      <p class="mt-2 text-slate-300 text-sm">Discover how USAMont helps organizations build dependable teams.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <a href="/request-staff/" class="btn-red py-3 px-6 text-sm font-bold flex items-center gap-2">
+          <span>Request Staffing Consultation</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+        <a href="/about/" class="inline-flex items-center px-6 py-3 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all">
+          Learn About USAMont
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

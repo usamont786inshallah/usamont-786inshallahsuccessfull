@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ARTICLES } from '@/lib/articles';
+import { SITE_METADATA } from '@/lib/constants';
+
+const { slug } = Astro.params;
+const article = ARTICLES.find((a) => a.slug === slug);
+
+if (!article) {
+  return Astro.redirect('/resources/');
+}
+
+const canonicalUrl = `${SITE_METADATA.domain}/resources/${article.slug}/`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  isPartOf: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+    url: canonicalUrl,
+    name: article.title
+  },
+  headline: article.title,
+  description: article.summary,
+  datePublished: article.publishedAt,
+  dateModified: article.publishedAt,
+  author: {
+    '@type': 'Organization',
+    name: article.author,
+    url: SITE_METADATA.domain
+  },
+  publisher: {
+    '@type': 'Organization',
+    '@id': `${SITE_METADATA.domain}/#organization`,
+    name: SITE_METADATA.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_METADATA.domain}/images/logo.png`
+    }
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl
+  }
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_METADATA.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Insights & Resources', item: `${SITE_METADATA.domain}/resources/` },
+    { '@type': 'ListItem', position: 3, name: article.title, item: canonicalUrl }
+  ]
+};
+---
+
+<BaseLayout 
+  title={`${article.title} — USAMont Education Briefings`}
+  description={article.summary}
+  ogType="article"
+  canonical={canonicalUrl}
+  jsonLd={[articleSchema, breadcrumbSchema]}
+>
+  {/* Institutional Header Section */}
+  <section class="border-b border-gray-100 bg-gray-50 pt-12 pb-14 sm:pt-16 sm:pb-18 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl">
+        <nav class="flex items-center gap-2 mb-4 text-xs font-semibold text-[#475569]" aria-label="Breadcrumb">
+          <a href="/resources/" class="text-[#2563EB] hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">arrow_back</span> Back to Briefings
+          </a>
+          <span class="text-gray-300">/</span>
+          <span class="uppercase tracking-wider text-[#475569] text-[11px]">{article.category}</span>
+        </nav>
+
+        <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold tracking-tight leading-[1.15]">
+          {article.title}
+        </h1>
+
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#475569] pt-4 border-t border-gray-200">
+          <span>By <strong class="text-[#012150]">{article.author}</strong></span>
+          <span>•</span>
+          <time datetime={article.publishedAt}>
+            {new Date(article.publishedAt + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          </time>
+          <span>•</span>
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px] text-[#2563EB]">schedule</span>
+            <span>{article.readTime}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Article Body */}
+  <article class="py-12 sm:py-16 bg-white border-b border-gray-100 text-left">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      
+      {/* Executive Callout */}
+      <div class="p-6 rounded-2xl bg-[#F0F4FA]/30 border-l-4 border-[#2563EB] text-sm text-[#012150] leading-relaxed mb-8">
+        <strong class="font-bold text-[#2563EB] block mb-1 uppercase tracking-wider text-xs">Executive Summary:</strong>
+        <p class="font-normal italic text-[#475569]">{article.summary}</p>
+      </div>
+
+      <div class="space-y-6 text-base text-[#475569] leading-relaxed font-normal">
+        {article.content.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      {/* Internal Staffing Action Box */}
+      <div class="p-8 rounded-3xl bg-[#FDF2F2]/50 border-2 border-[#BC0605]/20 mt-14 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">District Staffing Consultation</span>
+        <h3 class="font-editorial text-2xl text-[#012150] font-bold">
+          Addressing Specialized Vacancies in Your School District?
+        </h3>
+        <p class="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+          USAMont supports Special Education Directors, Superintendents, and HR leaders with pre-screened, credentialed educators and clinicians under compliant W-2 contracts.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="/request-staff/" class="btn-red py-3 px-6 text-xs font-bold shadow-md">
+            <span>Request Staffing Consultation</span>
+            <span class="material-symbols-outlined ml-1.5 text-[15px]">arrow_forward</span>
+          </a>
+          <a href="/schools-districts/" class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-gray-300 text-xs font-bold text-[#012150] bg-white hover:bg-gray-50 transition-colors">
+            <span>District Capabilities</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+</BaseLayout>

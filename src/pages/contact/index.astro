@@ -1,0 +1,253 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_METADATA } from '@/lib/constants';
+
+const url = new URL(Astro.request.url);
+const isSubmitted = url.searchParams.get('submitted') === 'true';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Contact Desks', item: 'https://usamont.com/contact/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Contact USAMont | District Staffing & Candidate Recruitment Desks"
+  description="Connect directly with USAMont coordinators regarding school district staffing contracts, educator applications, or state credential reciprocity."
+  jsonLd={breadcrumbSchema}
+>
+  {/* Institutional Header Section */}
+  <section class="border-b border-gray-100 bg-white pt-12 pb-14 sm:pt-16 sm:pb-18 relative overflow-hidden text-left">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#F0F4FA]/30 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          <span>Communication Desks & Inquiries</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+          Direct Administrative <span class="text-[#2563EB]">Communication Desks</span>
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
+          Whether you are a Special Education Director with immediate vacancy coverage needs, or an educator seeking clarification on district reciprocity and weekly W-2 payroll—reach our dedicated coordination desks directly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Main Layout */}
+  <section class="py-12 sm:py-16 bg-gray-50 border-b border-gray-100 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      {isSubmitted && (
+        <div class="mb-10 max-w-4xl mx-auto bg-[#FDF2F2] border border-[#BC0605]/30 rounded-2xl p-6 text-[#BC0605] flex items-start gap-4">
+          <span class="material-symbols-outlined text-[24px] text-[#BC0605] shrink-0 mt-0.5">check_circle</span>
+          <div>
+            <h3 class="font-bold text-base text-[#BC0605]">Inquiry Dispatched Successfully</h3>
+            <p class="mt-1 text-sm text-[#012150] leading-relaxed">
+              Thank you for reaching out. Your communication has been routed to the appropriate USAMont coordination desk. A staffing director or clinical specialist will review your note and respond within one business day.
+            </p>
+          </div>
+        </div>
+      )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        
+        {/* Left Column: Direct Administrative Desks */}
+        <div class="lg:col-span-5 space-y-6">
+          <div class="border-b border-gray-200 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Specialized Routing</span>
+            <h2 class="font-editorial text-2xl text-[#012150] font-bold mt-1">Regional Staffing Desks</h2>
+            <p class="mt-2 text-xs text-[#475569] leading-relaxed">
+              Connect directly with specialized personnel rather than a generic ticketing inbox.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            {/* School District Desk */}
+            <div class="p-6 rounded-2xl bg-white border-2 border-[#F0F4FA] shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider">District Partnerships</span>
+                <span class="material-symbols-outlined text-[20px] text-[#2563EB]">corporate_fare</span>
+              </div>
+              <h3 class="font-bold text-base text-[#012150]">School Districts & Administrators</h3>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                For RFP submissions, Master Services Agreement terms, caseload rates, and urgent vacancy placements.
+              </p>
+              <div class="pt-2">
+                <a href={`mailto:${SITE_METADATA.staffingEmail}`} class="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[14px]">mail</span>
+                  {SITE_METADATA.staffingEmail}
+                </a>
+              </div>
+            </div>
+
+            {/* Candidate Careers Desk */}
+            <div class="p-6 rounded-2xl bg-white border-2 border-[#FDF2F2] shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#BC0605] uppercase tracking-wider">Educator Careers</span>
+                <span class="material-symbols-outlined text-[20px] text-[#BC0605]">school</span>
+              </div>
+              <h3 class="font-bold text-base text-[#012150]">Candidates & Job Applicants</h3>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                For active job applications, credential evaluation, payroll inquiries, and clinical mentorship coordination.
+              </p>
+              <div class="pt-2">
+                <a href={`mailto:${SITE_METADATA.careersEmail}`} class="text-xs font-bold text-[#BC0605] hover:underline flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[14px]">mail</span>
+                  {SITE_METADATA.careersEmail}
+                </a>
+              </div>
+            </div>
+
+            {/* Telephone & Operations */}
+            <div class="p-6 rounded-2xl bg-white border-2 border-[#FDF2F2] shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#BC0605] uppercase tracking-wider">Direct Telephone</span>
+                <span class="material-symbols-outlined text-[20px] text-[#BC0605]">call</span>
+              </div>
+              <h3 class="font-bold text-base text-[#012150]">Telephone Coordination Desk</h3>
+              <div class="text-sm font-bold text-[#012150] font-mono">
+                {SITE_METADATA.phonePlaceholder}
+              </div>
+              <p class="text-xs text-[#475569]">
+                Hours: Monday through Friday, 7:00 AM – 6:00 PM EST
+              </p>
+            </div>
+
+            {/* Corporate Headquarters */}
+            <div class="p-6 rounded-2xl bg-white border-2 border-slate-200 shadow-sm space-y-2 text-left">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#012150] uppercase tracking-wider">Corporate Headquarters</span>
+                <span class="material-symbols-outlined text-[20px] text-[#012150]">location_on</span>
+              </div>
+              <h3 class="font-bold text-base text-[#012150]">USAMont National Office</h3>
+              <div class="text-xs text-[#334155] font-medium leading-relaxed">
+                3306 S FRY RD APT 1013<br />
+                KATY, TX 77450
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#475569] space-y-1 shadow-sm">
+            <span class="font-bold text-[#012150] block">Student Privacy Notice (FERPA):</span>
+            <p class="leading-relaxed text-[11px]">
+              Please do not transmit personally identifiable student education records (IEPs, psychological evaluations, medical records) through unencrypted web forms. Secure district portals are provisioned upon formal engagement.
+            </p>
+          </div>
+        </div>
+
+        {/* Right Column: General Inquiry Form */}
+        <div class="lg:col-span-7">
+          <div class="bg-white p-7 sm:p-10 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+            <div class="border-b border-gray-100 pb-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB]">General Inquiry</span>
+              <h3 class="font-editorial text-2xl text-[#012150] font-bold mt-1">Send a Direct Message</h3>
+              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
+                Submit your inquiry and we will route it to the appropriate regional director.
+              </p>
+            </div>
+
+            <form action="/api/contact" method="POST" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-[#012150] block">Your Full Name *</label>
+                  <input 
+                    type="text" 
+                    name="name" 
+                    required 
+                    placeholder="e.g. Dr. Jordan Hayes"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-[#012150] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-[#012150] block">Official Email Address *</label>
+                  <input 
+                    type="email" 
+                    name="email" 
+                    required 
+                    placeholder="name@schooldistrict.k12.us"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-[#012150] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-[#012150] block">Organization / School District</label>
+                  <input 
+                    type="text" 
+                    name="organization" 
+                    placeholder="e.g. Central Valley Public Schools"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-[#012150] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-[#012150] block">Inquiry Topic</label>
+                  <select 
+                    name="topic" 
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-[#012150] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  >
+                    <option value="District Staffing Requirement">District Staffing Requirement</option>
+                    <option value="Candidate Career Inquiry">Candidate Career Inquiry</option>
+                    <option value="Credentialing and Licensure">Licensing / Credentialing Question</option>
+                    <option value="General Partnership">General Partnership</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-[#012150] block">Your Message *</label>
+                <textarea 
+                  name="message" 
+                  rows="4" 
+                  required 
+                  placeholder="Please describe your district requirement, clinical specialty, or inquiry details..."
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-[#012150] focus:outline-none focus:ring-2 focus:ring-[#2563EB] leading-relaxed"
+                ></textarea>
+              </div>
+
+              <div class="pt-2">
+                <div class="flex items-start gap-3 p-4 rounded-2xl bg-[#FBFAF8] border border-gray-200 text-left">
+                  <div class="flex items-center h-5 mt-0.5 shrink-0">
+                    <input 
+                      id="contact-consent-checkbox"
+                      type="checkbox" 
+                      name="privacy_consent" 
+                      value="true" 
+                      required 
+                      class="w-4 h-4 rounded border-gray-300 text-[#BC0605] focus:ring-[#BC0605]/20 cursor-pointer"
+                    />
+                  </div>
+                  <label for="contact-consent-checkbox" class="text-xs text-[#334155] leading-relaxed cursor-pointer select-none">
+                    I agree to receive SMS/text messages, phone calls, and emails from <strong class="font-semibold text-[#012150]">USAMont</strong> regarding job opportunities, staffing services, and account-related updates. Message and data rates may apply. Message frequency may vary. Reply STOP to opt out and HELP for assistance. By checking this box, I acknowledge that I have read and agree to the <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#012150] hover:text-[#BC0605] underline underline-offset-2">Privacy Policy</a> and <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#012150] hover:text-[#BC0605] underline underline-offset-2">Terms & Conditions</a>.
+                  </label>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button 
+                  type="submit" 
+                  class="btn-red py-3.5 px-8 text-xs font-bold"
+                >
+                  <span>Dispatch Message</span>
+                  <span class="material-symbols-outlined ml-2 text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

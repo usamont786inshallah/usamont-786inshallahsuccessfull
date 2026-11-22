@@ -1,0 +1,185 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROFESSIONAL_CATEGORIES } from '@/lib/constants';
+import { ArrowRight, Check, ChevronRight, Shield, Award, Users } from 'lucide-react';
+
+const categories = Object.values(PROFESSIONAL_CATEGORIES);
+
+const disciplinePhotos = [
+  'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+];
+
+const categoryColorStyles = [
+  { border: 'border-[#BC0605]', bgBadge: 'bg-[#FDF2F2]', textBadge: 'text-[#BC0605]', lightBg: 'bg-[#FDF2F2]/20' },
+  { border: 'border-[#2563EB]', bgBadge: 'bg-[#F0F4FA]', textBadge: 'text-[#2563EB]', lightBg: 'bg-[#F0F4FA]/20' },
+  { border: 'border-[#BC0605]', bgBadge: 'bg-[#FDF2F2]', textBadge: 'text-[#BC0605]', lightBg: 'bg-[#FDF2F2]/30' },
+  { border: 'border-[#BC0605]', bgBadge: 'bg-[#F0F4FA]', textBadge: 'text-[#012150]', lightBg: 'bg-[#F0F4FA]/40' },
+  { border: 'border-[#012150]', bgBadge: 'bg-[#FDF2F2]', textBadge: 'text-[#012150]', lightBg: 'bg-[#FDF2F2]/20' },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Staffing Solutions', item: 'https://usamont.com/staffing-solutions/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Education Staffing Services & Clinical Disciplines | USAMont"
+  description="Explore USAMont's specialized K–12 education workforce disciplines: Special Education Teachers, Speech-Language Pathologists, OTs, BCBAs, School Psychologists, and Paraprofessionals."
+  jsonLd={breadcrumbSchema}
+>
+  {/* =========================================================================
+      1. HERO SECTION
+  ========================================================================== */}
+  <section class="py-12 md:py-20 border-b border-gray-100 bg-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#F0F4FA]/30 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-left relative z-10">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          <span>Education Workforce Disciplines</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+          Specialized Staffing Capabilities for <span class="text-[#012150]">American School Districts</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
+          From IEP instructional leadership to clinical speech-language therapy and daily paraprofessional support, USAMont provides pre-screened education professionals aligned to your district’s student needs.
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center gap-2">
+            <span>Request Staffing Support</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a href="/schools-districts/" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-bold text-sm text-[#012150] bg-white hover:bg-gray-50 border border-gray-200 transition-all shadow-sm">
+            <span>District Partnership Model</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* =========================================================================
+      2. COMPREHENSIVE DISCIPLINE DIRECTORY
+  ========================================================================== */}
+  <section class="py-16 md:py-24 bg-white border-b border-gray-100">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 text-left">
+      {categories.map((cat, idx) => {
+        const style = categoryColorStyles[idx % categoryColorStyles.length];
+        return (
+          <div class={`p-8 sm:p-10 rounded-3xl border-2 ${style.border}/30 ${style.lightBg} grid grid-cols-1 lg:grid-cols-12 gap-10 items-start shadow-sm`}>
+            
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class={`px-3 py-1 rounded-full ${style.bgBadge} ${style.textBadge} text-xs font-bold uppercase tracking-wider`}>
+                  Discipline 0{idx + 1}
+                </span>
+                <span class="text-xs text-gray-400">•</span>
+                <span class="text-xs text-[#475569] font-semibold">100% W-2 Placement Model</span>
+              </div>
+
+              <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#012150] font-bold">
+                <a href={cat.path} class="hover:text-[#2563EB] transition-colors">{cat.name}</a>
+              </h2>
+
+              <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
+                {cat.overview}
+              </p>
+
+              <div class="pt-2 space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#012150]">Key Professional Roles Provided:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#012150] font-medium">
+                  {cat.roles.map((role) => (
+                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm">
+                      <Check class={`w-4 h-4 ${style.textBadge} shrink-0`} />
+                      <span>{role}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="pt-4 flex flex-wrap items-center gap-4">
+                <a href={cat.path} class="btn-red py-3 px-6 text-xs font-bold">
+                  <span>View {cat.name} Dossier</span>
+                  <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+                </a>
+                <a href="/request-staff/" class="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1">
+                  <span>Request This Profile &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="overflow-hidden rounded-2xl border-2 border-white shadow-md bg-white">
+                <img 
+                  src={disciplinePhotos[idx % disciplinePhotos.length]} 
+                  alt={`${cat.name} professional in educational environment`}
+                  class="w-full h-56 sm:h-64 object-cover hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="p-6 rounded-2xl border border-gray-200 bg-white shadow-sm space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#012150]">
+                  Vetting & Licensure Checkpoints
+                </div>
+                <ul class="space-y-1.5 text-xs text-[#475569]">
+                  {cat.qualificationsChecked.map((qc) => (
+                    <li class="flex items-start gap-2">
+                      <span class={`w-1.5 h-1.5 rounded-full ${style.textBadge} mt-1.5 shrink-0 bg-current`}></span>
+                      <span>{qc}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="pt-3 border-t border-gray-100">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-0.5">Primary District Need Solved:</div>
+                  <div class="text-xs text-[#012150] font-medium italic">
+                    "{cat.challengesSolved[0]}"
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  {/* =========================================================================
+      3. CLIENT CTA BANNER — STRONG FOREST GREEN SECTION
+  ========================================================================== */}
+  <section class="py-16 md:py-20 bg-[#012150] text-white text-center">
+    <div class="max-w-3xl mx-auto px-5 space-y-5">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[#FDF2F2] text-xs font-bold uppercase tracking-wider">
+        District Coordination
+      </span>
+      <h3 class="font-editorial text-3xl sm:text-4xl text-white font-bold leading-tight">
+        Need Staffing Support Across Multiple Disciplines?
+      </h3>
+      <p class="text-sm sm:text-base text-white/85 font-normal max-w-xl mx-auto leading-relaxed">
+        Our multi-position intake portal allows school administrators to specify multiple vacancy requirements and caseload parameters in a single submission.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-4">
+        <a href="/request-staff/" class="btn-red py-3.5 px-7 text-xs font-bold shadow-lg">
+          Open District Intake Wizard
+        </a>
+        <a href="/contact/" class="px-6 py-3.5 rounded-xl border-2 border-white text-white font-bold text-xs hover:bg-white/10 transition-colors">
+          Contact Staffing Desk
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

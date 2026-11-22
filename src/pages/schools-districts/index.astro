@@ -1,0 +1,246 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROFESSIONAL_CATEGORIES } from '@/lib/constants';
+import { ArrowRight, Check, Shield, FileText, ChevronRight, Building2, Clock, Users, CheckCircle2 } from 'lucide-react';
+
+const categories = Object.values(PROFESSIONAL_CATEGORIES);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Schools & Districts', item: 'https://usamont.com/schools-districts/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="School District Staffing Solutions & K–12 Workforce | USAMont"
+  description="Strategic contract education staffing for US school district superintendents, HR directors, and SPED administrators. Compliant W-2 staffing, verified credentials, and rapid placement."
+  jsonLd={breadcrumbSchema}
+>
+  {/* =========================================================================
+      1. HERO SECTION — B2B PROCUREMENT & WORKFORCE STABILITY
+  ========================================================================== */}
+  <section class="py-12 md:py-20 border-b border-gray-100 bg-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#FDF2F2]/30 via-[#F0F4FA]/20 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-left">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+            <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+            <span>District Leadership & Procurement Partner</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+            Workforce Stability & Caseload Continuity for <span class="text-[#012150]">America’s School Districts</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-2xl">
+            USAMont partners with school district superintendents, human resources directors, and special education administrators to solve specialized instructional and clinical vacancies through compliant, W-2 contract staffing.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center justify-center gap-2">
+              <span>Request Staffing Support</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+
+            <a href="#procurement-models" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-bold text-sm text-[#012150] bg-white hover:bg-gray-50 border border-gray-200 transition-all shadow-sm">
+              <span>Contracting Models</span>
+            </a>
+          </div>
+
+          <div class="pt-6 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-[#475569]">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong>Full Year & Semester</strong> plus medical leave coverage</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#F0F4FA] text-[#2563EB] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong>100% W-2 Staffing</strong> eliminating 1099 liability</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong>Primary Source Vetted</strong>: state board license audits</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-3xl border-4 border-white shadow-2xl bg-white">
+            <img 
+              src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80" 
+              alt="School district leadership and educational directors reviewing staffing plans"
+              class="w-full h-[420px] object-cover hover:scale-105 transition-transform duration-500"
+              loading="eager"
+            />
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs text-[#475569] px-1 text-left">
+            <span>Specialized IEP & clinical coverage</span>
+            <span class="font-bold text-[#BC0605]">Pre-Screened Talent</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* =========================================================================
+      2. ALIGNED TO DISTRICT DECISION-MAKERS
+  ========================================================================== */}
+  <section class="py-16 md:py-24 bg-gray-50 border-b border-gray-100 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-2">Leadership Alignment</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#012150] font-bold">
+          How We Support Key <span class="text-[#012150]">District Decision-Makers</span>
+        </h2>
+        <p class="text-sm text-[#475569] mt-2 font-normal">
+          Staffing requirements differ across administrative desks. Our coordination adapts to your department's compliance and operational priorities:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        {/* Card 1: HR Directors */}
+        <div class="bg-white p-7 rounded-2xl border-2 border-[#F0F4FA] shadow-sm space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-[#F0F4FA] text-[#2563EB] flex items-center justify-center font-bold">
+            <Building2 class="w-5 h-5" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] block">Personnel Operations</span>
+          <h3 class="text-xl font-bold text-[#012150]">Human Resources Directors</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Eliminate recruiting overhead. We handle sourcing, screening, credential audits, and W-2 payroll onboarding. Your team receives ready-to-work compliance binders.
+          </p>
+          <div class="pt-3 border-t border-gray-100 text-xs text-[#2563EB] font-semibold flex items-center gap-1.5">
+            <CheckCircle2 class="w-4 h-4" /> Full W-2 employer liability assumption
+          </div>
+        </div>
+
+        {/* Card 2: Special Ed Directors */}
+        <div class="bg-white p-7 rounded-2xl border-2 border-[#FDF2F2] shadow-sm space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold">
+            <Users class="w-5 h-5" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#BC0605] block">Compliance & Caseloads</span>
+          <h3 class="text-xl font-bold text-[#012150]">Special Education Directors</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Protect mandated IEP timelines and specialized instruction minutes. We connect your department with certified SPED educators, SLPs, and school psychologists who know IDEA.
+          </p>
+          <div class="pt-3 border-t border-gray-100 text-xs text-[#BC0605] font-semibold flex items-center gap-1.5">
+            <CheckCircle2 class="w-4 h-4" /> Caseload cap protection & itinerant relief
+          </div>
+        </div>
+
+        {/* Card 3: Principals */}
+        <div class="bg-white p-7 rounded-2xl border-2 border-[#FDF2F2] shadow-sm space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold">
+            <Shield class="w-5 h-5" />
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#BC0605] block">Campus Culture</span>
+          <h3 class="text-xl font-bold text-[#012150]">Principals & Campus Leaders</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Avoid emergency substitutes in specialized settings. Conduct direct video interviews with campus administrators to verify pedagogical style and culture fit before placement.
+          </p>
+          <div class="pt-3 border-t border-gray-100 text-xs text-[#BC0605] font-semibold flex items-center gap-1.5">
+            <CheckCircle2 class="w-4 h-4" /> Direct principal approval on all candidates
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      3. CONTRACTING & PROCUREMENT MODELS
+  ========================================================================== */}
+  <section class="py-16 md:py-24 bg-white border-b border-gray-100" id="procurement-models">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-left">
+      
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Procurement Options</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#012150] font-bold">
+          Flexible District Contracting Models
+        </h2>
+        <p class="text-sm text-[#475569] mt-2 font-normal">
+          We adapt to district procurement cycles, categorical budget constraints, and Master Service Agreement (MSA) standards:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-7 rounded-2xl border-2 border-[#FDF2F2] bg-[#FDF2F2]/20 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded bg-[#FDF2F2] text-[#BC0605] font-bold text-[11px] uppercase tracking-wider inline-block">Model 01</span>
+            <h3 class="text-xl font-bold text-[#012150]">Full Academic Year Contracts</h3>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Contracted educators and clinicians placed for the full 10-month school year. Ensures instructional stability for students and consistent IEP meeting participation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#BC0605]/20 text-xs text-[#012150]">
+            <strong>Ideal For:</strong> Full-time specialized vacancies, high-need SPED programs, dedicated SLP/OT caseloads.
+          </div>
+        </div>
+
+        <div class="p-7 rounded-2xl border-2 border-[#F0F4FA] bg-[#F0F4FA]/20 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded bg-[#F0F4FA] text-[#2563EB] font-bold text-[11px] uppercase tracking-wider inline-block">Model 02</span>
+            <h3 class="text-xl font-bold text-[#012150]">Interim Leaves & Fractional Itinerant</h3>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Targeted semester, quarterly, or medical-leave coverage. Fractional clinicians can share caseload minutes across multiple campuses to prevent service deficits.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#2563EB]/20 text-xs text-[#012150]">
+            <strong>Ideal For:</strong> Maternity leaves, medical coverage, sudden enrollment surges, itinerant therapy.
+          </div>
+        </div>
+
+        <div class="p-7 rounded-2xl border-2 border-[#FDF2F2] bg-[#FDF2F2]/40 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded bg-[#FDF2F2] text-[#BC0605] font-bold text-[11px] uppercase tracking-wider inline-block">Model 03</span>
+            <h3 class="text-xl font-bold text-[#012150]">Contract-to-Hire Transitions</h3>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Evaluate a professional's performance directly on campus before committing to permanent district tenure. Clear, pre-negotiated conversion schedules.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#BC0605]/20 text-xs text-[#012150]">
+            <strong>Ideal For:</strong> Long-term talent pipelining, district retention initiatives, permanent hiring pipelines.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      4. DISTRICT PROCUREMENT ACTION — STRONG FOREST GREEN SECTION
+  ========================================================================== */}
+  <section class="py-16 sm:py-20 bg-[#012150] text-white text-center">
+    <div class="max-w-[900px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[#FDF2F2] text-xs font-bold uppercase tracking-wider">
+        Partner with USAMont
+      </span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
+        Secure Qualified Education Professionals for Your District
+      </h2>
+      <p class="text-base text-white/90 max-w-xl mx-auto leading-relaxed">
+        Submit your staffing requirements through our intake portal or connect with our procurement team to review Master Services Agreement options.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/request-staff/" class="btn-red py-4 px-8 text-sm font-bold shadow-lg">
+          Submit District Staffing Request
+        </a>
+        <a href="/contact/" class="px-7 py-4 rounded-xl border-2 border-white text-white font-bold text-sm hover:bg-white/10 transition-colors">
+          Contact District Desk
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

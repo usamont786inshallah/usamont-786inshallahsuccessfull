@@ -1,0 +1,13 @@
+---
+import { LIGHT_INDUSTRIAL_SECTORS } from '@/data/roles';
+import RoleServicePageTemplate from '@/components/cards/RoleServicePageTemplate.astro';
+
+const { sector } = Astro.params;
+const sectorData = sector ? LIGHT_INDUSTRIAL_SECTORS[sector] : undefined;
+
+if (!sectorData) {
+  return Astro.redirect('/light-industrial-staffing/');
+}
+---
+
+<RoleServicePageTemplate role={sectorData} />

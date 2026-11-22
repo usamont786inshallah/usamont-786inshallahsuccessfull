@@ -1,0 +1,255 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_METADATA } from '@/lib/constants';
+import { NURSING_ROLES, ALLIED_HEALTH_ROLES } from '@/data/roles';
+import { Stethoscope, Shield, ArrowRight, CheckCircle2, ChevronRight, Activity, Users, Clock, Award } from 'lucide-react';
+
+const title = 'Healthcare Staffing Agency | Nursing & Allied Health Talent | USAMont';
+const description = 'USAMont delivers credential-verified healthcare staffing solutions across acute care hospitals, outpatient clinics, and specialty surgery centers nationwide.';
+const canonical = `${SITE_METADATA.domain}/healthcare-staffing/`;
+
+const nursingRolesList = Object.values(NURSING_ROLES);
+const alliedRolesList = Object.values(ALLIED_HEALTH_ROLES);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonical}#service`,
+  name: 'Healthcare Workforce Solutions',
+  serviceType: 'Clinical & Hospital Staffing',
+  provider: { '@id': `${SITE_METADATA.domain}/#organization` },
+  areaServed: { '@type': 'Country', name: 'United States' }
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_METADATA.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Industries', item: `${SITE_METADATA.domain}/industries/` },
+    { '@type': 'ListItem', position: 3, name: 'Healthcare Staffing', item: canonical }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={[serviceSchema, breadcrumbSchema]}>
+  
+  {/* Breadcrumb */}
+  <div class="border-b border-slate-200/80 bg-[#FBFAF8] py-3.5">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 text-left">
+      <nav class="flex items-center gap-2 text-xs text-[#475569]">
+        <a href="/" class="hover:text-[#BC0605] transition-colors">Home</a>
+        <ChevronRight class="w-3.5 h-3.5 text-slate-300" />
+        <a href="/industries/" class="hover:text-[#BC0605] transition-colors">Industries</a>
+        <ChevronRight class="w-3.5 h-3.5 text-slate-300" />
+        <span class="text-[#012150] font-bold">Healthcare Staffing</span>
+      </nav>
+    </div>
+  </div>
+
+  {/* Hero Section */}
+  <section class="py-16 sm:py-24 bg-[#FBFAF8] border-b border-slate-200/70 text-left relative overflow-hidden">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-[#BC0605]"></span>
+            <span>Healthcare Workforce Solutions</span>
+          </div>
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-[#012150] tracking-tight leading-tight">
+            Verified Clinical Talent for <span class="text-[#BC0605]">Modern Healthcare Systems</span>
+          </h1>
+          <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
+            From high-acuity intensive care units to outpatient rehabilitation networks, USAMont supplies hospitals and clinical facilities with credential-verified nursing and allied health professionals ready for immediate bedside care.
+          </p>
+          <div class="pt-3 flex flex-col sm:flex-row gap-3.5">
+            <a href="/request-staff/?industry=healthcare" class="btn-red py-3.5 px-7 text-xs font-bold inline-flex items-center justify-center gap-2 shadow-md">
+              <span>Request Healthcare Staff</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a href="/healthcare-staffing/nursing-staffing/" class="btn-outline-navy py-3.5 px-6 text-xs font-bold inline-flex items-center justify-center gap-2">
+              <span>Explore Nursing Division</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+            <img 
+              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80" 
+              alt="Medical team coordinating in acute hospital care facility"
+              class="w-full h-[400px] object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* Two Major Divisions Showcase */}
+  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Clinical Service Divisions</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-[#012150]">
+          Two Dedicated Healthcare Practices
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-[#475569]">
+          Our healthcare staffing operations are organized into specialized nursing and allied health recruitment divisions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        {/* Division 1: Nursing Staffing */}
+        <div class="p-8 sm:p-10 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center">
+              <Stethoscope class="w-6 h-6" />
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+              Nursing Staffing Division
+            </h3>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Complete coverage for hospital inpatient units, emergency departments, intensive care suites, surgical theaters, and ambulatory networks.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 text-xs text-[#012150] font-semibold">
+              <span>• Nurse Practitioners (NP)</span>
+              <span>• Registered Nurses (RN)</span>
+              <span>• Critical Care / ICU RNs</span>
+              <span>• Operating Room Nurses</span>
+              <span>• LPNs & LVNs</span>
+              <span>• Certified Nursing Aides</span>
+              <span>• Telemetry & Step-Down</span>
+              <span>• Nationwide Travel RNs</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <a href="/healthcare-staffing/nursing-staffing/" class="btn-navy py-3 px-6 text-xs font-bold inline-flex items-center gap-1.5">
+              <span>View All 17 Nursing Roles</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+            <span class="text-xs font-bold text-[#BC0605]">Nursys Verified</span>
+          </div>
+        </div>
+
+        {/* Division 2: Allied Health Staffing */}
+        <div class="p-8 sm:p-10 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#012150] text-white flex items-center justify-center">
+              <Activity class="w-6 h-6" />
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+              Allied Health Staffing Division
+            </h3>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              Licensed therapists, diagnostic imaging technologists, clinical laboratory professionals, and specialized clinical support staff.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 text-xs text-[#012150] font-semibold">
+              <span>• Physical Therapists (PT)</span>
+              <span>• Occupational Therapists</span>
+              <span>• Speech-Language Pathologists</span>
+              <span>• Respiratory Therapists (RRT)</span>
+              <span>• Radiologic Technologists</span>
+              <span>• Medical Lab Techs (MLT)</span>
+              <span>• Certified Surgical Techs</span>
+              <span>• Ultrasound & MRI Techs</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <a href="/healthcare-staffing/allied-health-staffing/" class="btn-red py-3 px-6 text-xs font-bold inline-flex items-center gap-1.5">
+              <span>View All Allied Health Roles</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+            <span class="text-xs font-bold text-[#012150]">ASCP / ARRT / ASHA</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* Clinical Compliance & Credential Guarantee */}
+  <section class="py-16 sm:py-24 bg-[#012150] text-white text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div class="max-w-3xl mb-14">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#D0DBEC] text-xs font-bold uppercase tracking-wider mb-3">
+          <Shield class="w-3.5 h-3.5 text-[#BC0605]" />
+          Clinical Governance & Safety
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
+          Rigorous Primary-Source Credentialing
+        </h2>
+        <p class="mt-4 text-base text-white/85 leading-relaxed font-normal">
+          In healthcare staffing, patient safety and statutory licensing are non-negotiable. USAMont ensures every clinician presented holds verified licenses, active certifications, and zero disciplinary findings.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">01 • Licensure</span>
+          <h4 class="text-base font-bold text-white">Nursys & Board Verifications</h4>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Direct real-time primary-source license validation across state nursing boards and allied health registries.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">02 • Exclusions</span>
+          <h4 class="text-base font-bold text-white">OIG, SAM & NPDB Clearance</h4>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Exhaustive searches of federal exclusion registries, Medicare fraud lists, and practitioner data banks.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">03 • Background</span>
+          <h4 class="text-base font-bold text-white">FBI & 10-Panel Drug Panels</h4>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Fingerprint-based criminal records investigation and certified 10-panel clinical urine drug screenings.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">04 • Coverage</span>
+          <h4 class="text-base font-bold text-white">Statutory W-2 & Malpractice</h4>
+          <p class="text-xs text-white/80 leading-relaxed">
+            100% direct statutory W-2 payroll with full workers' compensation and $1M/$3M professional medical liability insurance.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  {/* Dual CTA */}
+  <section class="py-16 sm:py-20 bg-[#FBFAF8] text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <h3 class="font-editorial text-3xl font-bold text-[#012150]">
+            Ready to Stabilize Your Hospital or Clinical Staffing?
+          </h3>
+          <p class="text-sm text-[#475569]">
+            Speak directly with a USAMont clinical staffing coordinator or submit your facility vacancy specifications.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex justify-start lg:justify-end gap-3">
+          <a href="/request-staff/?industry=healthcare" class="btn-red py-3.5 px-6 font-bold text-xs inline-flex items-center gap-2">
+            <span>Request Staffing Intake</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

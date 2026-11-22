@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobApplyForm from '@/features/applications/JobApplyForm';
+import { fetchJobBySlug } from '@/lib/supabase';
+
+const { jobSlug } = Astro.params;
+const job = jobSlug ? await fetchJobBySlug(jobSlug) : null;
+---
+
+<BaseLayout 
+  title={job ? `Apply for ${job.title} — USAMont` : 'Candidate Application — USAMont'}
+  description={job ? `Submit your application and resume for ${job.title} in ${job.location_display}.` : 'Submit your educator or therapist credentials.'}
+  noindex={true}
+>
+  {/* Institutional Header Section */}
+  <section class="border-b border-gray-100 bg-white pt-12 pb-14 sm:pt-16 sm:pb-18 relative overflow-hidden text-left">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#F0F4FA]/30 to-transparent pointer-events-none"></div>
+
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-2 mb-4">
+          <a href="/jobs/" class="text-xs font-bold uppercase tracking-wider text-[#2563EB] hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">arrow_back</span> Back to Open Roles
+          </a>
+          <span class="text-gray-300">/</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#475569]">Direct Application</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[50px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+          {job ? `Apply: ${job.title}` : 'Submit Candidate Application'}
+        </h1>
+
+        {job && (
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#475569]">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F4FA] text-[#2563EB] font-bold">
+              <span class="material-symbols-outlined text-[15px]">location_on</span>
+              {job.location_display}
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-[#012150] font-semibold">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              {job.employment_type}
+            </span>
+            {job.salary_range_display && (
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FDF2F2] text-[#BC0605] font-bold">
+                <span class="material-symbols-outlined text-[15px]">payments</span>
+                {job.salary_range_display}
+              </span>
+            )}
+          </div>
+        )}
+
+        <p class="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed">
+          Submit your contact details and resume below. Our placement team will review your credentials against this opening and connect for a confidential introductory discussion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Form Section */}
+  <section class="py-12 sm:py-16 bg-gray-50 border-b border-gray-100">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      {/* Interactive Form Island */}
+      <JobApplyForm job={job} client:load />
+
+      {/* Privacy Guarantee */}
+      <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-2 shadow-sm text-left">
+        <div class="flex items-center gap-2 text-[#012150] font-bold text-sm">
+          <span class="material-symbols-outlined text-[20px] text-[#BC0605]">lock</span>
+          <span>Candidate Confidentiality Standard</span>
+        </div>
+        <p class="leading-relaxed">
+          Your current school employer will never be contacted without your express authorization. All initial credential reviews and compensation alignments are handled privately with your dedicated USAMont recruitment advisor.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,235 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  theme: {
+    extend: {
+      colors: {
+        // --- Stitch Design System Primary & Secondary Tokens ---
+        primary: {
+          DEFAULT: '#1e4336',
+          container: '#365b4c',
+          fixed: '#c3ecd8',
+          'fixed-dim': '#a7cfbc',
+        },
+        'on-primary': '#ffffff',
+        'on-primary-container': '#a9d1be',
+        'on-primary-fixed': '#002116',
+        'on-primary-fixed-variant': '#294e3f',
+
+        secondary: {
+          DEFAULT: '#8d4d37',
+          container: '#fdaa8e',
+          fixed: '#ffdbd0',
+          'fixed-dim': '#ffb59d',
+        },
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#783c27',
+        'on-secondary-fixed': '#390c00',
+        'on-secondary-fixed-variant': '#703622',
+
+        tertiary: {
+          DEFAULT: '#4e3a09',
+          container: '#67511f',
+          fixed: '#ffdf9f',
+          'fixed-dim': '#e1c385',
+        },
+        'on-tertiary': '#ffffff',
+        'on-tertiary-container': '#e4c587',
+        'on-tertiary-fixed': '#261a00',
+        'on-tertiary-fixed-variant': '#584412',
+
+        // --- Stitch Surface Tones ---
+        surface: {
+          DEFAULT: '#fdf9ef',
+          bright: '#fdf9ef',
+          dim: '#dddad0',
+          tint: '#416656',
+          container: {
+            lowest: '#ffffff',
+            low: '#f7f3e9',
+            DEFAULT: '#f1eee4',
+            high: '#ece8de',
+            highest: '#e6e2d8',
+          }
+        },
+        'on-surface': '#1c1c16',
+        'on-surface-variant': '#414844',
+
+        // --- Stitch Signature Accent Colors ---
+        'soft-sky': '#DCEAF1',
+        'warm-peach': '#F2D8C9',
+        'fresh-sage': '#91AA96',
+        'pure-white': '#FFFFFF',
+        'surface-tint': '#416656',
+
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+
+        // --- Backwards-Compatible Legacy Brand Tokens ---
+        ivory: {
+          DEFAULT: '#FBFAF7',
+          50: '#FFFFFF',
+          100: '#FBFAF7',
+          200: '#F6F3ED',
+          300: '#EFEBE2',
+        },
+        sage: {
+          DEFAULT: '#E9F0E9',
+          50: '#F5F8F5',
+          100: '#E9F0E9',
+          200: '#D6E2D6',
+          300: '#BDCFBD',
+          400: '#A0B9A0',
+        },
+        mint: {
+          DEFAULT: '#DCEAE4',
+          50: '#F2F7F5',
+          100: '#DCEAE4',
+          200: '#C2DDD4',
+          300: '#A1CCC0',
+        },
+        blush: {
+          DEFAULT: '#F5E8E5',
+          50: '#FAF2F0',
+          100: '#F5E8E5',
+          200: '#EAD1CB',
+        },
+        champagne: {
+          DEFAULT: '#E9E0D2',
+          100: '#F4EFE7',
+          200: '#E9E0D2',
+          300: '#D8CCA9',
+        },
+        // --- USAMont Official Brand Palette ---
+        navy: {
+          DEFAULT: '#012150',
+          hover: '#001637',
+          dark: '#001637',
+          deep: '#00112B',
+          light: '#0D3674',
+          surface: '#F0F4FA',
+          border: '#D0DBEC',
+        },
+        red: {
+          DEFAULT: '#BC0605',
+          hover: '#9C0504',
+          dark: '#820403',
+          light: '#E02928',
+          surface: '#FDF2F2',
+          border: '#F8CECE',
+        },
+        'warm-white': {
+          DEFAULT: '#FBFAF8',
+          50: '#FFFFFF',
+          100: '#FBFAF8',
+          200: '#F5F3EE',
+          300: '#ECE8E0',
+        },
+        // --- Legacy Mappings Aligned to Official Identity ---
+        forest: {
+          DEFAULT: '#012150',
+          hover: '#001637',
+          dark: '#001637',
+          deep: '#00112B',
+          light: '#0D3674',
+        },
+        'vibrant-blue': {
+          DEFAULT: '#012150',
+          hover: '#001637',
+          dark: '#00112B',
+          light: '#0D3674',
+          bg: '#F0F4FA',
+        },
+        'fresh-green': {
+          DEFAULT: '#012150',
+          hover: '#001637',
+          light: '#0D3674',
+          bg: '#F0F4FA',
+        },
+        coral: {
+          DEFAULT: '#BC0605',
+          hover: '#9C0504',
+          light: '#E02928',
+          bg: '#FDF2F2',
+        },
+        'warm-yellow': {
+          DEFAULT: '#BC0605',
+          hover: '#9C0504',
+          light: '#F8CECE',
+          bg: '#FDF2F2',
+        },
+        'sky-blue': '#F0F4FA',
+        mint: '#F0F4FA',
+        peach: '#FDF2F2',
+        charcoal: {
+          DEFAULT: '#0F172A',
+          muted: '#475569',
+          light: '#64748B',
+          dark: '#020617',
+        },
+        border: {
+          DEFAULT: '#E2E8F0',
+          subtle: '#F1F5F9',
+          strong: '#CBD5E1',
+        }
+      },
+      fontFamily: {
+        serif: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        editorial: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        'headline-xl': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline-md': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline-sm': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'display-hero': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body-xl': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body-md': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label-md': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'caption': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      spacing: {
+        'space-xs': '0.25rem',
+        'space-sm': '0.5rem',
+        'space-md': '1rem',
+        'space-lg': '1.5rem',
+        'space-xl': '2.5rem',
+        'space-2xl': '4rem',
+        'gutter': '1.5rem',
+        'gutter-mobile': '1rem',
+        'margin': '3rem',
+        'margin-mobile': '1.25rem',
+      },
+      fontSize: {
+        'display-hero': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-hero-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-xl': ['42px', { lineHeight: '50px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-xl': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      boxShadow: {
+        'soft-sm': '0 2px 8px -2px rgba(30, 67, 54, 0.06), 0 1px 4px -1px rgba(30, 67, 54, 0.03)',
+        'soft': '0 8px 24px -4px rgba(30, 67, 54, 0.08), 0 2px 6px -1px rgba(30, 67, 54, 0.04)',
+        'soft-lg': '0 16px 36px -6px rgba(30, 67, 54, 0.12), 0 4px 12px -2px rgba(30, 67, 54, 0.05)',
+        'glass': '0 8px 32px 0 rgba(30, 67, 54, 0.1)',
+      },
+      borderRadius: {
+        'xl': '0.75rem',
+        '2xl': '1rem',
+        '3xl': '1.5rem',
+        'pill': '9999px',
+      }
+    },
+  },
+  plugins: [],
+}

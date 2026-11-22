@@ -1,0 +1,1071 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fetchPublishedJobs } from '@/lib/supabase';
+import { SITE_METADATA } from '@/lib/constants';
+import { 
+  ArrowRight, Check, ChevronRight, Briefcase, Shield, Clock, FileText, 
+  CheckCircle2, Building2, Users, GraduationCap, HeartHandshake, Sparkles,
+  Stethoscope, Factory, HardHat, Award, ArrowUpRight
+} from 'lucide-react';
+
+const dbJobs = await fetchPublishedJobs();
+
+const fallbackJobs = [
+  {
+    id: 'job-1',
+    title: 'Registered Nurse — Intensive Care Unit (ICU RN)',
+    slug: 'icu-registered-nurse-charlotte-nc',
+    discipline_label: 'Healthcare • Nursing',
+    location: 'Charlotte Metro Medical Center, NC',
+    employment_type: '13-Week Travel Contract',
+    salary_range_display: '$2,450 – $2,850 / Week + Travel Stipend',
+    category: 'healthcare'
+  },
+  {
+    id: 'job-2',
+    title: 'Special Education Teacher (Resource Specialist / RSP)',
+    slug: 'special-education-teacher-austin-tx',
+    discipline_label: 'Education • Instructional',
+    location: 'Austin Metro Area, TX',
+    employment_type: 'Full Academic Year W-2',
+    salary_range_display: '$68,000 – $84,000 / Year',
+    category: 'education'
+  },
+  {
+    id: 'job-3',
+    title: 'Lead Forklift Operator & Inventory Specialist',
+    slug: 'lead-forklift-operator-dallas-tx',
+    discipline_label: 'Light Industrial • Logistics',
+    location: 'Alliance Logistics Gateway, Dallas, TX',
+    employment_type: 'Temp-to-Hire Full-Time',
+    salary_range_display: '$21.50 – $25.00 / Hour + Overtime',
+    category: 'light_industrial'
+  }
+];
+
+const jobsList = (dbJobs && dbJobs.length > 0) ? dbJobs.slice(0, 3) : fallbackJobs;
+
+// Multi-Industry FAQ Schema for Homepage (AEO & Rich Results)
+const homeFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What industries does USAMont provide staffing solutions for?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'USAMont is a national talent and workforce solutions provider operating across three core industry sectors: 1) Education Staffing (special educators, school therapists, school psychologists, paraprofessionals); 2) Healthcare Staffing (Nurse Practitioners, Registered Nurses, LPNs, and Allied Health therapists and technologists); and 3) Light Industrial Staffing (warehouse, distribution, assembly, machine operations, and logistics).'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What employment model does USAMont use for placed talent?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'USAMont employs 100% of our placed professionals under a statutory W-2 direct payroll model. We assume full employer liability, payroll tax withholding, statutory workers\' compensation, unemployment coverage, and comprehensive commercial general and professional medical liability insurance.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How does USAMont verify credentials and licensing across industries?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every professional undergoes primary-source state licensing verification (via Nursys, State Departments of Education, and State Medical/Therapy Boards), FBI/DOJ fingerprint criminal background investigations, OIG/SAM/NPDB federal exclusion checks, and OSHA/equipment competency testing prior to candidate submission.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How quickly can USAMont fulfill staffing requisitions?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'For per-diem and urgent vacancy coverage, USAMont mobilizes qualified, credential-verified personnel within 24 to 48 hours. For travel contracts, full-academic-year school placements, or high-volume industrial shift ramp-ups, candidate dossiers are submitted within 48 to 72 business hours.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What procurement and contract arrangements are supported?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We partner with enterprise clients through standard Master Services Agreements (MSAs), Statements of Work (SOWs), and district/hospital vendor management systems (VMS). Staffing models include Travel/Contract assignments, Per-Diem/PRN shifts, Temp-to-Hire transitions, and Direct Hire permanent placement.'
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout 
+  title="USAMont — Talent & Workforce Solutions | Education, Healthcare & Industrial Staffing"
+  description="USAMont delivers specialized workforce solutions across the US: K-12 Education Staffing, Healthcare Nursing & Allied Health, and Light Industrial & Logistics on compliant W-2 contracts."
+  preloadImage="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+  jsonLd={homeFaqSchema}
+>
+
+  {/* =========================================================================
+      1. HERO SECTION — MULTI-INDUSTRY WORKFORCE POSITIONING
+  ========================================================================== */}
+  <section class="relative bg-[#FBFAF8] pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-slate-200/70">
+    {/* Refined Atmospheric Background Accent */}
+    <div class="absolute top-0 right-0 w-3/5 h-full bg-gradient-to-bl from-[#F0F4FA]/70 via-[#FDF2F2]/40 to-transparent -z-0 pointer-events-none"></div>
+
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        
+        {/* Left Column: Typography-Led Brand Statement */}
+        <div class="lg:col-span-7 space-y-6 text-left">
+          
+          <div data-gsap="hero-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-[#BC0605]"></span>
+            <span class="uppercase tracking-wider">TALENT & WORKFORCE SOLUTIONS • NATIONWIDE</span>
+          </div>
+
+          <h1 data-gsap="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[56px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
+            Connecting Businesses with the <span class="text-[#BC0605]">People Who Move Them</span> Forward.
+          </h1>
+
+          <p data-gsap="hero-desc" class="text-base sm:text-xl text-[#475569] leading-relaxed max-w-2xl font-normal">
+            Enterprise workforce solutions built for speed, compliance, and clinical precision. Delivering verified talent across <strong>K–12 Education</strong>, <strong>Healthcare & Nursing</strong>, and <strong>Light Industrial Logistics</strong> under a seamless statutory W-2 model.
+          </p>
+
+          {/* Action CTAs with Magnetic Physics */}
+          <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+            <a data-gsap="hero-cta" data-magnetic href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold shadow-md hover:shadow-lg flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>Request Staffing Support</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a data-gsap="hero-cta" data-magnetic href="/industries/" class="inline-flex items-center justify-center px-6 py-4 rounded-xl font-bold text-sm text-[#012150] bg-white hover:bg-[#F0F4FA] border border-slate-200 transition-all shadow-sm whitespace-nowrap">
+              <Briefcase class="w-4 h-4 mr-2 text-[#BC0605]" />
+              <span>Explore All Industries</span>
+            </a>
+          </div>
+
+          {/* Institutional Trust Ledger with Live Numerical Counters */}
+          <div class="pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#475569]">
+            <div data-gsap="hero-trust" class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#F0F4FA] text-[#012150] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong><span data-counter="100" data-counter-suffix="%">100%</span> W-2 Direct Payroll</strong> with full liability coverage</span>
+            </div>
+            <div data-gsap="hero-trust" class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong><span data-counter="50" data-counter-suffix="+ States">50+ States</span> Primary Source</strong> verified credentials</span>
+            </div>
+            <div data-gsap="hero-trust" class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#F0F4FA] text-[#012150] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+              <span><strong><span data-counter="24" data-counter-suffix="h">24h</span> Fast Turnaround</strong> dedicated account teams</span>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Right Column: Multi-Industry Photographic Composition */}
+        <div class="lg:col-span-5 relative">
+          
+          {/* Primary Editorial Image Frame */}
+          <div data-gsap="hero-photo" class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
+            <img 
+              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" 
+              alt="Multi-industry workforce professionals collaborating on modern enterprise operations"
+              class="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              loading="eager"
+              fetchpriority="high"
+              width="1200"
+              height="480"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#012150]/85 via-[#012150]/30 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6 text-white text-left">
+              <span class="px-3 py-1 rounded-md bg-[#BC0605] text-[11px] font-bold uppercase tracking-wider text-white inline-block mb-1.5 shadow-sm">
+                Multi-Industry Leadership
+              </span>
+              <p class="text-sm sm:text-base font-semibold text-white leading-snug">
+                Powering Essential US Operations: Classrooms, Hospital Units & Supply Chains
+              </p>
+            </div>
+          </div>
+
+          {/* Inset Credential Badge */}
+          <div data-gsap="hero-card" class="absolute -bottom-6 -left-4 sm:-left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3.5 max-w-[310px] text-left">
+            <div class="w-12 h-12 rounded-xl bg-[#012150] text-white flex items-center justify-center font-bold shrink-0">
+              <Award class="w-6 h-6 text-[#BC0605]" />
+            </div>
+            <div>
+              <div class="flex items-center gap-1 text-[11px] font-bold text-[#BC0605]">
+                <CheckCircle2 class="w-3.5 h-3.5" />
+                <span>Zero Client Liability</span>
+              </div>
+              <span class="text-xs font-bold text-[#012150] block leading-tight mt-0.5">Statutory W-2 Framework</span>
+              <span class="text-[10px] text-[#475569] block mt-0.5">Full Workers' Comp & Malpractice</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* =========================================================================
+      2. THREE INDUSTRY PILLARS — CORE SECTORS
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div data-gsap-head class="max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Three Core Industry Verticals</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold">
+          Tailored Staffing Solutions for <span class="text-[#BC0605]">America's Critical Sectors</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+          Each vertical operates with dedicated recruitment directors, industry-certified compliance officers, and specialized talent pools tailored to exact operational standards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        {/* Pillar 1: Education Staffing */}
+        <div data-gsap="serve-card" class="rounded-3xl border border-slate-200 bg-[#FBFAF8] overflow-hidden hover:border-[#012150] shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between">
+          <div>
+            <div class="h-56 relative overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" 
+                alt="Education Staffing - Special Education and School Therapy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#012150]/80 via-transparent to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#012150] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                  <GraduationCap class="w-3.5 h-3.5 text-[#BC0605]" />
+                  <span>K–12 Education</span>
+                </span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <p class="text-xs font-semibold text-white/90">Public Districts & Cooperatives</p>
+                <h3 class="text-2xl font-bold font-editorial text-white">Education Staffing</h3>
+              </div>
+            </div>
+
+            <div class="p-7 space-y-4">
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                Certified special education teachers, pediatric speech/occupational therapists, and behavioral specialists to fulfill mandatory IEP minutes and maintain campus compliance.
+              </p>
+
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Special Education Teachers (Mild/Mod & Mod/Severe)</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>School-Based Therapy (CCC-SLP, OTR/L, PT)</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Behavioral Intervention (BCBAs & RBTs)</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>School Psychologists & Paraprofessionals</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-7 pt-0">
+            <a href="/education-staffing/" class="w-full py-3 px-5 rounded-xl bg-[#012150] hover:bg-[#001637] text-white font-bold text-xs flex items-center justify-between transition-colors shadow-sm">
+              <span>Explore Education Division</span>
+              <ArrowRight class="w-4 h-4 text-[#BC0605]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Pillar 2: Healthcare Staffing */}
+        <div data-gsap="serve-card" class="rounded-3xl border border-slate-200 bg-[#FBFAF8] overflow-hidden hover:border-[#BC0605] shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between">
+          <div>
+            <div class="h-56 relative overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" 
+                alt="Healthcare Staffing - Travel Nursing and Allied Health"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#012150]/80 via-transparent to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#BC0605] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                  <Stethoscope class="w-3.5 h-3.5" />
+                  <span>Clinical Healthcare</span>
+                </span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <p class="text-xs font-semibold text-white/90">Hospitals, ASCs & Clinics</p>
+                <h3 class="text-2xl font-bold font-editorial text-white">Healthcare Staffing</h3>
+              </div>
+            </div>
+
+            <div class="p-7 space-y-4">
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                Source 17 verified nursing disciplines and 14 allied health roles. From high-acuity ICU/ER RNs and Nurse Practitioners to Physical Therapists and Rad Techs.
+              </p>
+
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Travel & Per-Diem Registered Nurses (ICU, ER, Med-Surg)</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Nurse Practitioners (NP) & LPN/LVNs</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Allied Physical, Occupational & Speech Therapists</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Radiologic, CT, MRI & Medical Lab Technologists</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-7 pt-0">
+            <a href="/healthcare-staffing/" class="w-full py-3 px-5 rounded-xl bg-[#BC0605] hover:bg-[#9C0504] text-white font-bold text-xs flex items-center justify-between transition-colors shadow-sm">
+              <span>Explore Healthcare Division</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Pillar 3: Light Industrial Staffing */}
+        <div data-gsap="serve-card" class="rounded-3xl border border-slate-200 bg-[#FBFAF8] overflow-hidden hover:border-[#012150] shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between">
+          <div>
+            <div class="h-56 relative overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" 
+                alt="Light Industrial Staffing - Warehouse and Logistics"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#012150]/80 via-transparent to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#012150] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                  <Factory class="w-3.5 h-3.5 text-[#BC0605]" />
+                  <span>Industrial & Logistics</span>
+                </span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <p class="text-xs font-semibold text-white/90">Supply Chains & Manufacturing</p>
+                <h3 class="text-2xl font-bold font-editorial text-white">Light Industrial Staffing</h3>
+              </div>
+            </div>
+
+            <div class="p-7 space-y-4">
+              <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                Reliable warehouse labor, certified forklift operators, assembly teams, and distribution personnel ready for peak volume, seasonal surges, and temp-to-hire needs.
+              </p>
+
+              <div class="space-y-2 pt-2 border-t border-slate-200/80">
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Warehouse Associate & Inventory Staging</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Certified Forklift & Material Handling Equipment</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Assembly Technicians & Precision Manufacturing</span>
+                </div>
+                <div class="flex items-center text-xs text-[#012150] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
+                  <span>Quality Control & Final Packaging Associates</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-7 pt-0">
+            <a href="/light-industrial-staffing/" class="w-full py-3 px-5 rounded-xl bg-[#012150] hover:bg-[#001637] text-white font-bold text-xs flex items-center justify-between transition-colors shadow-sm">
+              <span>Explore Industrial Division</span>
+              <ArrowRight class="w-4 h-4 text-[#BC0605]" />
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      3. HIGH-DEMAND DISCIPLINES SHOWCASE
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-[#FBFAF8] border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div data-gsap-head class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">High-Demand Disciplines</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold">
+            Verified Professionals <span class="text-[#BC0605]">Ready for Immediate Deployment</span>
+          </h2>
+        </div>
+        <a href="/industries/" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#012150] hover:text-[#BC0605] hover:underline whitespace-nowrap">
+          <span>View All 36+ Service Roles</span>
+          <ArrowRight class="w-3.5 h-3.5 text-[#BC0605]" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        {/* Role 1: Registered Nurse */}
+        <div data-gsap="solution-card" class="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#012150] hover:shadow-md transition-all group">
+          <div class="space-y-4">
+            <div class="h-48 rounded-2xl overflow-hidden shadow-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80" 
+                alt="Registered Nurse"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F0F4FA] text-[#012150] text-[11px] font-bold uppercase tracking-wider">
+              Healthcare • Nursing
+            </span>
+            <h3 class="text-xl font-bold text-[#012150]">Registered Nurse (RN)</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">
+              Acute bedside care for ICU, ER, Telemetry, and Med-Surg. 100% Nursys-verified licenses with active compact (eNLC) credentials.
+            </p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-slate-100">
+            <a href="/healthcare-staffing/nursing-staffing/registered-nurse/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] hover:underline flex items-center gap-1">
+              <span>View RN Staffing Details</span>
+              <ArrowRight class="w-3 h-3 text-[#BC0605]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Role 2: Special Education Teacher */}
+        <div data-gsap="solution-card" class="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#012150] hover:shadow-md transition-all group">
+          <div class="space-y-4">
+            <div class="h-48 rounded-2xl overflow-hidden shadow-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80" 
+                alt="Special Education Teacher"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F0F4FA] text-[#012150] text-[11px] font-bold uppercase tracking-wider">
+              Education • Instructional
+            </span>
+            <h3 class="text-xl font-bold text-[#012150]">Special Education Teachers</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">
+              Certified mild/moderate and moderate/severe educators for RSP, SDC, and co-taught inclusion classes with IEP expertise.
+            </p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-slate-100">
+            <a href="/education-staffing/special-education-staffing/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] hover:underline flex items-center gap-1">
+              <span>View SPED Details</span>
+              <ArrowRight class="w-3 h-3 text-[#BC0605]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Role 3: Physical Therapist */}
+        <div data-gsap="solution-card" class="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#BC0605] hover:shadow-md transition-all group">
+          <div class="space-y-4">
+            <div class="h-48 rounded-2xl overflow-hidden shadow-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" 
+                alt="Physical Therapist"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FDF2F2] text-[#BC0605] text-[11px] font-bold uppercase tracking-wider">
+              Healthcare • Allied
+            </span>
+            <h3 class="text-xl font-bold text-[#012150]">Physical Therapist (PT)</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">
+              Licensed DPT clinicians for acute inpatient rehab, outpatient orthopedics, and pediatric developmental clinics.
+            </p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-slate-100">
+            <a href="/healthcare-staffing/allied-health-staffing/physical-therapist/" class="text-xs font-bold text-[#BC0605] hover:underline flex items-center gap-1">
+              <span>View PT Staffing Details</span>
+              <ArrowRight class="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+
+        {/* Role 4: Warehouse & Logistics */}
+        <div data-gsap="solution-card" class="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#012150] hover:shadow-md transition-all group">
+          <div class="space-y-4">
+            <div class="h-48 rounded-2xl overflow-hidden shadow-sm">
+              <img 
+                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=80" 
+                alt="Warehouse and Logistics Staffing"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F0F4FA] text-[#012150] text-[11px] font-bold uppercase tracking-wider">
+              Light Industrial
+            </span>
+            <h3 class="text-xl font-bold text-[#012150]">Warehouse & Logistics</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">
+              OSHA-certified forklift drivers, inventory staging leads, order pickers, and shipping specialists for peak volume surges.
+            </p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-slate-100">
+            <a href="/light-industrial-staffing/warehouse-staffing/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] hover:underline flex items-center gap-1">
+              <span>View Warehouse Details</span>
+              <ArrowRight class="w-3 h-3 text-[#BC0605]" />
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      4. WHY USAMONT — OFFICIAL MIDNIGHT NAVY SECTION WITH MOUNTAIN VECTOR
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-[#012150] text-white text-left relative overflow-hidden">
+    {/* Subtle Mountain Accent in Background with Dynamic SVG Vector Drawing */}
+    <div class="absolute -right-16 -bottom-12 w-[460px] h-[280px] opacity-15 pointer-events-none hidden sm:block overflow-hidden">
+      <svg id="mountain-draw-svg" viewBox="0 0 500 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <path id="mountain-peak-1" d="M30 220 L160 45 L280 185" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="mountain-peak-2" d="M210 200 L345 65 L480 220" stroke="#BC0605" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="mountain-ridge" d="M15 225 Q 240 180 495 225" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 6" />
+      </svg>
+    </div>
+
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 relative z-10">
+      
+      <div data-gsap-head class="max-w-3xl mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#D0DBEC] text-xs font-bold uppercase tracking-wider mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605]"></span>
+          Institutional Reliability
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
+          Why Enterprise Leaders Choose <span class="text-[#BC0605]">USAMont</span>
+        </h2>
+        <p class="mt-4 text-base text-white/85 leading-relaxed font-normal">
+          We combine specialized industry vertical expertise with enterprise-grade legal, payroll, and credentialing infrastructure. Zero co-employment liability, complete transparency.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-bold text-base shadow-sm">
+            1
+          </div>
+          <h3 class="text-lg font-bold text-white">100% Statutory W-2 Model</h3>
+          <p class="text-xs text-white/80 leading-relaxed">
+            All candidates are employed directly on statutory W-2 payroll with comprehensive general liability, workers' comp, and professional malpractice coverage.
+          </p>
+        </div>
+
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-white text-[#012150] flex items-center justify-center font-bold text-base shadow-sm">
+            2
+          </div>
+          <h3 class="text-lg font-bold text-white">Primary-Source Credentialing</h3>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Every candidate undergoes primary-source state licensing validation (Nursys, DOE), FBI fingerprinting, and OIG/SAM/NPDB exclusion querying.
+          </p>
+        </div>
+
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-bold text-base shadow-sm">
+            3
+          </div>
+          <h3 class="text-lg font-bold text-white">Dedicated Vertical Teams</h3>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Our specialized coordinators speak your operational language: clinical nurse liaisons, educational consultants, and industrial safety managers.
+          </p>
+        </div>
+
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+          <div class="w-11 h-11 rounded-xl bg-white text-[#012150] flex items-center justify-center font-bold text-base shadow-sm">
+            4
+          </div>
+          <h3 class="text-lg font-bold text-white">Flexible Procurement Terms</h3>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Transparent hourly billing, Master Services Agreements, single-term coverage, rapid surge staffing, and contract-to-hire transition pathways.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
+        <span class="text-sm font-semibold">Ready to discuss staffing requirements with our vertical directors?</span>
+        <a href="/request-staff/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#BC0605] text-white font-bold hover:bg-[#9C0504] transition-colors shadow-md">
+          <span>Schedule Workforce Consultation</span>
+          <ArrowRight class="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      5. HOW IT WORKS — STREAMLINED COORDINATION PROTOCOL
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div data-gsap-head class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Streamlined Coordination Protocol</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold">
+          From Intake to <span class="text-[#BC0605]">Operational Success</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#475569]">
+          Four transparent steps designed to eliminate administrative burden and accelerate placement across all industries.
+        </p>
+      </div>
+
+      <div id="how-it-works-timeline" class="relative">
+        {/* Animated Connecting Track */}
+        <div class="hidden md:block absolute top-[52px] left-[12%] right-[12%] h-[3px] bg-slate-200/80 z-0 rounded-full overflow-hidden">
+          <div id="process-progress-bar" class="h-full bg-gradient-to-r from-[#012150] via-[#BC0605] to-[#012150] w-full origin-left scale-x-0"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
+        
+        {/* Step 1 */}
+        <div data-gsap="how-step" class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm space-y-3.5 relative">
+          <div class="w-12 h-12 rounded-xl bg-[#012150] text-white flex items-center justify-center font-extrabold text-base mb-2">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-[#012150]">Intake & Requirement Scoping</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Submit your vacancy details, shift schedules, and required certifications through our online requisition portal.
+          </p>
+          <span class="text-[11px] font-bold text-[#012150] block pt-2">Response within 24 hours</span>
+        </div>
+
+        {/* Step 2 */}
+        <div data-gsap="how-step" class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm space-y-3.5 relative">
+          <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-extrabold text-base mb-2">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-[#012150]">Candidate Matching</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Vertical coordinators deliver pre-vetted, primary-source credentialed candidate dossiers aligned to your technical needs.
+          </p>
+          <span class="text-[11px] font-bold text-[#BC0605] block pt-2">Full compliance binders</span>
+        </div>
+
+        {/* Step 3 */}
+        <div data-gsap="how-step" class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm space-y-3.5 relative">
+          <div class="w-12 h-12 rounded-xl bg-[#012150] text-white flex items-center justify-center font-extrabold text-base mb-2">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-[#012150]">Client Evaluation</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Conduct direct virtual or on-site interviews. Your hiring managers maintain final selection and approval authority.
+          </p>
+          <span class="text-[11px] font-bold text-[#012150] block pt-2">You hold final selection authority</span>
+        </div>
+
+        {/* Step 4 */}
+        <div data-gsap="how-step" class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm space-y-3.5 relative">
+          <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-extrabold text-base mb-2">
+            04
+          </div>
+          <h3 class="text-lg font-bold text-[#012150]">Deployment & W-2 Payroll</h3>
+          <p class="text-xs text-[#475569] leading-relaxed">
+            Seamless facility or campus orientation, statutory payroll execution, workers' comp coverage, and dedicated account support.
+          </p>
+          <span class="text-[11px] font-bold text-[#BC0605] block pt-2">Dedicated account manager</span>
+        </div>
+
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      6. FEATURED ASSIGNMENTS — MULTI-INDUSTRY JOB PREVIEWS
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-[#FBFAF8] border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div data-gsap-head class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-1">Career Opportunities</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold">
+            Featured <span class="text-[#BC0605]">Nationwide Roles</span>
+          </h2>
+        </div>
+        <a href="/jobs/" class="btn-outline-navy text-xs font-bold py-2.5 px-4 flex items-center gap-1 self-start sm:self-auto whitespace-nowrap">
+          <span>Browse All Available Roles</span>
+          <ArrowRight class="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {jobsList.map((job) => (
+          <div data-gsap="job-card" class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2.5 py-1 rounded-md bg-[#F0F4FA] text-[#012150] font-bold uppercase text-[10px] tracking-wider">
+                  {job.discipline_label || job.category || 'Specialized Staffing'}
+                </span>
+                <span class="text-slate-400 font-semibold text-[11px]">W-2 Direct</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-[#012150] group-hover:text-[#BC0605] transition-colors leading-snug">
+                <a href={`/jobs/${job.slug}/`}>
+                  {job.title}
+                </a>
+              </h3>
+
+              <div class="flex items-center gap-1.5 text-xs text-[#475569]">
+                <span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
+                <span>{job.location_display || job.location}</span>
+              </div>
+
+              {job.salary_range_display && (
+                <div class="pt-2">
+                  <span class="inline-block px-3 py-1.5 rounded-lg bg-[#FDF2F2] text-[#BC0605] font-bold text-xs border border-[#F8CECE]">
+                    {job.salary_range_display}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div class="pt-6 mt-4 border-t border-slate-100 flex items-center justify-between">
+              <a href={`/jobs/${job.slug}/`} class="text-xs font-bold text-[#475569] hover:text-[#012150]">
+                View Details
+              </a>
+              <a href={`/apply/${job.slug}/`} class="btn-red py-2.5 px-4 text-xs font-bold">
+                Apply Now
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      7. MULTI-INDUSTRY FAQS — AEO / GEO OPTIMIZED
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      
+      <div data-gsap-head class="max-w-2xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block mb-2">Answers to Common Inquiries</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold">
+          Frequently Asked Questions About <span class="text-[#BC0605]">USAMont Staffing</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#475569]">
+          Direct answers to key operational, credentialing, and contracting questions from hiring executives and candidates.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        {/* FAQ 1 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">01 • Industry Verticals</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            What industries does USAMont specialize in?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            USAMont delivers specialized workforce solutions across three core verticals: K–12 Education Staffing (special educators, therapists, psychologists), Healthcare Staffing (travel and contract nursing, allied health), and Light Industrial Staffing (warehouse, manufacturing, assembly, and distribution).
+          </p>
+        </div>
+
+        {/* FAQ 2 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">02 • Legal Structure</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            What is the benefit of the statutory W-2 model?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Unlike 1099 independent contractor platforms that expose clients to IRS audits and misclassification fines, USAMont serves as the statutory W-2 employer. We manage payroll withholding, statutory workers' compensation, and comprehensive commercial liability insurance.
+          </p>
+        </div>
+
+        {/* FAQ 3 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">03 • Compliance Standards</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            How does USAMont verify licenses and certifications?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Our credentialing specialists conduct primary-source licensing verification via Nursys, state education boards, and allied health agencies. We complete federal FBI/DOJ fingerprinting, 10-panel drug screens, and OIG/SAM/NPDB exclusion queries before candidate profile delivery.
+          </p>
+        </div>
+
+        {/* FAQ 4 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">04 • Response Speed</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            How fast can our facility review candidate portfolios?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Upon intake, our placement coordinators match credential-cleared personnel from our active national talent registry. Verified candidate dossiers are typically submitted for client evaluation within 24 to 48 business hours.
+          </p>
+        </div>
+
+        {/* FAQ 5 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">05 • Staffing Models</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            What staffing arrangements do you support?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            We provide 13-week travel healthcare contracts, full academic-year school placements, per-diem PRN shift relief, temp-to-hire trial arrangements, and direct-hire executive search with transparent conversion schedules.
+          </p>
+        </div>
+
+        {/* FAQ 6 */}
+        <div class="p-7 rounded-3xl bg-[#FBFAF8] border border-slate-200 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#012150] block">06 • Enterprise Procurement</span>
+          <h3 class="text-lg font-bold text-[#012150] leading-snug">
+            How do we initiate a Master Services Agreement (MSA)?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Enterprise procurement teams and hiring managers can submit a requisition online or contact our corporate contracts desk. We provide standardized MSAs or review client-issued vendor management contracts and RFPs promptly.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      8. DUAL CONVERSION PILLARS — CANDIDATE (NAVY) & CLIENT INTAKE (RED)
+  ========================================================================== */}
+  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        {/* Candidate Pillar */}
+        <div data-gsap="cta-candidate" class="lg:col-span-5 bg-[#012150] text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[#D0DBEC] text-[11px] font-bold uppercase tracking-wider">
+              For Healthcare, Educators & Industrial Talent
+            </span>
+            <h3 class="font-editorial text-3xl font-bold text-white leading-tight">
+              Elevate Your Career with America's Premier Workforce Partner
+            </h3>
+            <p class="text-sm text-white/85 leading-relaxed font-normal">
+              Join a high-caliber network that values your professional expertise. Enjoy competitive weekly W-2 pay, clinical supervision, comprehensive benefits, and nationwide opportunities.
+            </p>
+
+            <ul class="space-y-2.5 pt-2 text-xs text-white/90">
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
+                <span>Weekly Statutory W-2 Direct Deposit Payroll</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
+                <span>Medical, Dental, Vision & 401(k) Retirement Eligibility</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
+                <span>Dedicated Clinical Mentorship & Safety Orientation</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
+                <span>State Licensure & Certification Reimbursement</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row gap-3">
+            <a data-magnetic href="/apply/" class="btn-red py-3.5 px-6 font-bold text-xs whitespace-nowrap">
+              <span>Submit Candidate Profile</span>
+              <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+            </a>
+            <a data-magnetic href="/careers/" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-white/40 text-white font-bold text-xs hover:bg-white/10 transition-colors whitespace-nowrap">
+              <span>Explore Benefits</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Client Consultation Pillar */}
+        <div data-gsap="cta-client" class="lg:col-span-7 bg-[#001637] text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[#D0DBEC] text-[11px] font-bold uppercase tracking-wider">
+              For Facility Directors & Employers
+            </span>
+            <h3 class="font-editorial text-3xl font-bold text-white leading-tight">
+              Request a Specialized Staffing Consultation
+            </h3>
+            <p class="text-sm text-white/85 leading-relaxed font-normal">
+              Tell us your vacancy or surge volume requirements. An industry vertical director will review your specifications and respond within 24 hours.
+            </p>
+          </div>
+
+          {/* Consultation Form with Industry Selector */}
+          <form id="district-consult-form" class="space-y-3.5 bg-white/10 p-5 rounded-2xl border border-white/15">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Target Industry *</label>
+                <select 
+                  name="industry" 
+                  required 
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                >
+                  <option value="healthcare">Healthcare Staffing (Nursing & Allied)</option>
+                  <option value="education">Education Staffing (K–12 Districts)</option>
+                  <option value="light_industrial">Light Industrial & Logistics</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Organization / Facility Name *</label>
+                <input 
+                  type="text" 
+                  name="organization_name" 
+                  required 
+                  placeholder="e.g. Memorial Health System / Lincoln USD"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Administrator / Contact Name *</label>
+                <input 
+                  type="text" 
+                  name="contact_name" 
+                  required 
+                  placeholder="e.g. Sarah Jenkins"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Work Email Address *</label>
+                <input 
+                  type="email" 
+                  name="email" 
+                  required 
+                  placeholder="sjenkins@facility.org"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Phone Number *</label>
+                <input 
+                  type="tel" 
+                  name="phone" 
+                  required 
+                  placeholder="(555) 000-0000"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-white/90 mb-1">Positions Needed / Headcount *</label>
+                <input 
+                  type="text" 
+                  name="positions_needed" 
+                  required 
+                  placeholder="e.g. 3 ICU RNs, 2 SPED Teachers, or 10 Forklift Drivers"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
+                />
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/10 border border-white/20 text-left">
+                <input 
+                  id="home-consent-checkbox"
+                  type="checkbox" 
+                  name="privacy_consent" 
+                  value="true" 
+                  required 
+                  class="mt-0.5 w-4 h-4 rounded border-white/30 text-[#BC0605] focus:ring-[#BC0605] shrink-0 cursor-pointer" 
+                />
+                <label for="home-consent-checkbox" class="text-[11px] text-white/90 leading-relaxed cursor-pointer select-none">
+                  I agree to receive SMS/text messages, phone calls, and emails from <strong class="text-white font-semibold">USAMont</strong> regarding job opportunities, staffing services, and account-related updates. Message and data rates may apply. Message frequency may vary. Reply STOP to opt out and HELP for assistance. By checking this box, I acknowledge that I have read and agree to the <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Privacy Policy</a> and <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Terms & Conditions</a>.
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <button 
+                type="submit" 
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#BC0605] hover:bg-[#9C0504] text-white font-bold text-xs transition-colors shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <span>Submit Staffing Request</span>
+                <ArrowRight class="w-3.5 h-3.5" />
+              </button>
+              <a href="/request-staff/" class="text-[11px] text-[#D0DBEC] hover:text-white hover:underline whitespace-nowrap">
+                Need multi-role wizard? Open Full Intake &rarr;
+              </a>
+            </div>
+
+            <div id="consult-msg" class="hidden text-xs py-2 px-3 rounded-lg text-center"></div>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {/* Client Form AJAX Script */}
+  <script is:inline>
+    const form = document.getElementById('district-consult-form');
+    const msg = document.getElementById('consult-msg');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = 'Submitting...';
+        msg.classList.add('hidden');
+
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        try {
+          const res = await fetch('/api/staffing-request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-[#FDF2F2] text-[#BC0605] font-bold block border border-[#F8CECE]';
+            msg.innerText = 'Request received! Reference: ' + (data.requestId || 'USAM-CONFIRMED') + '. A specialized vertical director will contact you within 24 hours.';
+            form.reset();
+          } else {
+            msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-red-100 text-red-700 font-bold block';
+            msg.innerText = data.error || 'Failed to submit. Please try again.';
+          }
+        } catch (err) {
+          msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-red-100 text-red-700 font-bold block';
+          msg.innerText = 'Network error. Please try again.';
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      });
+    }
+  </script>
+
+  {/* GSAP Client Animations Controller */}
+  <script src="../scripts/gsap-init.ts"></script>
+
+</BaseLayout>

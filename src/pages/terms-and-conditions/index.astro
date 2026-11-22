@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_METADATA } from '@/lib/constants';
+import { Shield, FileText, Scale, MessageSquare, ArrowRight } from 'lucide-react';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usamont.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Terms and Conditions', item: 'https://usamont.com/terms-and-conditions/' }
+  ]
+};
+---
+
+<BaseLayout 
+  title="Terms & Conditions — USAMont"
+  description="Terms and Conditions governing access to and use of the USAMont website, staffing services, and communications."
+  jsonLd={breadcrumbSchema}
+>
+  {/* Header Section */}
+  <section class="border-b border-slate-200 bg-[#FBFAF8] pt-14 pb-14 sm:pt-18 sm:pb-18">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-bold tracking-wide mb-4">
+          <Scale class="w-3.5 h-3.5" />
+          <span class="uppercase tracking-wider">LEGAL AGREEMENT & SERVICE TERMS</span>
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold tracking-tight">
+          Terms & Conditions
+        </h1>
+        <p class="mt-4 text-sm text-[#475569] leading-relaxed">
+          Last updated: June 2025 • Governing the USAMont website and workforce services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Main Content */}
+  <section class="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 prose prose-stone text-sm text-[#334155] leading-relaxed space-y-10 text-left">
+      
+      <div>
+        <p class="text-base text-[#012150] font-medium leading-relaxed">
+          These Terms and Conditions (“Terms”) govern your access to and use of the USAMont website and services. By using our site, you agree to these Terms.
+        </p>
+      </div>
+
+      {/* Use of the Website */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Use of the Website</h2>
+        <p>
+          You agree to use the website only for lawful purposes and in a manner that does not infringe the rights of others or restrict their use of the site.
+        </p>
+      </div>
+
+      {/* Accounts & Submissions */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Accounts & Submissions</h2>
+        <p>
+          When you submit a resume, contact form, or talent request, you represent that all information provided is accurate and up to date. You are responsible for the confidentiality of any credentials you provide.
+        </p>
+      </div>
+
+      {/* Intellectual Property */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Intellectual Property</h2>
+        <p>
+          All content on this website, including logos, text, graphics, and design, is the property of USAMont or its licensors and is protected by US and international copyright and trademark laws.
+        </p>
+      </div>
+
+      {/* Third-Party Links */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Third-Party Links</h2>
+        <p>
+          Our site may contain links to third-party websites. We are not responsible for the content, privacy practices, or availability of any external sites.
+        </p>
+      </div>
+
+      {/* Placement Services */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Placement Services</h2>
+        <ul class="list-disc pl-5 mt-2 space-y-1.5">
+          <li>USAMont acts as an independent staffing agency and does not guarantee placement in any specific role.</li>
+          <li>Employer clients retain final hiring authority over any candidate presented.</li>
+          <li>Fees, if applicable, are governed by separate written agreements.</li>
+        </ul>
+      </div>
+
+      {/* Limitation of Liability */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Limitation of Liability</h2>
+        <p>
+          To the fullest extent permitted by law, USAMont is not liable for any indirect, incidental, or consequential damages arising from your use of our website or services.
+        </p>
+      </div>
+
+      {/* Indemnification */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Indemnification</h2>
+        <p>
+          You agree to indemnify and hold USAMont harmless from any claims arising out of your violation of these Terms or misuse of our services.
+        </p>
+      </div>
+
+      {/* Governing Law */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Governing Law</h2>
+        <p>
+          These Terms are governed by the laws of the United States and the State where USAMont maintains its principal operations, without regard to conflict-of-law principles.
+        </p>
+      </div>
+
+      {/* Changes */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Changes</h2>
+        <p>
+          We reserve the right to modify these Terms at any time. Updated Terms will be posted with a revised effective date.
+        </p>
+      </div>
+
+      {/* Text Message Communications */}
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#F0F4FA] border border-blue-200/80 space-y-5">
+        <div class="flex items-center gap-2 text-[#012150] font-bold">
+          <MessageSquare class="w-4 h-4 text-[#BC0605]" />
+          <h2 class="text-xl font-bold m-0">Text Message Communications</h2>
+        </div>
+        
+        <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+          We use text messaging to communicate with you about your service. Normal messaging rates apply and the frequency of messages may vary. Mobile Carriers are not liable for delayed or undelivered messages.
+        </p>
+
+        <div>
+          <h3 class="font-bold text-[#012150] text-sm mb-1">Data Privacy</h3>
+          <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+            No mobile information will be shared with third parties/affiliates for marketing/promotional purposes. All other categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-[#012150] text-sm mb-1">Opt-Out Option</h3>
+          <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+            Opt-out of text message communications. You may opt out of text messaging at any time by replying to any message with <strong>STOP</strong>, or contacting us at <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>. This will end the communications from that particular phone number. You may continue to receive service-related and other non-marketing text messages from other phone numbers managed by Company, and you may opt out of those similarly.
+          </p>
+        </div>
+      </div>
+
+      {/* Contact */}
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Contact</h2>
+        <p>
+          Questions about these Terms? Email us at <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  {/* CTA Section */}
+  <section class="py-12 bg-[#012150] text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h3 class="text-2xl font-bold font-editorial">Looking for Staffing Support or Career Opportunities?</h3>
+      <p class="mt-2 text-slate-300 text-sm">Our workforce specialists are available to answer your questions.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <a href="/request-staff/" class="btn-red py-3 px-6 text-sm font-bold flex items-center gap-2">
+          <span>Request Staffing</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+        <a href="/contact/" class="inline-flex items-center px-6 py-3 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

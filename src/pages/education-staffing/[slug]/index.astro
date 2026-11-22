@@ -1,0 +1,13 @@
+---
+import { EDUCATION_SPECIALTIES } from '@/data/roles';
+import RoleServicePageTemplate from '@/components/cards/RoleServicePageTemplate.astro';
+
+const { slug } = Astro.params;
+const roleData = slug ? EDUCATION_SPECIALTIES[slug] : undefined;
+
+if (!roleData) {
+  return Astro.redirect('/education-staffing/');
+}
+---
+
+<RoleServicePageTemplate role={roleData} />

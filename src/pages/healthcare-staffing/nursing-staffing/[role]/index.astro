@@ -1,0 +1,13 @@
+---
+import { NURSING_ROLES } from '@/data/roles';
+import RoleServicePageTemplate from '@/components/cards/RoleServicePageTemplate.astro';
+
+const { role } = Astro.params;
+const roleData = role ? NURSING_ROLES[role] : undefined;
+
+if (!roleData) {
+  return Astro.redirect('/healthcare-staffing/nursing-staffing/');
+}
+---
+
+<RoleServicePageTemplate role={roleData} />
