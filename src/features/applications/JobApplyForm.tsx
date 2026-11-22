@@ -18,6 +18,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
     preferred_work_location: job ? job.location_display : '',
     category: job ? job.category : 'special_education',
     primary_role: job ? job.title : '',
+    tax_preference: 'W-2 Direct Payroll',
     years_of_experience: '3–5 years',
     highest_education: "Master's Degree",
     licenses_held: '',
@@ -107,6 +108,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       data.append('primary_role', formData.primary_role || (job ? job.title : 'Education Professional'));
       data.append('years_of_experience', formData.years_of_experience);
       data.append('highest_education', formData.highest_education);
+      data.append('tax_preference', formData.tax_preference);
       data.append('licenses_held', formData.licenses_held);
       data.append('certifications_held', formData.certifications_held);
       data.append('availability_date', formData.availability_date);
@@ -421,6 +423,20 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
                 <option value="Master's Degree">Master's Degree (M.Ed., M.S., M.A.)</option>
                 <option value="Specialist Degree">Specialist Degree (Ed.S.)</option>
                 <option value="Doctorate">Doctorate (Ph.D., Ed.D., Psy.D., OTD)</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-charcoal block">Preferred Compensation Model</label>
+              <select
+                name="tax_preference"
+                value={formData.tax_preference}
+                onChange={handleInputChange}
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-forest/30"
+              >
+                <option value="W-2 Direct Payroll">W-2 Direct Payroll (Statutory Withholding & Benefits)</option>
+                <option value="1099 Independent Contractor">1099 Independent Contractor (LLC / Specialty)</option>
+                <option value="Open to Either Model">Open to Either (W-2 or 1099)</option>
               </select>
             </div>
 

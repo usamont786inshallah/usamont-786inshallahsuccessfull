@@ -139,6 +139,7 @@ export default function RequestStaffForm() {
     end_date: '',
     hours_per_week: '37.5 Hours / Week',
     hours_per_day: '7.5 Hours / Day',
+    tax_model: 'Statutory W-2 & 1099 Flexible',
     contract_duration: 'Full Academic Year (10 Months)',
     work_arrangement: 'On-site Facility Placement',
     schedule_type: 'Full-time',
@@ -1056,6 +1057,24 @@ export default function RequestStaffForm() {
                   <option value="Temp-to-Hire (90-Day Trial)">Temp-to-Hire (90-Day Evaluation)</option>
                   <option value="Direct Hire / Permanent Placement">Direct Hire / Permanent Placement</option>
                   <option value="Per-Diem / PRN Shift Coverage">Per-Diem / PRN Shift Coverage</option>
+                </select>
+              </div>
+
+              {/* Tax & Payroll Framework (W-2 vs 1099) */}
+              <div className="space-y-1.5 sm:col-span-2">
+                <label className="text-xs font-semibold text-[#012150] block flex items-center justify-between">
+                  <span>Payroll & Tax Engagement Framework</span>
+                  <span className="text-[11px] font-bold text-[#BC0605]">W-2 & 1099 Available</span>
+                </label>
+                <select
+                  name="tax_model"
+                  value={formData.tax_model}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#012150]/20 font-medium"
+                >
+                  <option value="Statutory W-2 & 1099 Flexible">Both W-2 & 1099 Flexible (Candidate Preference / District SOW)</option>
+                  <option value="Statutory W-2 (Full Employer of Record & Statutory Withholding)">Statutory W-2 (Full Employer of Record, Zero Client Liability & Benefits)</option>
+                  <option value="1099 Independent Contractor (Corporate / Specialty LLC)">1099 Independent Contractor (Specialty / Clinician Corporate Entity)</option>
                 </select>
               </div>
 
