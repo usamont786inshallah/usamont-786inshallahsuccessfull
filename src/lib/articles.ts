@@ -54,7 +54,7 @@ export const ARTICLES: Article[] = [
     content: [
       'District HR directors and chief financial officers often weigh the tradeoffs between direct permanent hiring and contract workforce solutions. While permanent staffing represents the long-term ideal for core faculty, contract staffing offers crucial operational advantages in specialized or volatile educational scenarios.',
       'First is time-to-fill: Sourcing and onboarding a certified bilingual school psychologist or specialized BCBA through standard district posting procedures often takes months. A specialized education staffing agency with pre-screened candidate pipelines can often present verified professionals within days.',
-      'Second is risk mitigation: Contract staffing bundles recruitment costs, credential vetting, employer payroll taxes, workers’ compensation, and professional liability into a single predictable hourly rate. If caseload needs change or a student moves out of district, contracts offer clean flexibility that aligns staffing directly to actual student enrollment.'
+      'Second is administrative predictability: Contract staffing consolidates recruiting, credential verification, and W-2 payroll tax administration or 1099 contractor coordination into an agreed hourly billing structure aligned to student enrollment needs.'
     ]
   },
   {
@@ -99,7 +99,7 @@ export const ARTICLES: Article[] = [
     summary: 'Navigating Master Services Agreements (MSAs), Requests for Proposals (RFPs), and credential audits when engaging education staffing partners.',
     content: [
       'For school business officials, superintendents, and human resources directors, executing contract staffing agreements requires balancing budget constraints, procurement bylaws, and strict student safety mandates.',
-      'The foundation of compliant contract staffing begins with clear Master Services Agreements (MSAs). School districts must ensure that external staffing partners assume complete statutory employer responsibilities—including direct W-2 payroll, federal and state tax withholdings, workers’ compensation, and comprehensive professional malpractice coverage.',
+      'The foundation of compliant contract staffing begins with clear Master Services Agreements (MSAs). School districts should define employer responsibilities clearly—covering W-2 payroll and tax withholdings or compliant 1099 independent contractor terms as mutually agreed.',
       'Additionally, compliance dossiers must be auditable: primary-source verification of state department of education licenses, FBI and DOJ fingerprint background clearances, National Sex Offender Registry checks, and tuberculosis screenings must be delivered before any professional enters a school building.',
       'By establishing standardized procurement workflows and proactive staffing pipelines, districts safeguard instructional continuity while maintaining complete fiscal and regulatory integrity.'
     ]

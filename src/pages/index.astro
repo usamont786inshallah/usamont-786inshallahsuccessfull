@@ -63,7 +63,7 @@ const homeFaqSchema = {
       name: 'What employment and tax models does USAMont support?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'USAMont provides both statutory W-2 employment and compliant 1099 independent contractor models. For W-2 placements, we assume complete employer liability, tax withholding, workers\' compensation, and professional malpractice insurance. For specialized clinicians, locum tenens, and consultants operating corporate entities, we support fully vetted 1099 independent contractor arrangements.'
+        text: 'USAMont provides both statutory W-2 employment and compliant 1099 independent contractor models. For W-2 placements, USAMont administers direct payroll, statutory employer tax withholdings, workers\' compensation, and contractor onboarding. For specialized clinicians and consultants operating independent entities, we support compliant 1099 independent contractor agreements.'
       }
     },
     {
@@ -71,7 +71,7 @@ const homeFaqSchema = {
       name: 'How does USAMont verify credentials and licensing across industries?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every professional undergoes primary-source state licensing verification (via Nursys, State Departments of Education, and State Medical/Therapy Boards), FBI/DOJ fingerprint criminal background investigations, OIG/SAM/NPDB federal exclusion checks, and OSHA/equipment competency testing prior to candidate submission.'
+        text: 'Every professional undergoes primary-source state licensing verification (via Nursys, State Departments of Education, and State Medical/Therapy Boards), background checks and screening per client facility requirements and applicable law, and OIG/SAM/NPDB exclusion checks prior to candidate submission.'
       }
     },
     {
@@ -139,19 +139,19 @@ const homeFaqSchema = {
             </a>
           </div>
 
-          {/* Institutional Trust Ledger with Live Numerical Counters */}
+          {/* Institutional Trust Ledger */}
           <div class="pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#475569]">
             <div data-gsap="hero-trust" class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded-full bg-[#F0F4FA] text-[#012150] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-              <span><strong><span data-counter="100" data-counter-suffix="%">100%</span> W-2 & 1099 Options</strong> with zero client liability</span>
+              <span><strong>W-2 & 1099 Options</strong> payroll and onboarding managed cleanly</span>
             </div>
             <div data-gsap="hero-trust" class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded-full bg-[#FDF2F2] text-[#BC0605] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-              <span><strong><span data-counter="50" data-counter-suffix="+ States">50+ States</span> Primary Source</strong> verified credentials</span>
+              <span><strong>Primary-Source Verified</strong> licenses and state board registries</span>
             </div>
             <div data-gsap="hero-trust" class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded-full bg-[#F0F4FA] text-[#012150] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-              <span><strong><span data-counter="24" data-counter-suffix="h">24h</span> Fast Turnaround</strong> dedicated account teams</span>
+              <span><strong><span data-counter="24" data-counter-suffix="h">24h</span> Intake Review</strong> dedicated account coordinators</span>
             </div>
           </div>
 
@@ -177,10 +177,10 @@ const homeFaqSchema = {
             {/* Top Badge: Multi-Industry Leadership (Positioned away from bottom to eliminate any text overlap) */}
             <div class="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
               <span class="px-3.5 py-1.5 rounded-full bg-[#BC0605] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                <span>Multi-Industry Leadership</span>
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                <span>Multi-Industry Staffing</span>
               </span>
-              <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#012150]/80 backdrop-blur-md text-white/95 text-[10px] sm:text-[11px] font-semibold border border-white/20 shadow-sm">
+              <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#012150]/85 backdrop-blur-md text-white/95 text-[10px] sm:text-[11px] font-semibold border border-white/20 shadow-sm">
                 Education • Healthcare • Industrial
               </span>
             </div>
@@ -197,10 +197,10 @@ const homeFaqSchema = {
             <div>
               <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#BC0605]">
                 <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Zero Client Liability</span>
+                <span>Compliant Onboarding</span>
               </div>
               <span class="text-xs sm:text-sm font-bold text-[#012150] block leading-snug mt-0.5">Statutory W-2 & 1099 Frameworks</span>
-              <span class="text-[10px] text-[#475569] block mt-0.5">Full Workers' Comp, Malpractice & Tax Compliance</span>
+              <span class="text-[10px] text-[#475569] block mt-0.5">Payroll Administration & Credential Verification</span>
             </div>
           </div>
 
@@ -417,8 +417,8 @@ const homeFaqSchema = {
             Verified Professionals <span class="text-[#BC0605]">Ready for Immediate Deployment</span>
           </h2>
         </div>
-        <a href="/industries/" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#012150] hover:text-[#BC0605] hover:underline whitespace-nowrap">
-          <span>View All 36+ Service Roles</span>
+          <a href="/industries/" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#012150] hover:text-[#BC0605] hover:underline whitespace-nowrap">
+          <span>View All Supported Roles</span>
           <ArrowRight class="w-3.5 h-3.5 text-[#BC0605]" />
         </a>
       </div>
@@ -559,32 +559,32 @@ const homeFaqSchema = {
           Institutional Reliability
         </span>
         <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
-          Why Enterprise Leaders Choose <span class="text-[#BC0605]">USAMont</span>
+          Why Organizations Work With <span class="text-[#BC0605]">USAMont</span>
         </h2>
         <p class="mt-4 text-base text-white/85 leading-relaxed font-normal">
-          We combine specialized industry vertical expertise with enterprise-grade legal, payroll, and credentialing infrastructure. Zero co-employment liability, complete transparency.
+          We pair vertical recruitment teams with straightforward payroll administration and primary-source credential verification.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
-        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-colors">
           <div class="w-11 h-11 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-bold text-base shadow-sm">
             1
           </div>
           <h3 class="text-lg font-bold text-white">Statutory W-2 & 1099 Options</h3>
           <p class="text-xs text-white/80 leading-relaxed">
-            We accommodate both statutory W-2 employment (with full employer liability, workers' comp, and payroll withholding) and compliant 1099 contractor models tailored to client procurement and clinician preference.
+            We accommodate both statutory W-2 payroll (tax withholdings and onboarding administration managed by USAMont) and compliant 1099 contractor agreements tailored to client procurement needs.
           </p>
         </div>
 
-        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-all">
+        <div data-gsap="why-card" class="bg-white/10 backdrop-blur-sm p-7 rounded-3xl border border-white/15 space-y-3.5 hover:bg-white/15 transition-colors">
           <div class="w-11 h-11 rounded-xl bg-white text-[#012150] flex items-center justify-center font-bold text-base shadow-sm">
             2
           </div>
           <h3 class="text-lg font-bold text-white">Primary-Source Credentialing</h3>
           <p class="text-xs text-white/80 leading-relaxed">
-            Every candidate undergoes primary-source state licensing validation (Nursys, DOE), FBI fingerprinting, and OIG/SAM/NPDB exclusion querying.
+            Candidates undergo primary-source state licensing verification (Nursys, state DOE boards), background checks, and exclusion queries as required by each client facility.
           </p>
         </div>
 
@@ -686,9 +686,9 @@ const homeFaqSchema = {
           <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-extrabold text-base mb-2">
             04
           </div>
-          <h3 class="text-lg font-bold text-[#012150]">Deployment & W-2 Payroll</h3>
+          <h3 class="text-lg font-bold text-[#012150]">Deployment & Payroll</h3>
           <p class="text-xs text-[#475569] leading-relaxed">
-            Seamless facility or campus orientation, statutory payroll execution, workers' comp coverage, and dedicated account support.
+            Coordinated campus or facility orientation, weekly W-2 or 1099 payroll execution, and ongoing account manager support.
           </p>
           <span class="text-[11px] font-bold text-[#BC0605] block pt-2">Dedicated account manager</span>
         </div>
@@ -800,7 +800,7 @@ const homeFaqSchema = {
             Do you provide both statutory W-2 and 1099 staffing models?
           </h3>
           <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            Yes. USAMont offers complete flexibility. Clients and professionals can engage through our statutory W-2 model—where we serve as the employer of record, handling payroll taxes, workers' compensation, and comprehensive malpractice coverage—or through compliant 1099 independent contractor agreements for specialized clinicians, traveling nurses, and corporate entities.
+            Yes. USAMont offers flexibility across both statutory W-2 payroll—where USAMont administers tax withholdings and employer payroll requirements—and compliant 1099 independent contractor agreements for specialized clinicians and independent corporate entities.
           </p>
         </div>
 
@@ -811,7 +811,7 @@ const homeFaqSchema = {
             How does USAMont verify licenses and certifications?
           </h3>
           <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            Our credentialing specialists conduct primary-source licensing verification via Nursys, state education boards, and allied health agencies. We complete federal FBI/DOJ fingerprinting, 10-panel drug screens, and OIG/SAM/NPDB exclusion queries before candidate profile delivery.
+            Our specialists verify active licensure directly through primary-source state registries (Nursys, state education departments, and allied health boards) and coordinate background checks and facility screening in accordance with client requirements and applicable law.
           </p>
         </div>
 
@@ -867,28 +867,28 @@ const homeFaqSchema = {
               For Healthcare, Educators & Industrial Talent
             </span>
             <h3 class="font-editorial text-3xl font-bold text-white leading-tight">
-              Elevate Your Career with America's Premier Workforce Partner
+              Find Your Next Contract or Full-Time Assignment
             </h3>
             <p class="text-sm text-white/85 leading-relaxed font-normal">
-              Join a high-caliber network that values your professional expertise. Enjoy competitive weekly W-2 pay, clinical supervision, comprehensive benefits, and nationwide opportunities.
+              Connect with responsive USAMont coordinators across education, healthcare, and light industrial placements. Clear pay rates, W-2 or 1099 options, and dependable weekly payroll.
             </p>
 
             <ul class="space-y-2.5 pt-2 text-xs text-white/90">
               <li class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
-                <span>Weekly Direct Deposit Payroll (W-2 & 1099 Options Available)</span>
+                <span>Weekly Direct Deposit Payroll (W-2 & 1099 Options)</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
-                <span>Medical, Dental, Vision & 401(k) Retirement Eligibility</span>
+                <span>Transparent Assignment Scopes & Pre-Confirmed Hourly Rates</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
-                <span>Dedicated Clinical Mentorship & Safety Orientation</span>
+                <span>Responsive Coordinator Check-Ins Throughout Your Term</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-[#BC0605] flex items-center justify-center font-bold text-[10px] text-white">✓</span>
-                <span>State Licensure & Certification Reimbursement</span>
+                <span>Onboarding & State Credential Reciprocity Guidance</span>
               </li>
             </ul>
           </div>
@@ -899,7 +899,7 @@ const homeFaqSchema = {
               <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
             </a>
             <a data-magnetic href="/careers/" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-white/40 text-white font-bold text-xs hover:bg-white/10 transition-colors whitespace-nowrap">
-              <span>Explore Benefits</span>
+              <span>Explore Careers</span>
             </a>
           </div>
         </div>
@@ -1020,7 +1020,7 @@ const homeFaqSchema = {
               </a>
             </div>
 
-            <div id="consult-msg" class="hidden text-xs py-2 px-3 rounded-lg text-center"></div>
+            <div id="consult-msg" role="status" class="hidden text-xs py-2.5 px-3 rounded-xl text-center"></div>
           </form>
 
         </div>
@@ -1029,7 +1029,7 @@ const homeFaqSchema = {
     </div>
   </section>
 
-  {/* Client Form AJAX Script */}
+  {/* Client Form AJAX Script with Web3Forms Resilience */}
   <script is:inline>
     const form = document.getElementById('district-consult-form');
     const msg = document.getElementById('consult-msg');
@@ -1039,11 +1039,14 @@ const homeFaqSchema = {
         const btn = form.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = 'Submitting...';
+        btn.innerHTML = 'Sending...';
         msg.classList.add('hidden');
 
         const formData = new FormData(form);
         const payload = Object.fromEntries(formData.entries());
+        let ok = false;
+        let refId = 'REQ-' + Date.now().toString().slice(-6);
+        let errText = 'Failed to submit. Please try again.';
 
         try {
           const res = await fetch('/api/staffing-request', {
@@ -1051,22 +1054,53 @@ const homeFaqSchema = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          const data = await res.json();
-          if (res.ok && data.success) {
-            msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-[#FDF2F2] text-[#BC0605] font-bold block border border-[#F8CECE]';
-            msg.innerText = 'Request received! Reference: ' + (data.requestId || 'USAM-CONFIRMED') + '. A specialized vertical director will contact you within 24 hours.';
-            form.reset();
-          } else {
-            msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-red-100 text-red-700 font-bold block';
-            msg.innerText = data.error || 'Failed to submit. Please try again.';
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.success) {
+            ok = true;
+            refId = data.referenceCode || data.requestId || refId;
+          } else if (data?.error) {
+            errText = data.error;
           }
         } catch (err) {
-          msg.className = 'text-xs py-2 px-3 rounded-lg text-center bg-red-100 text-red-700 font-bold block';
-          msg.innerText = 'Network error. Please try again.';
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = originalText;
+          // Network fallback to Web3Forms below
         }
+
+        if (!ok) {
+          try {
+            const w3Res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
+                subject: '[USAMont Staffing Consultation] ' + (payload.organization_name || 'Client'),
+                from_name: 'USAMont Website',
+                replyto: payload.email,
+                Industry: payload.industry,
+                Organization: payload.organization_name,
+                Contact: payload.contact_name,
+                Email: payload.email,
+                Phone: payload.phone,
+                Positions: payload.positions_needed
+              })
+            });
+            const w3Data = await w3Res.json().catch(() => null);
+            if (w3Res.ok && w3Data?.success) {
+              ok = true;
+            }
+          } catch {}
+        }
+
+        if (ok) {
+          msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-[#FDF2F2] text-[#BC0605] font-bold block border border-[#F8CECE]';
+          msg.innerText = 'Request received! Reference: ' + refId + '. Notification dispatched to info@usamont.com.';
+          form.reset();
+        } else {
+          msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-red-100 text-red-700 font-bold block';
+          msg.innerText = errText;
+        }
+
+        btn.disabled = false;
+        btn.innerHTML = originalText;
       });
     }
   </script>

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import type { Job, ProfessionalCategory } from '@/types';
+import type { Job } from '@/types';
 import { US_STATES } from '@/lib/constants';
+import SecurityVerification from '@/components/forms/SecurityVerification';
+import ConsentCheckboxes from '@/components/forms/ConsentCheckboxes';
 import { 
-  Upload, FileText, CheckCircle2, AlertCircle, Loader2, ArrowRight, ShieldCheck 
+  Upload, FileText, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
 
 interface JobApplyFormProps {
@@ -27,6 +29,10 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
     linkedin_url: '',
     cover_letter: '',
     privacy_consent: false,
+    marketing_consent: false,
+    security_verified: false,
+    security_answer: '',
+    security_token: '',
     honeypot: ''
   });
 
@@ -87,8 +93,12 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       setErrorMessage('Please select your current state.');
       return;
     }
+    if (!formData.security_verified) {
+      setErrorMessage('Please complete the security arithmetic verification before submitting.');
+      return;
+    }
     if (!formData.privacy_consent) {
-      setErrorMessage('You must accept the Privacy Policy to submit your application.');
+      setErrorMessage('You must accept the Privacy Policy and Terms & Conditions to submit your application.');
       return;
     }
 
@@ -98,6 +108,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       const data = new FormData();
       data.append('job_id', job ? job.id : '');
       data.append('job_slug', job ? job.slug : '');
+      data.append('industry', job?.industry || 'education');
       data.append('job_title', job ? job.title : formData.primary_role || 'General Application');
       data.append('full_name', formData.full_name);
       data.append('email', formData.email);
@@ -105,7 +116,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       data.append('current_state', formData.current_state);
       data.append('preferred_work_location', formData.preferred_work_location);
       data.append('category', formData.category);
-      data.append('primary_role', formData.primary_role || (job ? job.title : 'Education Professional'));
+      data.append('primary_role', formData.primary_role || (job ? job.title : 'Workforce Professional'));
       data.append('years_of_experience', formData.years_of_experience);
       data.append('highest_education', formData.highest_education);
       data.append('tax_preference', formData.tax_preference);
@@ -114,13 +125,17 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       data.append('availability_date', formData.availability_date);
       data.append('linkedin_url', formData.linkedin_url);
       data.append('cover_letter', formData.cover_letter);
+      data.append('privacy_consent', String(formData.privacy_consent));
+      data.append('marketing_consent', String(formData.marketing_consent));
+      data.append('security_token', formData.security_token);
+      data.append('security_answer', formData.security_answer);
 
       if (resumeFile) {
         data.append('resume', resumeFile);
       }
 
       let isSuccess = false;
-      let generatedRef = 'USAM-APP-CONFIRMED';
+      let generatedRef = `USAM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
       try {
         const response = await fetch('/api/apply', {
@@ -132,32 +147,35 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
 
         if (response.ok && result?.success) {
           isSuccess = true;
-          generatedRef = result.reference_code || generatedRef;
+          generatedRef = result.referenceCode || result.reference_code || generatedRef;
         }
       } catch (apiErr) {
-        console.warn('[Direct /api/apply failed, initiating FormSubmit fallback]', apiErr);
+        console.warn('[Direct /api/apply failed, initiating Web3Forms fallback]', apiErr);
       }
 
-      // Guaranteed fallback to FormSubmit.co
+      // Redundancy fallback to Web3Forms -> info@usamont.com
       if (!isSuccess) {
         try {
-          const fsRes = await fetch('https://formsubmit.co/ajax/info@usamont.com', {
+          const w3Res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'Origin': window.location.origin,
-              'Referer': window.location.href
+              'Accept': 'application/json'
             },
             body: JSON.stringify({
-              _subject: `[JOB APPLICATION] ${formData.full_name} - ${job ? job.title : formData.primary_role}`,
-              _template: 'table',
-              _captcha: 'false',
+              access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
+              subject: `[USAMont Job Application - ${generatedRef}] ${formData.full_name} - ${job ? job.title : formData.primary_role}`,
+              from_name: 'USAMont Website',
+              replyto: formData.email,
+              name: formData.full_name,
+              email: formData.email,
+              "Application Reference": generatedRef,
               "Candidate Name": formData.full_name,
               "Email": formData.email,
               "Phone": formData.phone,
               "State": formData.current_state,
               "Position Applied": job ? job.title : formData.primary_role,
+              "Payroll Preference": formData.tax_preference,
               "Years Experience": formData.years_of_experience,
               "Licenses Held": formData.licenses_held || 'None',
               "Certifications": formData.certifications_held || 'None',
@@ -165,13 +183,12 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
               "Resume File Name": resumeFile ? resumeFile.name : 'Not attached'
             })
           });
-          const fsData = await fsRes.json().catch(() => null);
-          if (fsRes.ok || fsData) {
+          const w3Data = await w3Res.json().catch(() => null);
+          if (w3Res.ok && w3Data?.success) {
             isSuccess = true;
-            generatedRef = `APP-${Date.now().toString().slice(-6)}`;
           }
-        } catch (fsErr) {
-          console.warn('[FormSubmit candidate fallback warning]', fsErr);
+        } catch (w3Err) {
+          console.warn('[Web3Forms candidate fallback warning]', w3Err);
         }
       }
 
@@ -180,11 +197,11 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
         setReferenceCode(generatedRef);
         window.scrollTo({ top: 100, behavior: 'smooth' });
       } else {
-        setErrorMessage('Failed to submit application. Please check fields and try again or email careers@usamont.com.');
+        setErrorMessage('Failed to submit application. Please check fields and try again or email info@usamont.com.');
       }
     } catch (err: any) {
       console.error('Application error:', err);
-      setErrorMessage('Network error submitting application. Please try again or email careers@usamont.com.');
+      setErrorMessage('Network error submitting application. Please try again or email info@usamont.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -262,8 +279,8 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
       )}
 
       {errorMessage && (
-        <div className="mb-6 p-4 rounded-xl bg-blush/60 border border-blush-200 text-xs text-charcoal flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-forest shrink-0 mt-0.5" />
+        <div role="alert" className="mb-6 p-4 rounded-xl bg-[#FDF2F2] border border-[#F8CECE] text-xs text-[#BC0605] font-semibold flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -376,9 +393,13 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
               >
                 <option value="special_education">Special Education & Teaching</option>
                 <option value="therapy">School Therapy (SLP / OT / PT)</option>
-                <option value="behavioral">Behavioral Support (BCBA / RBT / Counseling)</option>
+                <option value="behavioral">Behavioral Support (BCBA / RBT)</option>
                 <option value="school_psychology">School Psychology & Evaluation</option>
                 <option value="classroom_support">Classroom Support & Paraprofessional</option>
+                <option value="nursing">Healthcare — Nursing (RN / LPN / NP / CNA)</option>
+                <option value="allied_health">Healthcare — Allied Health</option>
+                <option value="warehouse">Light Industrial — Warehouse & Logistics</option>
+                <option value="manufacturing">Light Industrial — Manufacturing & Production</option>
               </select>
             </div>
 
@@ -434,8 +455,8 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
                 onChange={handleInputChange}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-forest/30"
               >
-                <option value="W-2 Direct Payroll">W-2 Direct Payroll (Statutory Withholding & Benefits)</option>
-                <option value="1099 Independent Contractor">1099 Independent Contractor (LLC / Specialty)</option>
+                <option value="W-2 Direct Payroll">W-2 Direct Payroll (Statutory Tax Withholding)</option>
+                <option value="1099 Independent Contractor">1099 Independent Contractor (Corporate / Specialty LLC)</option>
                 <option value="Open to Either Model">Open to Either (W-2 or 1099)</option>
               </select>
             </div>
@@ -537,48 +558,31 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
           </div>
         </div>
 
-        {/* Consent & Submission */}
+        {/* Security, Consent & Submission */}
         <div className="space-y-4 pt-4 border-t border-border">
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#FBFAF8] border border-slate-200/90 shadow-sm transition-colors hover:border-[#012150]/30">
-            <div className="flex items-center h-5 mt-0.5 shrink-0">
-              <input
-                id="apply-consent-checkbox"
-                type="checkbox"
-                name="privacy_consent"
-                checked={formData.privacy_consent}
-                onChange={handleInputChange}
-                required
-                className="w-4 h-4 rounded border-slate-300 text-[#BC0605] focus:ring-[#BC0605]/20 cursor-pointer"
-              />
-            </div>
-            <label htmlFor="apply-consent-checkbox" className="text-xs text-[#334155] leading-relaxed cursor-pointer select-none">
-              I agree to receive SMS/text messages, phone calls, and emails from <strong className="font-semibold text-[#012150]">USAMont</strong> regarding job opportunities, staffing services, and account-related updates. Message and data rates may apply. Message frequency may vary. Reply STOP to opt out and HELP for assistance. By checking this box, I acknowledge that I have read and agree to the{' '}
-              <a 
-                href="/privacy-policy/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="font-bold text-[#012150] hover:text-[#BC0605] underline underline-offset-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a 
-                href="/terms-and-conditions/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="font-bold text-[#012150] hover:text-[#BC0605] underline underline-offset-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                Terms & Conditions
-              </a>.
-            </label>
-          </div>
+          <SecurityVerification
+            onVerifyChange={(isVerified, answer, token) => {
+              setFormData(prev => ({
+                ...prev,
+                security_verified: isVerified,
+                security_answer: answer,
+                security_token: token
+              }));
+            }}
+          />
+
+          <ConsentCheckboxes
+            privacyAccepted={formData.privacy_consent}
+            onPrivacyChange={(checked) => setFormData(prev => ({ ...prev, privacy_consent: checked }))}
+            smsAccepted={formData.marketing_consent}
+            onSmsChange={(checked) => setFormData(prev => ({ ...prev, marketing_consent: checked }))}
+            showSmsOption={true}
+          />
 
           <button
             type="submit"
-            disabled={isSubmitting}
-            className="btn-primary w-full py-4 text-sm font-semibold shadow-soft"
+            disabled={isSubmitting || !formData.privacy_consent || !formData.security_verified}
+            className="btn-primary w-full py-4 text-sm font-semibold shadow-soft disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <span className="inline-flex items-center gap-2">

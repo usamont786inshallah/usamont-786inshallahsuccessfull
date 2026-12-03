@@ -1,7 +1,13 @@
 ---
 import '@/styles/global.css';
-import { SITE_METADATA } from '@/lib/constants';
-import { Shield, Lock, Mail, ArrowRight, CheckCircle2, AlertCircle, Building2 } from 'lucide-react';
+import { getSessionFromCookies, getPortalRedirectForRole } from '@/lib/auth';
+import { Shield, Lock, Mail, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+
+// Redirect already authenticated users straight to their permitted portal
+const existingSession = getSessionFromCookies(Astro.cookies);
+if (existingSession) {
+  return Astro.redirect(getPortalRedirectForRole(existingSession.role), 302);
+}
 ---
 
 <!DOCTYPE html>
@@ -9,118 +15,108 @@ import { Shield, Lock, Mail, ArrowRight, CheckCircle2, AlertCircle, Building2 } 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin & Operations Portal Login — USAMont</title>
+  <title>Admin & Operations CRM Sign In — USAMont</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="bg-[#FBFAF8] text-[#012150] font-sans min-h-screen flex items-center justify-center p-4 antialiased">
-  
-  <div class="w-full max-w-md">
-    
-    {/* Brand Logo & Lock Header */}
-    <div class="text-center mb-8">
-      <a href="/" class="inline-block mb-4 transition-transform hover:scale-105">
-        <img 
-          src="/images/usamont-logo.png" 
-          alt="USAMont Talent & Workforce Solutions" 
-          class="h-12 mx-auto object-contain"
+
+  <main class="w-full max-w-md space-y-6">
+    <div class="text-center space-y-3">
+      <a href="/" class="inline-block">
+        <img
+          src="/images/usamont-logo.png"
+          alt="USAMont Talent & Workforce Solutions"
+          class="h-11 mx-auto object-contain"
         />
       </a>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#012150]/5 border border-[#012150]/15 text-[#012150] text-[11px] font-bold uppercase tracking-wider mb-2">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F4FA] border border-[#D0DBEC] text-[#012150] text-xs font-semibold">
         <Shield class="w-3.5 h-3.5 text-[#BC0605]" />
-        <span>Operations & Staffing CRM Portal</span>
+        <span>Operations & Staffing CRM</span>
       </div>
-      <h1 class="text-2xl font-bold font-editorial text-[#012150]">Administrative Sign In</h1>
-      <p class="text-xs text-[#475569] mt-1">Authorized personnel only. Access is logged and audited.</p>
+      <h1 class="text-2xl font-bold text-[#012150] tracking-tight">Administrative Sign In</h1>
+      <p class="text-xs text-[#475569]">
+        Authorized USAMont operations staff only. Access is authenticated and audited.
+      </p>
     </div>
 
-    {/* Sign In Card */}
-    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl shadow-slate-200/50">
-      
-      <div id="login-error" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
-        <AlertCircle class="w-4 h-4 shrink-0" />
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div id="login-error" role="alert" class="hidden p-3.5 rounded-xl bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-semibold flex items-start gap-2">
+        <AlertCircle class="w-4 h-4 shrink-0 mt-0.5" />
         <span id="login-error-text">Authentication failed. Check credentials.</span>
       </div>
 
-      <div id="login-success" class="hidden mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-        <CheckCircle2 class="w-4 h-4 shrink-0 text-emerald-600" />
-        <span>Authentication verified. Redirecting to CRM...</span>
+      <div id="login-success" role="status" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2">
+        <CheckCircle2 class="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+        <span>Authentication verified. Redirecting...</span>
       </div>
 
       <form id="login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-[#012150] mb-1.5">Work Email Address</label>
+        <div class="space-y-1.5">
+          <label for="admin-email" class="block text-xs font-semibold text-[#012150]">Work Email Address</label>
           <div class="relative">
-            <Mail class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-            <input 
-              type="email" 
+            <Mail class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <input
+              type="email"
               id="admin-email"
-              name="email" 
-              required 
-              placeholder="administrator@usamont.com" 
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-[#012150] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605] focus:border-transparent transition-all"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="administrator@usamont.com"
+              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#012150] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#012150]/20 focus:border-[#012150]"
             />
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-bold text-[#012150]">Password</label>
-            <button type="button" id="forgot-password-btn" class="text-[11px] font-bold text-[#BC0605] hover:underline">Forgot?</button>
-          </div>
+        <div class="space-y-1.5">
+          <label for="admin-password" class="block text-xs font-semibold text-[#012150]">Password</label>
           <div class="relative">
-            <Lock class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-            <input 
-              type="password" 
+            <Lock class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <input
+              type="password"
               id="admin-password"
-              name="password" 
-              required 
-              placeholder="••••••••••••" 
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-[#012150] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605] focus:border-transparent transition-all"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#012150] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#012150]/20 focus:border-[#012150]"
             />
           </div>
         </div>
 
-        <div class="pt-2">
-          <button 
-            type="submit" 
-            id="login-btn"
-            class="w-full py-3 px-4 rounded-xl bg-[#012150] hover:bg-[#001637] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
-          >
-            <span>Sign In to CRM Portal</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="submit"
+          id="login-btn"
+          class="w-full py-3 px-4 rounded-xl bg-[#012150] hover:bg-[#001637] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
+        >
+          <span>Sign In to CRM Portal</span>
+          <ArrowRight class="w-3.5 h-3.5" />
+        </button>
       </form>
 
-      {/* Demo Credentials Indicator */}
-      <div class="mt-6 pt-5 border-t border-slate-100 bg-[#FBFAF8] -mx-8 -mb-8 p-6 rounded-b-3xl">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Development / Demo Access</span>
-        <div class="flex items-center justify-between text-xs text-[#475569]">
-          <span>Role: Super Admin</span>
-          <button 
-            type="button" 
-            id="fill-demo-btn" 
-            class="text-[11px] font-bold text-[#012150] hover:text-[#BC0605] hover:underline"
-          >
-            Auto-fill Demo Account
-          </button>
-        </div>
+      <div class="pt-4 border-t border-slate-100 text-xs text-[#475569] space-y-1.5">
+        <p class="leading-relaxed">
+          Accounts are provisioned exclusively by a USAMont Super Admin.
+        </p>
+        <p>
+          Need the Job Publishing Portal?{' '}
+          <a href="/job-portal/login/" class="font-semibold text-[#BC0605] hover:underline">
+            Sign in at Job Portal &rarr;
+          </a>
+        </p>
       </div>
-
     </div>
 
-    {/* Back Link */}
-    <div class="text-center mt-6">
-      <a href="/" class="text-xs font-bold text-[#475569] hover:text-[#012150] transition-colors">
+    <div class="text-center">
+      <a href="/" class="text-xs font-semibold text-[#475569] hover:text-[#012150] transition-colors">
         &larr; Return to Public Website
       </a>
     </div>
-
-  </div>
+  </main>
 
   <script is:inline>
     const form = document.getElementById('login-form');
@@ -130,21 +126,6 @@ import { Shield, Lock, Mail, ArrowRight, CheckCircle2, AlertCircle, Building2 } 
     const errorBox = document.getElementById('login-error');
     const errorText = document.getElementById('login-error-text');
     const successBox = document.getElementById('login-success');
-    const fillDemoBtn = document.getElementById('fill-demo-btn');
-    const forgotBtn = document.getElementById('forgot-password-btn');
-
-    if (fillDemoBtn) {
-      fillDemoBtn.addEventListener('click', () => {
-        emailInput.value = 'admin@usamont.com';
-        passwordInput.value = 'usamont2026!';
-      });
-    }
-
-    if (forgotBtn) {
-      forgotBtn.addEventListener('click', () => {
-        alert('Password reset instructions will be sent to the administrator on file. Please contact your system supervisor at it-security@usamont.com.');
-      });
-    }
 
     if (form) {
       form.addEventListener('submit', async (e) => {
@@ -152,59 +133,37 @@ import { Shield, Lock, Mail, ArrowRight, CheckCircle2, AlertCircle, Building2 } 
         errorBox.classList.add('hidden');
         successBox.classList.add('hidden');
         loginBtn.disabled = true;
-        loginBtn.innerHTML = 'Validating Credentials...';
+        loginBtn.textContent = 'Validating credentials...';
 
-        const email = emailInput.value.trim().toLowerCase();
-        const password = passwordInput.value;
-
-        // Verify credentials: mock fallback or live Supabase auth session
         try {
-          // If mock or demo login:
-          if ((email === 'admin@usamont.com' && password === 'usamont2026!') || (email.endsWith('@usamont.com') && password.length >= 6)) {
-            localStorage.setItem('usamont_admin_session', JSON.stringify({
-              user: { email, role: 'super_admin' },
-              token: 'usamont-demo-token-' + Date.now(),
-              expiresAt: Date.now() + 86400000
-            }));
-
-            successBox.classList.remove('hidden');
-            setTimeout(() => {
-              window.location.href = '/admin/';
-            }, 800);
-            return;
-          }
-
-          // Otherwise attempt Supabase Auth if configured:
-          const res = await fetch('/api/admin/operations', {
+          const res = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              action: 'verify_credentials',
-              payload: { email, password }
+              email: emailInput.value.trim().toLowerCase(),
+              password: passwordInput.value,
+              portal: 'admin'
             })
           });
 
-          const data = await res.json();
-          if (res.ok && data.success) {
-            localStorage.setItem('usamont_admin_session', JSON.stringify(data.session));
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.success) {
             successBox.classList.remove('hidden');
-            setTimeout(() => {
-              window.location.href = '/admin/';
-            }, 800);
-          } else {
-            errorText.innerText = data.error || 'Invalid credentials or unauthorized account.';
-            errorBox.classList.remove('hidden');
+            window.location.href = data.redirectTo || '/admin/';
+            return;
           }
-        } catch (err) {
-          errorText.innerText = 'Network error during authentication. Please retry.';
+
+          errorText.textContent = data?.error || 'Invalid credentials or unauthorized account.';
+          errorBox.classList.remove('hidden');
+        } catch {
+          errorText.textContent = 'Network error during authentication. Please retry.';
           errorBox.classList.remove('hidden');
         } finally {
           loginBtn.disabled = false;
-          loginBtn.innerHTML = '<span>Sign In to CRM Portal</span><svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>';
+          loginBtn.innerHTML = '<span>Sign In to CRM Portal</span>';
         }
       });
     }
   </script>
-
 </body>
 </html>

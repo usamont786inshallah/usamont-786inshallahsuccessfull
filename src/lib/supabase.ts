@@ -56,7 +56,7 @@ const initialJobs: Job[] = [
       'Satisfactory completion of comprehensive federal & state criminal background checks'
     ],
     certifications_required: ['North Carolina Teaching License (General Curriculum SPED)'],
-    benefits: ['Weekly direct deposit payroll', 'Dedicated clinical supervisor support', 'Professional liability coverage', 'Continuing education stipend'],
+    benefits: ['Weekly W-2 or 1099 direct deposit payroll', 'Dedicated coordinator support', 'Streamlined onboarding'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-15',
@@ -88,7 +88,7 @@ const initialJobs: Job[] = [
       'Certificate of Clinical Competence (ASHA CCC-SLP) preferred; strong CF candidates considered'
     ],
     certifications_required: ['ASHA CCC-SLP', 'Arizona State SLP License', 'Arizona IVP Fingerprint Card'],
-    benefits: ['Competitive hourly W2 pay', 'Comprehensive materials and testing kit allowance', 'Clinical mentor pairing', 'Weekly payroll'],
+    benefits: ['Competitive hourly W-2 or 1099 compensation', 'District onboarding coordination', 'Weekly direct deposit payroll'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-01',
@@ -120,7 +120,7 @@ const initialJobs: Job[] = [
       'Prior experience in pediatric or school district environments preferred'
     ],
     certifications_required: ['Texas TBOTE License', 'NBCOT Certification'],
-    benefits: ['Travel/itinerant mileage reimbursement', 'Weekly direct deposit', 'Clinical consultation support'],
+    benefits: ['Travel/itinerant mileage reimbursement (where approved)', 'Weekly direct deposit', 'Coordinator support'],
     is_active: true,
     is_featured: false,
     application_deadline: '2026-09-01',
@@ -152,7 +152,7 @@ const initialJobs: Job[] = [
       'Strong interpersonal communication and clinical documentation skills'
     ],
     certifications_required: ['BACB Board Certified Behavior Analyst (BCBA)'],
-    benefits: ['Continuing education stipend', 'Dedicated administrative coordinator', 'Weekly direct deposit'],
+    benefits: ['Dedicated administrative coordinator', 'Weekly direct deposit (W-2 or 1099)'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-20',
@@ -247,7 +247,7 @@ const initialJobs: Job[] = [
       'Minimum 2 years of recent acute hospital ICU nursing experience'
     ],
     certifications_required: ['Georgia RN License / eNLC', 'AHA BLS', 'AHA ACLS'],
-    benefits: ['Weekly W2 direct deposit', 'Comprehensive general and malpractice insurance', 'Travel stipend support'],
+    benefits: ['Weekly W-2 or 1099 direct deposit', 'Dedicated staffing coordinator', 'Travel or local assignment options'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-09-01',
@@ -275,7 +275,7 @@ const initialJobs: Job[] = [
     requirements: [
       'OSHA Forklift Operator Certification (Stand-Up Reach or Sit-Down)',
       'Minimum 1 year of recent experience in high-volume warehouse fulfillment',
-      'Ability to lift up to 50 lbs safely and pass background check and drug screen'
+      'Ability to lift up to 50 lbs safely and complete client onboarding requirements'
     ],
     certifications_required: ['OSHA Forklift Certification'],
     benefits: ['Weekly pay via direct deposit', 'Overtime eligibility (1.5x)', 'Direct-hire conversion option'],
@@ -311,6 +311,15 @@ const initialProfiles: Profile[] = [
     email: 'david.v@usamont.com',
     role: 'sales',
     phone: '(800) 555-0102',
+    is_active: true,
+    created_at: new Date().toISOString()
+  },
+  {
+    id: '00000000-0000-0000-0000-000000000004',
+    full_name: 'Elena Brooks',
+    email: 'jobs.coordinator@usamont.com',
+    role: 'job_poster',
+    phone: '(800) 555-0103',
     is_active: true,
     created_at: new Date().toISOString()
   }
@@ -625,6 +634,18 @@ class MockDataStore {
   profiles: Profile[] = [...initialProfiles];
   contactSubmissions: any[] = [];
   consentRecords: any[] = [];
+  securityAuditLogs: any[] = [];
+  localCredentialHashes: Record<string, string> = {};
+
+  saveAuditLog(entry: any): void {
+    this.securityAuditLogs.unshift({
+      id: `audit-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      ...entry
+    });
+    if (this.securityAuditLogs.length > 500) {
+      this.securityAuditLogs.length = 500;
+    }
+  }
 
   saveContactSubmission(data: any): any {
     const submission = {
@@ -665,12 +686,13 @@ class MockDataStore {
 
   // Jobs
   getJobs(filters?: { category?: string; state?: string; search?: string }): Job[] {
-    let result = this.jobs.filter(j => j.is_active);
+    let result = this.jobs.filter(j => j.is_active && (!j.status || j.status === 'published'));
     if (filters?.category && filters.category !== 'all') {
       result = result.filter(j => j.category === filters.category);
     }
     if (filters?.state && filters.state !== 'all') {
-      result = result.filter(j => j.state.toLowerCase() === filters.state.toLowerCase());
+      const targetState = filters.state.toLowerCase();
+      result = result.filter(j => j.state.toLowerCase() === targetState);
     }
     if (filters?.search) {
       const q = filters.search.toLowerCase();
@@ -698,22 +720,29 @@ class MockDataStore {
         id: job.id || `job-${Date.now()}`,
         title: job.title || 'Untitled Opening',
         slug: job.slug || `job-${Date.now()}`,
+        industry: job.industry || 'education',
         category: job.category || 'special_education',
         employment_type: job.employment_type || 'Contract',
         state: job.state || 'NC',
         city: job.city || '',
+        zip_code: job.zip_code || '',
         location_display: job.location_display || `${job.city || ''}, ${job.state || ''}`,
         contract_duration: job.contract_duration || 'Full Academic Year',
         schedule: job.schedule || 'Monday – Friday',
+        shift_hours: job.shift_hours || job.schedule || '',
         salary_range_display: job.salary_range_display || '',
+        credentials_summary: job.credentials_summary || '',
         description: job.description || '',
         responsibilities: job.responsibilities || [],
         requirements: job.requirements || [],
         certifications_required: job.certifications_required || [],
         benefits: job.benefits || [],
-        is_active: job.is_active !== undefined ? job.is_active : true,
+        status: job.status || (job.is_active === false ? 'closed' : 'published'),
+        is_active: job.status ? job.status === 'published' : (job.is_active !== undefined ? job.is_active : true),
         is_featured: Boolean(job.is_featured),
         application_deadline: job.application_deadline,
+        created_by: job.created_by,
+        updated_by: job.updated_by,
         created_at: new Date().toISOString()
       };
       this.jobs.unshift(newJob);
@@ -741,7 +770,6 @@ class MockDataStore {
     org_name: string;
     org_type: string;
     industry?: any;
-    expected_start_date?: string;
     site_zip_code?: string;
     expected_start_date?: string;
     end_date?: string;

@@ -5,6 +5,7 @@ export const GET: APIRoute = async () => {
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /job-portal/
 Disallow: /api/
 Disallow: /apply/
 

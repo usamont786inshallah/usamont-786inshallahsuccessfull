@@ -88,20 +88,10 @@ export function initGsapAnimations() {
       if (heroCard) {
         heroTl.fromTo(
           heroCard,
-          { autoAlpha: 0, x: -30, scale: 0.9 },
-          { autoAlpha: 1, x: 0, scale: 1, duration: 0.75, ease: 'back.out(1.4)' },
-          '-=0.4'
+          { autoAlpha: 0, x: -20, scale: 0.96 },
+          { autoAlpha: 1, x: 0, scale: 1, duration: 0.65, ease: 'power3.out' },
+          '-=0.35'
         );
-
-        // Continuous subtle breathing float on the clinical hero badge
-        gsap.to(heroCard, {
-          y: '-=6',
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: 1.2
-        });
       }
     }
 
@@ -401,45 +391,10 @@ export function initGsapAnimations() {
           });
         });
       });
-
-      // -----------------------------------------------------------------------
-      // 14. 3D SUBTLE CARD TILT ON HOVER (DESKTOP)
-      // -----------------------------------------------------------------------
-      const tiltCards = document.querySelectorAll<HTMLElement>(
-        '[data-gsap="serve-card"], [data-gsap="solution-card"], [data-gsap="why-card"], [data-gsap="how-step"]'
-      );
-      tiltCards.forEach((card) => {
-        card.style.transformStyle = 'preserve-3d';
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          const rotX = -(y / (rect.height / 2)) * 3.5;
-          const rotY = (x / (rect.width / 2)) * 3.5;
-          gsap.to(card, {
-            rotationX: rotX,
-            rotationY: rotY,
-            transformPerspective: 900,
-            duration: 0.35,
-            ease: 'power2.out',
-            overwrite: 'auto'
-          });
-        });
-
-        card.addEventListener('mouseleave', () => {
-          gsap.to(card, {
-            rotationX: 0,
-            rotationY: 0,
-            duration: 0.55,
-            ease: 'power2.out',
-            overwrite: 'auto'
-          });
-        });
-      });
     }
   });
 
-  // Refresh ScrollTrigger after assets settle
+  // Fallback safety: ensure any scrolled elements not yet triggered become visible once scrolled past
   if (typeof window !== 'undefined') {
     window.addEventListener('load', () => {
       ScrollTrigger.refresh();

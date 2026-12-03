@@ -60,10 +60,10 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     credentialDistinction: 'Nurse Practitioners hold graduate APRN degree credentials, national specialty board certifications (e.g. FNP-C, AGNP-BC), and state-granted prescriptive authority distinct from standard Registered Nurse (RN) licensure. State practice authority varies between full, reduced, and restricted practice regulations.',
     arrangements: ['Contract / Travel', 'Per-Diem / PRN', 'Temp-to-Hire', 'Direct Hire / Permanent'],
     complianceGuarantee: [
-      '100% primary-source state licensing and APRN registry verification prior to presentation',
-      'Comprehensive OIG, SAM, and National Practitioner Data Bank (NPDB) exclusion queries',
-      'FBI/DOJ fingerprint criminal background investigations and 10-panel clinical drug screens',
-      'Statutory W-2 direct payroll model with $1M/$3M professional medical malpractice insurance'
+      'Primary-source state licensing and APRN registry verification prior to presentation',
+      'OIG, SAM, and National Practitioner Data Bank (NPDB) exclusion queries',
+      'Background checks and clinical screening conducted per client facility requirements and applicable law',
+      'Statutory W-2 payroll administration and compliant 1099 independent contractor engagement options'
     ],
     relatedRoles: [
       { title: 'Registered Nurse (RN)', href: '/healthcare-staffing/nursing-staffing/registered-nurse/' },
@@ -73,15 +73,15 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     faqs: [
       {
         q: 'How does USAMont verify APRN credentialing and prescriptive authority?',
-        a: 'Our clinical compliance team performs direct primary-source verification with state boards of nursing, validates DEA registration status, checks national certifying boards (ANCC/AANP), and queries the NPDB before candidate profile submission.'
+        a: 'Our team conducts primary-source verification with state boards of nursing, validates DEA registration status where required, checks national certifying boards (ANCC/AANP), and queries exclusion registries prior to submission.'
       },
       {
-        q: 'Can USAMont provide Nurse Practitioners under travel or locum tenens contracts?',
-        a: 'Yes. We place Nurse Practitioners on 13-week travel assignments, short-term leave coverage contracts, and direct-hire permanent placements across all 50 states.'
+        q: 'Can USAMont provide Nurse Practitioners under W-2 contract or 1099 agreements?',
+        a: 'Yes. We coordinate Nurse Practitioner placements on contract assignments, leave coverage engagements, and direct-hire placements under either statutory W-2 or compliant 1099 models.'
       },
       {
-        q: 'Do USAMont Nurse Practitioners carry professional liability insurance?',
-        a: 'Yes. All USAMont clinicians are employed under our statutory W-2 model with comprehensive commercial general and professional liability coverage.'
+        q: 'How are contractor payroll and credential requirements handled?',
+        a: 'USAMont manages W-2 payroll administration, tax withholdings, and credential verification coordination per each facility agreement, and supports compliant 1099 agreements for independent clinical contractors.'
       }
     ]
   },
@@ -106,7 +106,7 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     responsibilities: [
       'Administer oral, intravenous, and specialized medications in strict adherence to 5-rights protocols',
       'Perform continuous patient assessment, identify hemodynamic changes, and escalate critical alerts to attending physicians',
-      'Operate advanced patient monitoring systems, IV infusion pumps, and telemetry telemetry telemetry arrays',
+      'Operate patient monitoring systems, IV infusion pumps, and telemetry equipment',
       'Document detailed nursing care plans, interventions, and outcomes within hospital Electronic Health Records (EHR)',
       'Provide compassionate bedside care, wound management, and discharge planning guidance to patients and families'
     ],
@@ -120,9 +120,9 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     credentialDistinction: 'RN licensure is granted by state nursing boards upon passing the NCLEX-RN examination. Compact (eNLC) states permit cross-border practice, while non-compact states require single-state licensure endorsement.',
     arrangements: ['Contract / Travel', 'Per-Diem / PRN', 'Temp-to-Hire', 'Direct Hire / Permanent'],
     complianceGuarantee: [
-      'Immediate primary-source Nursys license verification with active discipline monitoring',
-      'AHA-approved BLS/ACLS credential validation and competency skills testing',
-      'Full statutory W-2 payroll, workers\' compensation, and professional malpractice coverage'
+      'Primary-source Nursys license verification prior to candidate presentation',
+      'AHA-approved BLS/ACLS credential validation and competency skills checklists',
+      'W-2 payroll administration, employer tax withholdings, and compliant 1099 contractor options'
     ],
     relatedRoles: [
       { title: 'Licensed Practical Nurse (LPN)', href: '/healthcare-staffing/nursing-staffing/licensed-practical-nurse/' },
@@ -174,8 +174,8 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     credentialDistinction: 'LPN practice scope is defined by state nursing boards and requires supervision by an RN or licensed physician, differing from independent RN assessment responsibilities.',
     arrangements: ['Contract / Travel', 'Per-Diem / PRN', 'Temp-to-Hire', 'Direct Hire / Permanent'],
     complianceGuarantee: [
-      'Nursys primary-source licensing verification and criminal record clearances',
-      'Clinical competency assessment and 10-panel drug testing prior to assignment'
+      'Nursys primary-source licensing verification and criminal record clearances per facility requirements',
+      'Clinical competency evaluation and screening coordinated in accordance with client policy and applicable law'
     ],
     relatedRoles: [
       { title: 'Licensed Vocational Nurse (LVN)', href: '/healthcare-staffing/nursing-staffing/licensed-vocational-nurse/' },
@@ -695,7 +695,7 @@ export const ALLIED_HEALTH_ROLES: Record<string, RoleDetail> = {
     division: 'allied_health',
     metaTitle: 'Surgical Technologist Staffing | Certified Scrub Tech (CST) Placement',
     metaDescription: 'Source Certified Surgical Technologists (CST) for hospital operating rooms, trauma centers, and ambulatory surgery centers with USAMont.',
-    heroHeadline: 'Certified Surgical Technologists for Seamless Operating Room Support',
+    heroHeadline: 'Certified Surgical Technologists for Operating Room Support',
     badge: 'NBSTSA Certified Surgical Technologist',
     overview: 'Surgical Technologists prepare operating rooms, arrange surgical instrumentation, maintain sterile fields, and pass instruments to surgeons during operative procedures.',
     staffingProposition: 'USAMont provides Certified Surgical Technologists (CST) across all surgical subspecialties to keep operating room blocks running smoothly.',
@@ -887,15 +887,15 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     staffingProposition: 'USAMont provides vetted warehouse staffing solutions for e-commerce hubs, cold-storage facilities, 3PL providers, and regional distribution centers.',
     workplaceSettings: ['E-Commerce Fulfillment Centers', '3PL Contract Logistics Warehouses', 'Cold Storage & Food Distribution Facilities', 'Cross-Dock Transit Terminals'],
     responsibilities: ['Operate stand-up, sit-down, and reach forklifts in compliance with OSHA standards', 'Perform RF-scanner picking, packing, and sorting with high accuracy rates', 'Execute trailer loading, palletizing, shrink-wrapping, and shipping verification'],
-    qualifications: ['OSHA Forklift Operator Certification (where operating machinery)', 'Ability to lift 50+ lbs safely and stand for 8–12 hour shifts', 'Background check and drug screen clearance'],
+    qualifications: ['OSHA Forklift Operator Certification (where operating machinery)', 'Ability to lift 50+ lbs safely and stand for 8–12 hour shifts', 'Background and pre-assignment screening per client facility requirements'],
     credentialDistinction: 'OSHA 29 CFR 1910.178 requires employer-specific forklift driver evaluation and site-specific certification.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['E-Verify confirmation, OSHA safety training orientation, background screening'],
+    complianceGuarantee: ['E-Verify confirmation, safety orientation, and background screening per client guidelines'],
     relatedRoles: [
       { title: 'Logistics Staffing', href: '/light-industrial-staffing/logistics-staffing/' },
       { title: 'Distribution Staffing', href: '/light-industrial-staffing/distribution-staffing/' }
     ],
-    faqs: [{ q: 'How quickly can USAMont ramp up warehouse personnel for peak season?', a: 'We routinely deploy 50 to 200+ vetted workers within 3 to 7 days for peak holiday and seasonal demand.' }]
+    faqs: [{ q: 'How quickly can USAMont mobilize warehouse personnel for peak demand?', a: 'Turnaround depends on role volume, shift timing, and local candidate availability; our coordinators begin sourcing and screening immediately upon order intake.' }]
   },
   'manufacturing-staffing': {
     slug: 'manufacturing-staffing',
@@ -912,7 +912,7 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     qualifications: ['High School Diploma or technical trade school certificate', 'Demonstrated mechanical aptitude and blueprint reading ability', 'Lockout/Tagout (LOTO) and personal protective equipment (PPE) compliance'],
     credentialDistinction: 'Specific positions require NIMS certifications, AWS welding credentials, or certified precision trade training.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['Safety orientation, mechanical aptitude screening, 100% W-2 statutory payroll'],
+    complianceGuarantee: ['Safety orientation, mechanical aptitude screening, W-2 and 1099 payroll coordination'],
     relatedRoles: [
       { title: 'Production Staffing', href: '/light-industrial-staffing/production-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
@@ -934,7 +934,7 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     qualifications: ['Reliable transportation and proven attendance record', 'Ability to perform repetitive tasks with dexterity and precision', 'cGMP and food safety hygiene adherence (where applicable)'],
     credentialDistinction: 'General production does not require a state license; specialized cleanroom and food production requires HACCP/cGMP training.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['Comprehensive pre-employment background and drug screening'],
+    complianceGuarantee: ['Pre-employment background and screening coordinated per client requirements and applicable law'],
     relatedRoles: [
       { title: 'Manufacturing Staffing', href: '/light-industrial-staffing/manufacturing-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
@@ -972,13 +972,13 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     heroHeadline: 'High-Throughput Distribution Specialists for High-Volume Hubs',
     badge: 'Distribution Logistics Workforce',
     overview: 'Regional distribution centers require coordinated teams of pickers, stockers, and equipment operators to move millions of units safely each week.',
-    staffingProposition: 'USAMont provides master vendor and supplemental staffing programs to help mega-distribution centers maintain 99.8%+ order accuracy.',
-    workplaceSettings: ['Regional Distribution Hubs (500k+ sq ft)', 'Retail Master Consolidation Centers', 'High-Speed Automated Sortation Hubs'],
+    staffingProposition: 'USAMont provides supplemental shift staffing to help distribution centers meet daily throughput and order-accuracy goals.',
+    workplaceSettings: ['Regional Distribution Hubs', 'Retail Consolidation Centers', 'Automated Sortation Facilities'],
     responsibilities: ['Operate order pickers, turret trucks, and reach forklifts at high elevation', 'Batch pick orders using voice-directed or pick-to-light automation', 'Perform cycle counts and reconcile inventory discrepancies in real time'],
-    qualifications: ['OSHA Forklift Certification', 'Demonstrated experience in high-volume distribution facilities', 'Pass background check and drug screen'],
+    qualifications: ['OSHA Forklift Certification', 'Experience in high-volume distribution facilities', 'Meet site safety and screening requirements'],
     credentialDistinction: 'Industrial high-bay equipment operations require verified equipment-specific certifications.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['Safety record verification, drug screening, worker\'s compensation coverage'],
+    complianceGuarantee: ['Safety record verification, screening per site policy, W-2 payroll administration'],
     relatedRoles: [
       { title: 'Logistics Staffing', href: '/light-industrial-staffing/logistics-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
@@ -1019,7 +1019,7 @@ export const EDUCATION_SPECIALTIES: Record<string, RoleDetail> = {
     heroHeadline: 'Licensed Pediatric Therapists to Fulfill Mandatory IEP Service Minutes',
     badge: 'Licensed Pediatric Clinicians',
     overview: 'School-based therapists deliver speech-language, occupational, and physical therapy services required on student IEPs to access the general education curriculum.',
-    staffingProposition: 'USAMont provides licensed pediatric clinicians who eliminate compensatory minute backlogs and ensure seamless Medicaid and IEP documentation.',
+    staffingProposition: 'USAMont provides licensed pediatric clinicians who help reduce evaluation backlogs and support accurate IEP service documentation.',
     workplaceSettings: ['Public School Districts', 'Special Education Day Schools', 'Virtual & Teletherapy School Programs'],
     responsibilities: ['Deliver direct and consultative therapy services aligned to student IEP goals', 'Perform initial evaluations, re-evaluations, and triennial assessments', 'Document attendance and service minutes for district Medicaid reimbursement programs'],
     qualifications: ['Master\'s (SLP/OT) or Doctorate (PT) from an accredited therapy program', 'Active State Department of Health / Board License', 'State Department of Education Certification / Fingerprint Clearance Card'],

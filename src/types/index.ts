@@ -42,6 +42,7 @@ export type StaffingRequestStatus =
   | 'cancelled';
 
 export type CandidateStatus = 
+  | 'submitted'
   | 'new_application'
   | 'under_review'
   | 'screening'
@@ -66,7 +67,10 @@ export type UserRole =
   | 'admin'
   | 'sales'
   | 'recruiter'
-  | 'recruitment_manager';
+  | 'recruitment_manager'
+  | 'job_poster';
+
+export type JobStatus = 'draft' | 'published' | 'closed';
 
 export interface Profile {
   id: string;
@@ -156,6 +160,7 @@ export interface StaffingRequest {
   end_date?: string;
   hours_per_week?: string;
   hours_per_day?: string;
+  tax_model?: string;
   contract_duration?: string;
   work_arrangement?: string;
   schedule_type?: string;
@@ -178,18 +183,24 @@ export interface Job {
   employment_type: string;
   state: string;
   city: string;
+  zip_code?: string;
   location_display: string;
   contract_duration: string;
   schedule: string;
+  shift_hours?: string;
   salary_range_display?: string;
+  credentials_summary?: string;
   description: string;
   responsibilities: string[];
   requirements: string[];
   certifications_required: string[];
   benefits: string[];
+  status?: JobStatus;
   is_active: boolean;
   is_featured: boolean;
   application_deadline?: string;
+  created_by?: string;
+  updated_by?: string;
   created_at: string;
   updated_at?: string;
 }
@@ -206,6 +217,7 @@ export interface Candidate {
   primary_role: string;
   years_of_experience?: string;
   highest_education?: string;
+  tax_preference?: string;
   licenses_held?: string;
   certifications_held?: string;
   availability_date?: string;

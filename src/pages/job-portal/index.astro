@@ -1,0 +1,62 @@
+---
+import '@/styles/global.css';
+import JobPosterPortal from '@/features/jobs/JobPosterPortal';
+import {
+  getSessionFromCookies,
+  JOB_PORTAL_ROLES,
+  getDbClientForSession
+} from '@/lib/auth';
+import { mockDataStore, isLiveSupabaseConfigured } from '@/lib/supabase';
+import type { Job } from '@/types';
+
+const session = getSessionFromCookies(Astro.cookies);
+if (!session) {
+  return Astro.redirect('/job-portal/login/', 302);
+}
+
+if (!JOB_PORTAL_ROLES.includes(session.role)) {
+  return Astro.redirect('/admin/', 302);
+}
+
+let jobs: Job[] = [];
+const db = getDbClientForSession(session);
+if (isLiveSupabaseConfigured && db) {
+  try {
+    const { data, error } = await db
+      .from('jobs')
+      .select('*')
+      .order('created_at', { ascending: false });
+    jobs = !error && data ? (data as Job[]) : mockDataStore.jobs;
+  } catch {
+    jobs = mockDataStore.jobs;
+  }
+} else {
+  jobs = mockDataStore.jobs;
+}
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Publishing Portal — USAMont</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#FBFAF8] text-[#0F172A] font-sans antialiased">
+  <JobPosterPortal
+    client:load
+    initialJobs={jobs}
+    currentUser={{
+      email: session.email,
+      fullName: session.fullName,
+      role: session.role
+    }}
+  />
+</body>
+</html>

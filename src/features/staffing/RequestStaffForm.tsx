@@ -419,21 +419,25 @@ export default function RequestStaffForm() {
         respLeadId = data.leadId;
         respReqId = data.requestId;
       }
-    } catch (apiErr) {
-      console.warn('[Direct API attempt failed, initiating FormSubmit.co fallback]', apiErr);
+      } catch (apiErr) {
+      console.warn('[Direct API attempt failed, initiating Web3Forms fallback]', apiErr);
     }
 
-    // Secondary Guaranteed Redundancy: Direct client-side FormSubmit.co dispatch to info@usamont.com
+    // Secondary Redundancy: Direct client-side Web3Forms dispatch to info@usamont.com
     if (!isSuccess) {
       try {
         const positionsFormatted = positions.map((p, idx) => 
-          `[Position #${idx + 1}] ${p.role_title} | Vacancies: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard'} | Hourly Budget/Rate: ${p.hourly_budget || 'Standard'} | Notes: ${p.notes || 'None'}`
+          `[Position #${idx + 1}] ${p.role_title} | Vacancies: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard'} | Hourly Budget/Rate: ${p.hourly_budget || 'To be discussed'} | Notes: ${p.notes || 'None'}`
         ).join('\n\n');
 
-        const formSubmitPayload = {
-          _subject: `[NEW STAFFING INTAKE] ${formData.org_name} - ${INDUSTRY_CONFIG[selectedIndustry].label}`,
-          _template: 'table',
-          _captcha: 'false',
+        const refId = `REQ-${Date.now().toString().slice(-6)}`;
+        const web3Payload = {
+          access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
+          subject: `[USAMont Staffing Request] ${formData.org_name} - ${INDUSTRY_CONFIG[selectedIndustry].label} (${refId})`,
+          from_name: 'USAMont Website',
+          replyto: formData.email,
+          name: formData.contact_name,
+          email: formData.email,
           "Client Organization": formData.org_name,
           "Industry Division": INDUSTRY_CONFIG[selectedIndustry].label,
           "Facility Type": formData.org_type,
@@ -443,34 +447,33 @@ export default function RequestStaffForm() {
           "Location": `${formData.city ? `${formData.city}, ` : ''}${formData.state}`,
           "Work Site Zip Code": formData.site_zip_code,
           "Target Start Date": formData.expected_start_date,
-          "Target End Date": formData.end_date || 'Full Academic Year / Term',
+          "Target End Date": formData.end_date || 'Full Term',
           "Hours Per Week": formData.hours_per_week,
           "Hours Per Day": formData.hours_per_day,
+          "Tax & Payroll Model": formData.tax_model,
           "Positions & Requirements": positionsFormatted,
           "Engagement Model": `${formData.contract_duration} • ${formData.work_arrangement}`,
           "Schedule Type": formData.schedule_type,
           "Additional Instructions": formData.additional_requirements || 'None',
-          "Reference ID": `REQ-${Date.now().toString().slice(-6)}`
+          "Reference ID": refId
         };
 
-        const fsRes = await fetch('https://formsubmit.co/ajax/info@usamont.com', {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Origin': typeof window !== 'undefined' ? window.location.origin : 'https://usamont.com',
-            'Referer': typeof window !== 'undefined' ? window.location.href : 'https://usamont.com/'
+            'Accept': 'application/json'
           },
-          body: JSON.stringify(formSubmitPayload)
+          body: JSON.stringify(web3Payload)
         });
 
-        const fsData = await fsRes.json().catch(() => null);
-        if (fsRes.ok || fsData) {
+        const w3Data = await w3Res.json().catch(() => null);
+        if (w3Res.ok && w3Data?.success) {
           isSuccess = true;
-          respReqId = `REQ-${Date.now().toString().slice(-6)}`;
+          respReqId = refId;
         }
-      } catch (fsErr) {
-        console.warn('[FormSubmit fallback error]', fsErr);
+      } catch (w3Err) {
+        console.warn('[Web3Forms fallback error]', w3Err);
       }
     }
 
@@ -1072,9 +1075,9 @@ export default function RequestStaffForm() {
                   onChange={handleInputChange}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#012150]/20 font-medium"
                 >
-                  <option value="Statutory W-2 & 1099 Flexible">Both W-2 & 1099 Flexible (Candidate Preference / District SOW)</option>
-                  <option value="Statutory W-2 (Full Employer of Record & Statutory Withholding)">Statutory W-2 (Full Employer of Record, Zero Client Liability & Benefits)</option>
-                  <option value="1099 Independent Contractor (Corporate / Specialty LLC)">1099 Independent Contractor (Specialty / Clinician Corporate Entity)</option>
+                  <option value="Statutory W-2 & 1099 Flexible">Both W-2 & 1099 Flexible (Client SOW / Candidate Preference)</option>
+                  <option value="Statutory W-2 (Direct Payroll & Statutory Withholding)">Statutory W-2 (Direct Payroll & Statutory Tax Withholding)</option>
+                  <option value="1099 Independent Contractor (Corporate / Specialty LLC)">1099 Independent Contractor (Specialty / Corporate Entity)</option>
                 </select>
               </div>
 
@@ -1181,7 +1184,7 @@ export default function RequestStaffForm() {
 
         {/* Global Error Notice */}
         {submitError && (
-          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2 mt-6">
+          <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2 mt-6">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span className="font-semibold">{submitError}</span>
           </div>

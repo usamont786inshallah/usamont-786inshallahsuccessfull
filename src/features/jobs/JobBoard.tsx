@@ -53,9 +53,14 @@ export default function JobBoard({ initialJobs }: JobBoardProps) {
     { label: 'All Disciplines', value: 'all' },
     { label: 'Special Education', value: 'special_education' },
     { label: 'School Therapy (SLP/OT/PT)', value: 'therapy' },
-    { label: 'Behavioral & Mental Health', value: 'behavioral' },
+    { label: 'Behavioral Support (BCBA/RBT)', value: 'behavioral' },
     { label: 'School Psychology', value: 'school_psychology' },
     { label: 'Classroom Support & Aides', value: 'classroom_support' },
+    { label: 'Healthcare — Nursing', value: 'nursing' },
+    { label: 'Healthcare — Allied Health', value: 'allied_health' },
+    { label: 'Light Industrial — Warehouse', value: 'warehouse' },
+    { label: 'Light Industrial — Manufacturing', value: 'manufacturing' },
+    { label: 'Light Industrial — Logistics', value: 'logistics' },
   ];
 
   return (

@@ -2,12 +2,13 @@ import { supabaseAdmin, isLiveSupabaseConfigured } from '@/lib/supabase';
 import type { Industry } from '@/types';
 
 const resendApiKey = import.meta.env.RESEND_API_KEY || '';
+const web3FormsAccessKey =
+  import.meta.env.WEB3FORMS_ACCESS_KEY ||
+  process.env.WEB3FORMS_ACCESS_KEY ||
+  'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb';
+
 const emailFrom = import.meta.env.EMAIL_FROM || 'USAMont Staffing <notifications@usamont.com>';
-const salesEmail = import.meta.env.SALES_NOTIFICATION_EMAIL || 'staffing@usamont.com';
-const recruitmentEmail = import.meta.env.RECRUITMENT_NOTIFICATION_EMAIL || 'careers@usamont.com';
-const educationEmail = import.meta.env.EDUCATION_NOTIFICATION_EMAIL || 'education@usamont.com';
-const healthcareEmail = import.meta.env.HEALTHCARE_NOTIFICATION_EMAIL || 'healthcare@usamont.com';
-const industrialEmail = import.meta.env.INDUSTRIAL_NOTIFICATION_EMAIL || 'industrial@usamont.com';
+const unifiedInboxEmail = 'info@usamont.com';
 
 export interface EmailPayload {
   to: string;
@@ -30,11 +31,11 @@ export interface EmailResult {
  * Log email delivery attempt to database audit trail
  */
 async function logEmailDelivery(
-  to: string, 
-  subject: string, 
-  templateName: string, 
-  status: 'sent' | 'failed' | 'queued', 
-  error?: string, 
+  to: string,
+  subject: string,
+  templateName: string,
+  status: 'sent' | 'failed' | 'queued',
+  error?: string,
   metadata: Record<string, any> = {}
 ) {
   if (isLiveSupabaseConfigured && supabaseAdmin) {
@@ -54,8 +55,66 @@ async function logEmailDelivery(
 }
 
 /**
+ * Primary real-time notification dispatcher to info@usamont.com via Web3Forms API
+ */
+export async function dispatchToWeb3Forms(
+  payload: Record<string, any>,
+  templateName = 'web3forms_dispatch'
+): Promise<{ success: boolean; message?: string }> {
+  const subject =
+    payload.subject ||
+    `[USAMont Portal] New Submission from ${payload.name || payload['Contact Person'] || payload['Organization / District'] || 'Website'}`;
+
+  try {
+    const requestBody: Record<string, any> = {
+      access_key: web3FormsAccessKey,
+      subject,
+      from_name: 'USAMont Website',
+      ...payload
+    };
+
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(requestBody)
+    });
+
+    const data = await res.json().catch(() => null);
+    const isOk = Boolean(res.ok && data?.success);
+
+    await logEmailDelivery(
+      unifiedInboxEmail,
+      subject,
+      templateName,
+      isOk ? 'sent' : 'failed',
+      isOk ? undefined : data?.message || `HTTP ${res.status}`,
+      { provider: 'web3forms', response: data }
+    );
+
+    if (!isOk) {
+      console.warn('[Web3Forms Dispatch Warning]', data || res.status);
+    }
+
+    return {
+      success: isOk,
+      message: data?.message || (isOk ? 'Notification delivered' : 'Web3Forms delivery error')
+    };
+  } catch (err: any) {
+    const msg = err?.message || 'Network error dispatching to Web3Forms';
+    console.warn('[Web3Forms Dispatch Error]', msg);
+    await logEmailDelivery(unifiedInboxEmail, subject, templateName, 'failed', msg, {
+      provider: 'web3forms'
+    });
+    return { success: false, message: msg };
+  }
+}
+
+/**
  * Sends a transactional email using Resend API if configured,
- * otherwise logs the complete email content safely for development auditing.
+ * otherwise logs the email content safely for auditing.
  */
 export async function sendTransactionalEmail(payload: EmailPayload): Promise<EmailResult> {
   const templateName = payload.templateName || 'general_notification';
@@ -65,7 +124,7 @@ export async function sendTransactionalEmail(payload: EmailPayload): Promise<Ema
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${resendApiKey}`,
+          Authorization: `Bearer ${resendApiKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -80,7 +139,10 @@ export async function sendTransactionalEmail(payload: EmailPayload): Promise<Ema
 
       const data = await response.json();
       if (response.ok) {
-        await logEmailDelivery(payload.to, payload.subject, templateName, 'sent', undefined, { resendId: data.id, ...payload.metadata });
+        await logEmailDelivery(payload.to, payload.subject, templateName, 'sent', undefined, {
+          resendId: data.id,
+          ...payload.metadata
+        });
         return { success: true, messageId: data.id };
       } else {
         const errMsg = data.message || 'Failed to deliver email via Resend';
@@ -96,16 +158,10 @@ export async function sendTransactionalEmail(payload: EmailPayload): Promise<Ema
     }
   }
 
-  // Graceful development mode simulation
-  console.log('----------------------------------------------------');
-  console.log(`[DEV TRANSACTIONAL EMAIL SIMULATION]`);
-  console.log(`To: ${payload.to}`);
-  console.log(`Subject: ${payload.subject}`);
-  console.log(`Template: ${templateName}`);
-  console.log(`From: ${emailFrom}`);
-  console.log('----------------------------------------------------');
-
-  await logEmailDelivery(payload.to, payload.subject, templateName, 'sent', undefined, { simulated: true, ...payload.metadata });
+  await logEmailDelivery(payload.to, payload.subject, templateName, 'queued', undefined, {
+    simulated: true,
+    ...payload.metadata
+  });
   return { success: true, messageId: `mock-msg-${Date.now()}`, simulated: true };
 }
 
@@ -119,31 +175,30 @@ export function formatBrandedEmail(title: string, bodyContent: string): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #FBFAF8; color: #1E293B; margin: 0; padding: 24px; }
-    .container { max-width: 620px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(1, 33, 80, 0.05); }
-    .header { background: #012150; padding: 24px 32px; text-align: left; }
-    .content { padding: 36px 32px; font-size: 15px; line-height: 1.6; color: #334155; }
-    .card { background: #FBFAF8; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; margin: 24px 0; }
-    .badge { display: inline-block; padding: 4px 10px; background: #FDF2F2; color: #BC0605; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 6px; letter-spacing: 0.5px; }
-    .btn { display: inline-block; padding: 12px 24px; background: #BC0605; color: #FFFFFF !important; font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 10px; margin-top: 12px; }
-    .footer { padding: 24px 32px; background: #F8FAFC; border-top: 1px solid #E2E8F0; font-size: 12px; color: #64748B; text-align: center; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A; line-height: 1.6; background-color: #FBFAF8; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 28px auto; background: #FFFFFF; border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; }
+    .header { background: #012150; color: #FFFFFF; padding: 28px 32px; border-bottom: 4px solid #BC0605; }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.01em; }
+    .content { padding: 32px; font-size: 14px; color: #334155; }
+    .badge { display: inline-block; padding: 4px 12px; background: #FDF2F2; color: #BC0605; border: 1px solid #F8CECE; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.05em; }
+    .card { background: #FBFAF8; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+    .footer { background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 20px 32px; font-size: 12px; color: #64748B; text-align: center; }
+    .btn { display: inline-block; padding: 12px 24px; background: #BC0605; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <img src="https://usamont.com/images/logo-white.png" alt="USAMont Talent & Workforce Solutions" height="38" style="display:block; height:38px; max-height:38px; width:auto; border:0;" />
+      <h1>${title}</h1>
     </div>
     <div class="content">
-      <h2 style="color: #012150; margin-top: 0; font-size: 22px; font-weight: 700;">${title}</h2>
       ${bodyContent}
     </div>
     <div class="footer">
-      <p style="margin: 0 0 6px 0; font-weight: 600; color: #012150;">USAMont — Talent & Workforce Solutions</p>
-      <p style="margin: 0 0 6px 0;">Education • Healthcare • Light Industrial Staffing</p>
-      <p style="margin: 0;">&copy; ${new Date().getFullYear()} USAMont LLC. All rights reserved. Confidential transmission.</p>
+      <strong>USAMont — Talent & Workforce Solutions</strong><br>
+      3306 S FRY RD APT 1013, KATY, TX 77450<br>
+      info@usamont.com | https://usamont.com
     </div>
   </div>
 </body>
@@ -152,40 +207,7 @@ export function formatBrandedEmail(title: string, bodyContent: string): string {
 }
 
 /**
- * Direct real-time form-to-email dispatcher to info@usamont.com via FormSubmit.co
- * Ensures guaranteed inbox delivery without requiring external DNS/DKIM keys.
- */
-export async function dispatchToFormSubmit(payload: Record<string, any>): Promise<{ success: boolean; message?: string }> {
-  try {
-    const formattedPayload = {
-      _subject: payload._subject || `[USAMONT PORTAL] New Submission from ${payload.Name || payload['Contact Name'] || payload['Organization'] || 'Website'}`,
-      _template: 'table',
-      _captcha: 'false',
-      ...payload
-    };
-
-    const res = await fetch('https://formsubmit.co/ajax/info@usamont.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Origin': 'https://usamont.com',
-        'Referer': 'https://usamont.com/'
-      },
-      body: JSON.stringify(formattedPayload)
-    });
-
-    const data = await res.json().catch(() => null);
-    console.log('[FormSubmit.co Dispatch Result]', data);
-    return { success: true, message: data?.message };
-  } catch (err: any) {
-    console.warn('[FormSubmit.co Dispatch Warning]', err);
-    return { success: false, message: err?.message };
-  }
-}
-
-/**
- * Triggers Client Staffing Confirmation & Department-Specific Internal Alert to info@usamont.com
+ * Triggers Client Staffing Confirmation & Unified Internal Alert to info@usamont.com
  */
 export async function sendStaffingRequestNotifications(data: {
   contact_name: string;
@@ -198,9 +220,9 @@ export async function sendStaffingRequestNotifications(data: {
   city?: string;
   site_zip_code?: string;
   industry?: Industry;
-  positions: { 
-    role_title: string; 
-    vacancies_needed: number; 
+  positions: {
+    role_title: string;
+    vacancies_needed: number;
     category?: string;
     credentials_required?: string;
     hourly_budget?: string;
@@ -210,6 +232,7 @@ export async function sendStaffingRequestNotifications(data: {
   end_date?: string;
   hours_per_week?: string;
   hours_per_day?: string;
+  tax_model?: string;
   contract_duration?: string;
   work_arrangement?: string;
   schedule_type?: string;
@@ -217,58 +240,60 @@ export async function sendStaffingRequestNotifications(data: {
   referenceId?: string;
 }) {
   const refCode = data.referenceId || `REQ-${Date.now().toString().slice(-6)}`;
-  const industryLabel = data.industry === 'healthcare' 
-    ? 'Healthcare Staffing' 
-    : data.industry === 'light_industrial' 
-      ? 'Light Industrial Staffing' 
-      : 'Education Staffing';
+  const industryLabel =
+    data.industry === 'healthcare'
+      ? 'Healthcare Staffing'
+      : data.industry === 'light_industrial'
+        ? 'Light Industrial Staffing'
+        : 'Education Staffing';
 
-  // 1. Dispatch real-time notification to info@usamont.com via FormSubmit.co
-  const positionsDetailString = data.positions.map((p, idx) => {
-    return `Position #${idx + 1}: ${p.role_title} | Headcount: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard Licensure'} | Hourly Budget/Rate: ${p.hourly_budget || 'Standard MSA'} | Notes: ${p.notes || 'None'}`;
-  }).join('\n\n');
+  const positionsDetailString = data.positions
+    .map((p, idx) => {
+      return `Position #${idx + 1}: ${p.role_title} | Headcount: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard Licensure'} | Hourly Budget/Rate: ${p.hourly_budget || 'To be discussed'} | Notes: ${p.notes || 'None'}`;
+    })
+    .join('\n\n');
 
-  await dispatchToFormSubmit({
-    _subject: `[STAFFING ORDER] ${data.org_name} - ${industryLabel} (${refCode})`,
-    "Organization / District": data.org_name,
-    "Industry Vertical": industryLabel,
-    "Facility / Organization Type": data.org_type || 'Facility',
-    "Primary Contact Person": `${data.contact_name}${data.job_title ? ` (${data.job_title})` : ''}`,
-    "Work Email": data.email,
-    "Direct Phone": data.phone || 'N/A',
-    "Facility City & State": `${data.city ? `${data.city}, ` : ''}${data.state || ''}`,
-    "Work Site Zip Code": data.site_zip_code || 'Not specified',
-    "Target Start Date": data.expected_start_date || 'Immediate',
-    "Target End Date": data.end_date || 'Full Academic Year / Contract Term',
-    "Total Working Hours Per Week": data.hours_per_week || 'Standard Full-Time',
-    "Total Working Hours a Day": data.hours_per_day || 'Standard Shift',
-    "Requested Positions & Requirements": positionsDetailString,
-    "Contract Engagement Model": `${data.contract_duration || 'Contract Assignment'} • ${data.work_arrangement || 'On-site'}`,
-    "Schedule / Shift Type": data.schedule_type || 'Full-time',
-    "Additional Scope or Instructions": data.notes || 'None',
-    "Intake Reference ID": refCode,
-    "Submission Timestamp": new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CST'
-  });
-
-  // Determine internal team recipient based on industry division
-  const internalRecipient = data.industry === 'healthcare'
-    ? healthcareEmail
-    : data.industry === 'light_industrial'
-      ? industrialEmail
-      : educationEmail;
+  const web3Result = await dispatchToWeb3Forms(
+    {
+      subject: `[USAMont Staffing Request] ${data.org_name} - ${industryLabel} (${refCode})`,
+      replyto: data.email,
+      name: data.contact_name,
+      email: data.email,
+      'Reference ID': refCode,
+      'Organization / Facility': data.org_name,
+      'Industry Vertical': industryLabel,
+      'Organization Type': data.org_type || 'Facility',
+      'Contact Person': `${data.contact_name}${data.job_title ? ` (${data.job_title})` : ''}`,
+      'Work Email': data.email,
+      'Direct Phone': data.phone || 'N/A',
+      'City & State': `${data.city ? `${data.city}, ` : ''}${data.state || ''}`,
+      'Work Site Zip Code': data.site_zip_code || 'Not specified',
+      'Target Start Date': data.expected_start_date || 'Immediate',
+      'Target End Date': data.end_date || 'Full Term',
+      'Hours Per Week': data.hours_per_week || 'Standard Full-Time',
+      'Hours Per Day': data.hours_per_day || 'Standard Shift',
+      'Payroll & Tax Framework': data.tax_model || 'W-2 / 1099 Flexible',
+      'Engagement Model': `${data.contract_duration || 'Contract Assignment'} • ${data.work_arrangement || 'On-site'}`,
+      'Schedule Type': data.schedule_type || 'Full-time',
+      'Requested Positions & Requirements': positionsDetailString,
+      'Additional Instructions': data.notes || 'None'
+    },
+    'staffing_request_web3forms'
+  );
 
   const positionsSummary = data.positions
-    .map(p => `<li><strong>${p.role_title}</strong>: ${p.vacancies_needed} position(s)${p.credentials_required ? ` (Req: ${p.credentials_required})` : ''}${p.hourly_budget ? ` • Budget: ${p.hourly_budget}` : ''}</li>`)
+    .map(
+      (p) =>
+        `<li><strong>${p.role_title}</strong>: ${p.vacancies_needed} position(s)${p.credentials_required ? ` (Req: ${p.credentials_required})` : ''}${p.hourly_budget ? ` • Budget: ${p.hourly_budget}` : ''}</li>`
+    )
     .join('');
 
-  // 2. Client Employer Confirmation (Resend or simulated audit)
   const clientHtml = formatBrandedEmail(
     'Staffing Requirement Intake Confirmation',
     `
     <span class="badge">${industryLabel}</span>
     <p>Dear ${data.contact_name},</p>
-    <p>Thank you for partnering with USAMont. We have successfully logged your staffing requirement for <strong>${data.org_name}</strong>.</p>
-    
+    <p>Thank you for contacting USAMont. We have logged your staffing inquiry for <strong>${data.org_name}</strong>.</p>
     <div class="card">
       <p style="margin: 0 0 10px 0; font-weight: 700; color: #012150;">Intake Reference: ${refCode}</p>
       <p style="margin: 0 0 8px 0; font-weight: 600;">Requested Roles:</p>
@@ -280,57 +305,54 @@ export async function sendStaffingRequestNotifications(data: {
       ${data.hours_per_week ? `<p style="margin: 4px 0 0 0;"><strong>Hours per Week:</strong> ${data.hours_per_week}</p>` : ''}
       ${data.hours_per_day ? `<p style="margin: 4px 0 0 0;"><strong>Hours per Day:</strong> ${data.hours_per_day}</p>` : ''}
       ${data.site_zip_code ? `<p style="margin: 4px 0 0 0;"><strong>Work Site Zip:</strong> ${data.site_zip_code}</p>` : ''}
-      ${data.contract_duration ? `<p style="margin: 4px 0 0 0;"><strong>Contract Model:</strong> ${data.contract_duration}</p>` : ''}
     </div>
-
-    <p>Our designated ${industryLabel} team is actively reviewing your criteria and state-specific credential requirements. A regional workforce coordinator will reach out within 24 business hours to confirm candidate availability and compliance handoff.</p>
-    
+    <p>Our coordination desk at info@usamont.com is reviewing your specifications and will respond within 1–2 business days.</p>
     <p>Sincerely,<br><strong>USAMont Client Services Team</strong></p>
     `
   );
 
-  // 3. Internal Sales / Recruitment Desk Alert
   const internalHtml = formatBrandedEmail(
     `NEW STAFFING REQUEST: ${data.org_name}`,
     `
     <span class="badge">${industryLabel} INTAKE</span>
-    <p>A new workforce staffing requirement has been submitted through the portal:</p>
     <div class="card">
       <p style="margin: 0 0 8px 0;"><strong>Reference ID:</strong> ${refCode}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Industry:</strong> ${industryLabel}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Organization:</strong> ${data.org_name}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Primary Contact:</strong> ${data.contact_name} (${data.email})</p>
-      <p style="margin: 0 0 8px 0;"><strong>Site Zip Code:</strong> ${data.site_zip_code || 'N/A'}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Schedule:</strong> Start: ${data.expected_start_date || 'ASAP'} | End: ${data.end_date || 'End of Term'} | ${data.hours_per_week || 'Full-time'}</p>
-      <p style="margin: 12px 0 6px 0; font-weight: 700;">Open Positions:</p>
-      <ul style="margin: 0; padding-left: 20px;">${positionsSummary}</ul>
-      ${data.notes ? `<p style="margin: 12px 0 0 0;"><strong>Notes:</strong> ${data.notes}</p>` : ''}
+      <p style="margin: 0 0 8px 0;"><strong>Organization:</strong> ${data.org_name} (${data.org_type || 'Facility'})</p>
+      <p style="margin: 0 0 8px 0;"><strong>Location:</strong> ${data.city ? `${data.city}, ` : ''}${data.state || ''} • Zip: ${data.site_zip_code || 'N/A'}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Contact:</strong> ${data.contact_name} (${data.job_title || 'Admin'})</p>
+      <p style="margin: 0 0 8px 0;"><strong>Email / Phone:</strong> ${data.email} / ${data.phone || 'N/A'}</p>
+      <p style="margin: 12px 0 6px 0; font-weight: 700;">Requested Positions:</p>
+      <ul style="margin: 0; padding-left: 20px;">
+        ${positionsSummary}
+      </ul>
     </div>
-    <p><a href="https://usamont.com/admin/" class="btn">Open Staffing Intake in CRM</a></p>
+    <p><a href="https://usamont.com/admin/" class="btn">Review in Admin CRM</a></p>
     `
   );
 
-  return Promise.allSettled([
+  await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
-      subject: `Staffing Requirement Confirmed (${refCode}) — USAMont`,
+      subject: `Staffing Request Received (${refCode}) — USAMont`,
       html: clientHtml,
-      templateName: 'staffing_request_client_confirmation',
-      metadata: { refCode, org_name: data.org_name, industry: data.industry }
+      templateName: 'client_staffing_confirmation',
+      metadata: { refCode, org: data.org_name }
     }),
     sendTransactionalEmail({
-      to: internalRecipient,
-      subject: `[${industryLabel.toUpperCase()} LEAD] New Request from ${data.org_name}`,
+      to: unifiedInboxEmail,
+      subject: `[USAMont Staffing Request] ${data.org_name} (${refCode})`,
       html: internalHtml,
       replyTo: data.email,
-      templateName: 'staffing_request_internal_alert',
-      metadata: { refCode, org_name: data.org_name, industry: data.industry }
+      templateName: 'staffing_internal_alert',
+      metadata: { refCode, org: data.org_name, industry: data.industry }
     })
   ]);
+
+  return web3Result;
 }
 
 /**
- * Triggers Candidate Application Receipt & Recruiter Alert
+ * Triggers Candidate Application Confirmation & Unified Alert to info@usamont.com
  */
 export async function sendApplicationNotifications(data: {
   candidate_name: string;
@@ -340,79 +362,95 @@ export async function sendApplicationNotifications(data: {
   reference_code: string;
   industry?: Industry;
   current_state?: string;
+  tax_preference?: string;
   licenses_held?: string;
   certifications_held?: string;
   years_of_experience?: string;
+  resume_file_name?: string;
+  resume_signed_url?: string | null;
 }) {
-  // 1. Dispatch real-time alert to info@usamont.com via FormSubmit.co
-  await dispatchToFormSubmit({
-    _subject: `[CANDIDATE APPLICATION] ${data.candidate_name} - ${data.job_title} (${data.reference_code})`,
-    "Candidate Name": data.candidate_name,
-    "Candidate Email": data.email,
-    "Candidate Phone": data.phone || 'N/A',
-    "Position Applied": data.job_title,
-    "Location / State": data.current_state || 'N/A',
-    "Licenses Held": data.licenses_held || 'None specified',
-    "Certifications": data.certifications_held || 'None specified',
-    "Experience Level": data.years_of_experience || 'N/A',
-    "Application Reference": data.reference_code,
-    "Submitted At": new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CST'
-  });
+  const web3Result = await dispatchToWeb3Forms(
+    {
+      subject: `[USAMont Job Application - ${data.reference_code}] ${data.candidate_name} - ${data.job_title}`,
+      replyto: data.email,
+      name: data.candidate_name,
+      email: data.email,
+      'Application Reference': data.reference_code,
+      'Candidate Name': data.candidate_name,
+      'Candidate Email': data.email,
+      'Candidate Phone': data.phone || 'N/A',
+      'Position Applied': data.job_title,
+      'Industry Vertical': data.industry || 'General',
+      'Location / State': data.current_state || 'N/A',
+      'Tax / Payroll Preference': data.tax_preference || 'W-2 Direct Payroll',
+      'Licenses Held': data.licenses_held || 'None specified',
+      Certifications: data.certifications_held || 'None specified',
+      'Experience Level': data.years_of_experience || 'N/A',
+      'Resume File Name': data.resume_file_name || 'Not uploaded',
+      'Resume Storage Status': data.resume_signed_url
+        ? 'Uploaded to private storage (viewable by authorized CRM staff)'
+        : data.resume_file_name
+          ? 'Uploaded metadata logged'
+          : 'No file attached'
+    },
+    'candidate_application_web3forms'
+  );
 
   const candidateHtml = formatBrandedEmail(
-    'Application Received — USAMont Workforce',
+    'Application Received',
     `
-    <span class="badge">Application Confirmed</span>
+    <span class="badge">Reference: ${data.reference_code}</span>
     <p>Dear ${data.candidate_name},</p>
-    <p>Thank you for submitting your application for the <strong>${data.job_title}</strong> position with USAMont.</p>
-    
+    <p>Thank you for applying for <strong>${data.job_title}</strong> with USAMont.</p>
     <div class="card">
-      <p style="margin: 0;"><strong>Application Reference:</strong> <code style="background:#F0F4FA; color: #012150; padding: 4px 8px; border-radius: 6px; font-weight: 700;">${data.reference_code}</code></p>
-      <p style="margin: 10px 0 0 0;"><strong>Position:</strong> ${data.job_title}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Position:</strong> ${data.job_title}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Reference Code:</strong> ${data.reference_code}</p>
+      <p style="margin: 0;"><strong>Status:</strong> Under Review</p>
     </div>
-
-    <p>Our recruitment coordinators are reviewing your professional profile, licenses, and experience. If your background aligns with our immediate client requirements, a talent specialist will contact you to discuss scheduling and assignment terms.</p>
-    
-    <p>Warm regards,<br><strong>USAMont Recruitment Operations</strong></p>
+    <p>Our recruitment team will review your qualifications and reach out if your background aligns with current client requirements.</p>
+    <p>Warm regards,<br><strong>USAMont Recruitment Team</strong></p>
     `
   );
 
-  const recruiterHtml = formatBrandedEmail(
-    'NEW CANDIDATE APPLICATION',
+  const internalHtml = formatBrandedEmail(
+    `NEW APPLICATION: ${data.job_title}`,
     `
-    <span class="badge">NEW CANDIDATE</span>
-    <p>A new candidate has applied for <strong>${data.job_title}</strong>:</p>
+    <span class="badge">${data.reference_code}</span>
     <div class="card">
-      <p style="margin: 0 0 6px 0;"><strong>Candidate:</strong> ${data.candidate_name}</p>
-      <p style="margin: 0 0 6px 0;"><strong>Email:</strong> ${data.email}</p>
-      <p style="margin: 0 0 6px 0;"><strong>Position:</strong> ${data.job_title}</p>
-      <p style="margin: 0;"><strong>Reference:</strong> ${data.reference_code}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Candidate:</strong> ${data.candidate_name}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Email / Phone:</strong> ${data.email} / ${data.phone || 'N/A'}</p>
+      <p style="margin: 0 0 8px 0;"><strong>State:</strong> ${data.current_state || 'N/A'}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Payroll Model:</strong> ${data.tax_preference || 'W-2 Direct Payroll'}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Licenses:</strong> ${data.licenses_held || 'None specified'}</p>
+      <p style="margin: 0;"><strong>Resume File:</strong> ${data.resume_file_name || 'Not uploaded'}</p>
     </div>
-    <p><a href="https://usamont.com/admin/" class="btn">View Candidate in CRM</a></p>
+    <p><a href="https://usamont.com/admin/" class="btn">Review in Admin CRM</a></p>
     `
   );
 
-  return Promise.allSettled([
+  await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
-      subject: `Application Confirmed: ${data.job_title} (${data.reference_code})`,
+      subject: `Application Received: ${data.job_title} (${data.reference_code})`,
       html: candidateHtml,
       templateName: 'candidate_application_confirmation',
-      metadata: { refCode: data.reference_code, job: data.job_title }
+      metadata: { referenceCode: data.reference_code }
     }),
     sendTransactionalEmail({
-      to: recruitmentEmail,
-      subject: `[CANDIDATE ALERT] Application for ${data.job_title} - ${data.candidate_name}`,
-      html: recruiterHtml,
+      to: unifiedInboxEmail,
+      subject: `[USAMont Job Application - ${data.reference_code}] ${data.candidate_name}`,
+      html: internalHtml,
       replyTo: data.email,
       templateName: 'candidate_recruiter_alert',
-      metadata: { refCode: data.reference_code, candidate: data.candidate_name }
+      metadata: { referenceCode: data.reference_code }
     })
   ]);
+
+  return web3Result;
 }
 
 /**
- * Triggers General Contact Form Notifications
+ * Triggers Contact Form Confirmation & Unified Alert to info@usamont.com
  */
 export async function sendContactFormNotifications(data: {
   name: string;
@@ -426,55 +464,51 @@ export async function sendContactFormNotifications(data: {
 }) {
   const refCode = data.referenceId || `CNT-${Date.now().toString().slice(-6)}`;
 
-  // 1. Dispatch real-time alert to info@usamont.com via FormSubmit.co
-  await dispatchToFormSubmit({
-    _subject: `[CONTACT INQUIRY] ${data.name} - ${data.subject || 'General Inquiry'} (${refCode})`,
-    "Full Name": data.name,
-    "Official Email": data.email,
-    "Phone Number": data.phone || 'N/A',
-    "Organization / District": data.organization || 'Not provided',
-    "Industry Category": data.industry || 'General',
-    "Inquiry Topic": data.subject || 'General Inquiry',
-    "Message Details": data.message,
-    "Reference ID": refCode,
-    "Submitted At": new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CST'
-  });
+  const web3Result = await dispatchToWeb3Forms(
+    {
+      subject: `[USAMont Contact] ${data.name} - ${data.subject || 'General Inquiry'} (${refCode})`,
+      replyto: data.email,
+      name: data.name,
+      email: data.email,
+      'Reference ID': refCode,
+      'Full Name': data.name,
+      'Email Address': data.email,
+      'Phone Number': data.phone || 'N/A',
+      'Organization / District': data.organization || 'Not provided',
+      'Industry Category': data.industry || 'General',
+      'Inquiry Topic': data.subject || 'General Inquiry',
+      Message: data.message
+    },
+    'contact_web3forms'
+  );
 
   const userHtml = formatBrandedEmail(
-    'We Have Received Your Message',
+    'We Received Your Message',
     `
+    <span class="badge">Reference: ${refCode}</span>
     <p>Dear ${data.name},</p>
-    <p>Thank you for reaching out to USAMont. We have received your inquiry regarding <strong>${data.subject || 'Workforce Solutions'}</strong>.</p>
-    <div class="card">
-      <p style="margin: 0 0 8px 0;"><strong>Inquiry Reference:</strong> ${refCode}</p>
-      <p style="margin: 0;"><strong>Message Summary:</strong></p>
-      <p style="margin: 6px 0 0 0; font-style: italic; color: #475569;">"${data.message.slice(0, 200)}${data.message.length > 200 ? '...' : ''}"</p>
-    </div>
-    <p>A representative from our team will review your inquiry and follow up within one business day.</p>
-    <p>Warm regards,<br><strong>USAMont Communications Team</strong></p>
+    <p>Thank you for contacting USAMont. Our team has received your inquiry regarding <strong>${data.subject || 'workforce solutions'}</strong> and will follow up within one business day.</p>
+    <p>Warm regards,<br><strong>USAMont Coordination Desk</strong></p>
     `
   );
 
   const internalHtml = formatBrandedEmail(
-    'NEW GENERAL INQUIRY',
+    `NEW WEBSITE MESSAGE: ${data.name}`,
     `
     <span class="badge">${(data.industry || 'General').toUpperCase()} INQUIRY</span>
-    <p>A new general message has been received from the website contact form:</p>
     <div class="card">
       <p style="margin: 0 0 6px 0;"><strong>Name:</strong> ${data.name}</p>
       <p style="margin: 0 0 6px 0;"><strong>Email:</strong> ${data.email}</p>
       ${data.phone ? `<p style="margin: 0 0 6px 0;"><strong>Phone:</strong> ${data.phone}</p>` : ''}
       <p style="margin: 0 0 6px 0;"><strong>Organization:</strong> ${data.organization || 'None'}</p>
-      <p style="margin: 0 0 6px 0;"><strong>Industry:</strong> ${data.industry || 'General'}</p>
-      <p style="margin: 0 0 6px 0;"><strong>Subject:</strong> ${data.subject || 'None'}</p>
-      <p style="margin: 12px 0 4px 0; font-weight: 700;">Message Content:</p>
+      <p style="margin: 0 0 6px 0;"><strong>Topic:</strong> ${data.subject || 'General Inquiry'}</p>
+      <p style="margin: 12px 0 4px 0; font-weight: 700;">Message:</p>
       <p style="margin: 0; background: #FFFFFF; padding: 12px; border-radius: 8px; border: 1px solid #E2E8F0;">${data.message}</p>
     </div>
-    <p><a href="https://usamont.com/admin/" class="btn">View in CRM</a></p>
     `
   );
 
-  return Promise.allSettled([
+  await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
       subject: `Inquiry Received (${refCode}) — USAMont`,
@@ -483,12 +517,14 @@ export async function sendContactFormNotifications(data: {
       metadata: { refCode }
     }),
     sendTransactionalEmail({
-      to: salesEmail,
-      subject: `[INQUIRY ALERT] New Message from ${data.name} (${data.industry || 'General'})`,
+      to: unifiedInboxEmail,
+      subject: `[USAMont Contact] ${data.name} (${refCode})`,
       html: internalHtml,
       replyTo: data.email,
       templateName: 'contact_internal_alert',
       metadata: { refCode, name: data.name }
     })
   ]);
+
+  return web3Result;
 }

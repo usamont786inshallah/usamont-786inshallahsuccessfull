@@ -1,6 +1,13 @@
 import type { APIRoute } from 'astro';
 import { supabaseAdmin, mockDataStore, isLiveSupabaseConfigured } from '@/lib/supabase';
 import { sendContactFormNotifications } from '@/lib/email';
+import {
+  sanitizeText,
+  isValidEmail,
+  verifyArithmeticSecurityToken,
+  isDuplicateSubmission,
+  jsonResponse
+} from '@/lib/validation';
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   try {
@@ -18,87 +25,83 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     let securityAnswer = '';
 
     const contentType = request.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
+    const isJsonRequest = contentType.includes('application/json');
+
+    if (isJsonRequest) {
       const json = await request.json();
-      name = json.name;
-      email = json.email;
-      phone = json.phone || '';
-      organization = json.organization || '';
-      industry = json.industry || 'general';
-      topic = json.topic || '';
-      message = json.message;
+      name = sanitizeText(json.name, 120);
+      email = sanitizeText(json.email, 254).toLowerCase();
+      phone = sanitizeText(json.phone, 40);
+      organization = sanitizeText(json.organization, 160);
+      industry = sanitizeText(json.industry, 40) || 'general';
+      topic = sanitizeText(json.topic, 120);
+      message = sanitizeText(json.message, 3000);
       privacyConsent = Boolean(json.privacy_consent);
       marketingConsent = Boolean(json.marketing_consent);
-      honeypot = json.honeypot || '';
-      securityToken = json.security_token || '';
-      securityAnswer = json.security_answer || '';
+      honeypot = sanitizeText(json.honeypot, 100);
+      securityToken = sanitizeText(json.security_token, 200);
+      securityAnswer = sanitizeText(json.security_answer, 20);
     } else {
       const formData = await request.formData();
-      name = formData.get('name')?.toString() || '';
-      email = formData.get('email')?.toString() || '';
-      phone = formData.get('phone')?.toString() || '';
-      organization = formData.get('organization')?.toString() || '';
-      industry = formData.get('industry')?.toString() || 'general';
-      topic = formData.get('topic')?.toString() || '';
-      message = formData.get('message')?.toString() || '';
+      name = sanitizeText(formData.get('name'), 120);
+      email = sanitizeText(formData.get('email'), 254).toLowerCase();
+      phone = sanitizeText(formData.get('phone'), 40);
+      organization = sanitizeText(formData.get('organization'), 160);
+      industry = sanitizeText(formData.get('industry'), 40) || 'general';
+      topic = sanitizeText(formData.get('topic'), 120);
+      message = sanitizeText(formData.get('message'), 3000);
       privacyConsent = formData.get('privacy_consent') === 'on' || formData.get('privacy_consent') === 'true';
       marketingConsent = formData.get('marketing_consent') === 'on' || formData.get('marketing_consent') === 'true';
-      honeypot = formData.get('honeypot')?.toString() || '';
-      securityToken = formData.get('security_token')?.toString() || '';
-      securityAnswer = formData.get('security_answer')?.toString() || '';
+      honeypot = sanitizeText(formData.get('honeypot'), 100);
+      securityToken = sanitizeText(formData.get('security_token'), 200);
+      securityAnswer = sanitizeText(formData.get('security_answer'), 20);
     }
 
-    // 1. Bot & Honeypot Protection
     if (honeypot) {
-      return new Response(JSON.stringify({ error: 'Spam detected' }), { status: 400 });
+      return jsonResponse({ success: false, error: 'Invalid submission.', message: 'Blocked' }, 400);
     }
 
-    // 2. Validate arithmetic security challenge if provided
-    if (securityToken && securityAnswer) {
-      try {
-        const decoded = atob(securityToken);
-        const [n1Str, op, n2Str] = decoded.split(':');
-        const n1 = parseInt(n1Str, 10);
-        const n2 = parseInt(n2Str, 10);
-        const expected = op === '+' ? n1 + n2 : n1 - n2;
-        if (parseInt(securityAnswer, 10) !== expected) {
-          return new Response(JSON.stringify({ error: 'Security arithmetic verification failed. Please try again.' }), {
-            status: 400,
-            headers: { 'Content-Type': 'application/json' }
-          });
-        }
-      } catch (tokenErr) {
-        // Invalid token format
-      }
+    if (securityToken && !verifyArithmeticSecurityToken(securityToken, securityAnswer)) {
+      return jsonResponse(
+        { success: false, error: 'Security arithmetic verification failed. Please check your answer.', message: 'Verification failed' },
+        400
+      );
     }
 
-    // 3. Required Fields & Privacy Policy Checkbox
-    if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: 'Name, email, and message are required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
+    if (!name || !isValidEmail(email) || !message) {
+      return jsonResponse(
+        { success: false, error: 'Valid name, email address, and message are required.', message: 'Validation error' },
+        400
+      );
     }
 
     if (!privacyConsent) {
-      return new Response(JSON.stringify({ error: 'You must agree to the Privacy Policy and Terms & Conditions to submit.' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
+      return jsonResponse(
+        { success: false, error: 'You must agree to the Privacy Policy and Terms & Conditions to submit.', message: 'Consent required' },
+        400
+      );
+    }
+
+    if (isDuplicateSubmission(`contact:${email}:${message.slice(0, 40)}`, 15000)) {
+      return jsonResponse(
+        { success: false, error: 'Your message was already submitted. Please wait a moment before sending another.', message: 'Duplicate' },
+        429
+      );
     }
 
     const referenceId = `CNT-${Date.now().toString().slice(-6)}`;
-    const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || '127.0.0.1';
-    const userAgent = request.headers.get('user-agent') || '';
+    const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
+    const userAgent = sanitizeText(request.headers.get('user-agent'), 300);
 
-    // 4. Save to Database (Live Supabase or Mock Store)
     if (isLiveSupabaseConfigured && supabaseAdmin) {
       try {
         await supabaseAdmin.from('contact_submissions').insert({
           name,
           email,
           phone,
-          industry,
+          industry: ['general', 'education', 'healthcare', 'light_industrial'].includes(industry)
+            ? industry
+            : 'general',
           subject: topic || 'General Inquiry',
           message,
           privacy_consent: privacyConsent,
@@ -107,7 +110,6 @@ export const POST: APIRoute = async ({ request, redirect }) => {
           user_agent: userAgent
         });
 
-        // Record Privacy Consent
         await supabaseAdmin.from('consent_records').insert({
           email,
           phone,
@@ -119,7 +121,6 @@ export const POST: APIRoute = async ({ request, redirect }) => {
           user_agent: userAgent
         });
 
-        // Record SMS/Marketing consent if granted
         if (marketingConsent) {
           await supabaseAdmin.from('consent_records').insert({
             email,
@@ -133,53 +134,49 @@ export const POST: APIRoute = async ({ request, redirect }) => {
           });
         }
       } catch (dbErr) {
-        console.warn('[DB Error saving contact submission]', dbErr);
+        console.warn('[DB Warning saving contact submission]', dbErr);
       }
-    } else {
-      mockDataStore.saveContactSubmission({
-        name,
-        email,
-        phone,
-        industry: industry as any,
-        subject: topic,
-        message,
-        privacy_consent: privacyConsent,
-        marketing_consent: marketingConsent,
-        ip_address: clientIp,
-        user_agent: userAgent
-      });
     }
 
-    // 5. Send Transactional Confirmation & Internal Alerts (Dispatches to info@usamont.com via FormSubmit.co & Resend)
+    mockDataStore.saveContactSubmission({
+      name,
+      email,
+      phone,
+      industry: industry as any,
+      subject: topic,
+      message,
+      privacy_consent: privacyConsent,
+      marketing_consent: marketingConsent,
+      ip_address: clientIp,
+      user_agent: userAgent
+    });
+
     await sendContactFormNotifications({
       name,
       email,
       phone,
       organization,
       industry,
-      subject: topic,
+      subject: topic || 'General Inquiry',
       message,
       referenceId
     });
 
-    if (!contentType.includes('application/json')) {
-      return redirect(`/contact/?submitted=true&ref=${referenceId}`);
+    if (isJsonRequest) {
+      return jsonResponse({
+        success: true,
+        message: 'Inquiry dispatched successfully to info@usamont.com.',
+        referenceCode: referenceId,
+        referenceId
+      });
     }
 
-    return new Response(JSON.stringify({ 
-      success: true, 
-      referenceId,
-      message: 'Your inquiry has been received. Our team will contact you shortly.' 
-    }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
-    });
-
+    return redirect('/contact/?submitted=true', 302);
   } catch (err: any) {
     console.error('[API contact error]', err);
-    return new Response(JSON.stringify({ error: err.message || 'Server error' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return jsonResponse(
+      { success: false, error: 'Unable to send message right now. Please try again.', message: 'Server error' },
+      500
+    );
   }
 };

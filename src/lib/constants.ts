@@ -6,12 +6,12 @@ export const SITE_METADATA = {
   tagline: 'TALENT & WORKFORCE SOLUTIONS',
   subtitle: 'USAMont delivers talent and workforce solutions across education, healthcare, and light industrial industries, connecting organizations with verified, dependable professionals nationwide.',
   domain: 'https://usamont.com',
-  primaryEmail: 'contact@usamont.com',
-  staffingEmail: 'staffing@usamont.com',
-  careersEmail: 'careers@usamont.com',
-  educationEmail: 'education@usamont.com',
-  healthcareEmail: 'healthcare@usamont.com',
-  industrialEmail: 'industrial@usamont.com',
+  primaryEmail: 'info@usamont.com',
+  staffingEmail: 'info@usamont.com',
+  careersEmail: 'info@usamont.com',
+  educationEmail: 'info@usamont.com',
+  healthcareEmail: 'info@usamont.com',
+  industrialEmail: 'info@usamont.com',
   phonePlaceholder: '(800) 555-8726',
   hours: 'Monday – Friday, 8:00 AM – 5:00 PM EST',
   address: {
@@ -31,6 +31,7 @@ export interface IndustryDetail {
   tagline: string;
   path: string;
   heroHeadline: string;
+  badge?: string;
   overview: string;
   color: string;
   divisions?: { title: string; path: string; desc: string }[];
@@ -92,6 +93,7 @@ export interface CategoryDetail {
   path: string;
   shortDesc: string;
   heroHeadline: string;
+  badge?: string;
   overview: string;
   roles: string[];
   challengesSolved: string[];
@@ -259,7 +261,7 @@ export const PROFESSIONAL_CATEGORIES: Record<ProfessionalCategory, CategoryDetai
       },
       {
         q: 'Do your psychologists bring their own testing materials and software protocols?',
-        a: 'We clarify assessment kit and test protocol provisions during the initial district requirement intake to ensure seamless onboarding.'
+        a: 'We clarify assessment kit and test protocol provisions during the initial district requirement intake to ensure smooth onboarding.'
       }
     ]
   },
