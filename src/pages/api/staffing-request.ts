@@ -306,7 +306,7 @@ export const POST: APIRoute = async ({ request }) => {
       user_agent: userAgent
     });
 
-    await sendStaffingRequestNotifications({
+    const notifSummary = await sendStaffingRequestNotifications({
       contact_name,
       job_title,
       email,
@@ -332,10 +332,12 @@ export const POST: APIRoute = async ({ request }) => {
 
     return jsonResponse({
       success: true,
-      message: 'Staffing request successfully logged and dispatched to info@usamont.com.',
+      message: 'Staffing request successfully logged.',
       referenceCode: requestId,
       leadId,
-      requestId
+      requestId,
+      emailDelivered: notifSummary.delivered,
+      emailProviderStatus: notifSummary.message
     });
   } catch (error: any) {
     console.error('[API staffing-request error]', error);

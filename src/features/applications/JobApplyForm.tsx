@@ -3,6 +3,7 @@ import type { Job } from '@/types';
 import { US_STATES } from '@/lib/constants';
 import SecurityVerification from '@/components/forms/SecurityVerification';
 import ConsentCheckboxes from '@/components/forms/ConsentCheckboxes';
+import { submitWeb3FormsClient } from '@/lib/web3forms-client';
 import { 
   Upload, FileText, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
@@ -39,6 +40,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [emailWarning, setEmailWarning] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [referenceCode, setReferenceCode] = useState('');
 
@@ -134,7 +136,9 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
         data.append('resume', resumeFile);
       }
 
-      let isSuccess = false;
+      let apiSaved = false;
+      let apiRejected = false;
+      let serverEmailDelivered = false;
       let generatedRef = `USAM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
       try {
@@ -146,58 +150,64 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
         const result = await response.json().catch(() => null);
 
         if (response.ok && result?.success) {
-          isSuccess = true;
+          apiSaved = true;
           generatedRef = result.referenceCode || result.reference_code || generatedRef;
+          serverEmailDelivered = Boolean(result.emailDelivered);
+        } else if (response.status >= 400 && response.status < 500) {
+          apiRejected = true;
+          setErrorMessage(result?.error || 'Please review your application details and try again.');
+        } else if (result?.error) {
+          setErrorMessage(result.error);
         }
       } catch (apiErr) {
         console.warn('[Direct /api/apply failed, initiating Web3Forms fallback]', apiErr);
       }
 
-      // Redundancy fallback to Web3Forms -> info@usamont.com
-      if (!isSuccess) {
-        try {
-          const w3Res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
-              subject: `[USAMont Job Application - ${generatedRef}] ${formData.full_name} - ${job ? job.title : formData.primary_role}`,
-              from_name: 'USAMont Website',
-              replyto: formData.email,
-              name: formData.full_name,
-              email: formData.email,
-              "Application Reference": generatedRef,
-              "Candidate Name": formData.full_name,
-              "Email": formData.email,
-              "Phone": formData.phone,
-              "State": formData.current_state,
-              "Position Applied": job ? job.title : formData.primary_role,
-              "Payroll Preference": formData.tax_preference,
-              "Years Experience": formData.years_of_experience,
-              "Licenses Held": formData.licenses_held || 'None',
-              "Certifications": formData.certifications_held || 'None',
-              "Cover Letter": formData.cover_letter || 'None',
-              "Resume File Name": resumeFile ? resumeFile.name : 'Not attached'
-            })
-          });
-          const w3Data = await w3Res.json().catch(() => null);
-          if (w3Res.ok && w3Data?.success) {
-            isSuccess = true;
-          }
-        } catch (w3Err) {
-          console.warn('[Web3Forms candidate fallback warning]', w3Err);
+      // Client-side browser Web3Forms dispatch whenever server email was not delivered
+      let clientEmailDelivered = false;
+      let clientEmailError = '';
+      if (!apiRejected && !serverEmailDelivered) {
+        const w3 = await submitWeb3FormsClient({
+          subject: `[USAMont Job Application - ${generatedRef}] ${formData.full_name} - ${job ? job.title : formData.primary_role}`,
+          replyto: formData.email,
+          name: formData.full_name,
+          email: formData.email,
+          'Application Reference': generatedRef,
+          'Candidate Name': formData.full_name,
+          Email: formData.email,
+          Phone: formData.phone,
+          State: formData.current_state,
+          'Position Applied': job ? job.title : formData.primary_role,
+          'Payroll Preference': formData.tax_preference,
+          'Years Experience': formData.years_of_experience,
+          'Licenses Held': formData.licenses_held || 'None',
+          Certifications: formData.certifications_held || 'None',
+          'Cover Letter': formData.cover_letter || 'None',
+          'Resume File Name': resumeFile ? resumeFile.name : 'Not attached'
+        });
+        clientEmailDelivered = w3.success;
+        if (!w3.success) {
+          clientEmailError = w3.message || 'Email relay did not confirm delivery.';
         }
       }
 
+      const isSuccess = !apiRejected && (apiSaved || clientEmailDelivered);
       if (isSuccess) {
+        setErrorMessage('');
+        setEmailWarning(
+          !serverEmailDelivered && !clientEmailDelivered && clientEmailError
+            ? `Your application was logged (${generatedRef}), but automated email relay returned: ${clientEmailError}.`
+            : ''
+        );
         setSubmitSuccess(true);
         setReferenceCode(generatedRef);
         window.scrollTo({ top: 100, behavior: 'smooth' });
-      } else {
-        setErrorMessage('Failed to submit application. Please check fields and try again or email info@usamont.com.');
+      } else if (!apiRejected) {
+        setErrorMessage(
+          clientEmailError
+            ? `Failed to submit application (${clientEmailError}). Please email info@usamont.com.`
+            : 'Failed to submit application. Please check fields and try again or email info@usamont.com.'
+        );
       }
     } catch (err: any) {
       console.error('Application error:', err);
@@ -247,8 +257,14 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
         </div>
 
         <p className="text-xs text-charcoal-muted leading-relaxed max-w-md mx-auto">
-          A confirmation receipt has been sent to your email. Our recruiters will evaluate your credentials against school district requirements and contact you regarding preliminary interviews.
+          Our recruiters will evaluate your credentials against client requirements and contact you regarding preliminary interviews.
         </p>
+
+        {emailWarning && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 max-w-md mx-auto">
+            {emailWarning}
+          </p>
+        )}
 
         <div className="pt-4 flex justify-center gap-4">
           <a href="/jobs/" className="btn-secondary text-xs">

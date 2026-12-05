@@ -8,6 +8,7 @@ import { US_STATES } from '@/lib/constants';
 import type { Industry } from '@/types';
 import SecurityVerification from '@/components/forms/SecurityVerification';
 import ConsentCheckboxes from '@/components/forms/ConsentCheckboxes';
+import { submitWeb3FormsClient } from '@/lib/web3forms-client';
 
 interface PositionRow {
   category: string;
@@ -175,7 +176,7 @@ export default function RequestStaffForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [confirmationData, setConfirmationData] = useState<{ leadId?: string; requestId?: string } | null>(null);
+  const [confirmationData, setConfirmationData] = useState<{ leadId?: string; requestId?: string; emailWarning?: string } | null>(null);
 
   // Capture UTM parameters on client mount
   useEffect(() => {
@@ -398,11 +399,13 @@ export default function RequestStaffForm() {
       landing_page: formData.landing_page
     };
 
-    let isSuccess = false;
+    let apiSaved = false;
+    let apiRejected = false;
+    let serverEmailDelivered = false;
     let respLeadId = '';
-    let respReqId = '';
+    let respReqId = `REQ-${Date.now().toString().slice(-6)}`;
 
-    // Primary Dispatch: Backend API route (writes to Supabase/Store and dispatches to info@usamont.com)
+    // Primary Dispatch: Backend API route (writes to Supabase/Store)
     try {
       const response = await fetch('/api/staffing-request', {
         method: 'POST',
@@ -415,79 +418,83 @@ export default function RequestStaffForm() {
       const data = await response.json().catch(() => null);
 
       if (response.ok && data?.success) {
-        isSuccess = true;
-        respLeadId = data.leadId;
-        respReqId = data.requestId;
+        apiSaved = true;
+        respLeadId = data.leadId || '';
+        respReqId = data.requestId || data.referenceCode || respReqId;
+        serverEmailDelivered = Boolean(data.emailDelivered);
+      } else if (response.status >= 400 && response.status < 500) {
+        apiRejected = true;
+        setSubmitError(data?.error || 'Please review your form fields and try again.');
+      } else if (data?.error) {
+        setSubmitError(data.error);
       }
-      } catch (apiErr) {
+    } catch (apiErr) {
       console.warn('[Direct API attempt failed, initiating Web3Forms fallback]', apiErr);
     }
 
-    // Secondary Redundancy: Direct client-side Web3Forms dispatch to info@usamont.com
-    if (!isSuccess) {
-      try {
-        const positionsFormatted = positions.map((p, idx) => 
-          `[Position #${idx + 1}] ${p.role_title} | Vacancies: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard'} | Hourly Budget/Rate: ${p.hourly_budget || 'To be discussed'} | Notes: ${p.notes || 'None'}`
-        ).join('\n\n');
+    // Client-Side Browser Web3Forms Dispatch (runs whenever server email was not delivered)
+    let clientEmailDelivered = false;
+    let clientEmailError = '';
+    if (!apiRejected && !serverEmailDelivered) {
+      const positionsFormatted = positions
+        .map(
+          (p, idx) =>
+            `[Position #${idx + 1}] ${p.role_title} | Vacancies: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard'} | Hourly Budget/Rate: ${p.hourly_budget || 'To be discussed'} | Notes: ${p.notes || 'None'}`
+        )
+        .join('\n\n');
 
-        const refId = `REQ-${Date.now().toString().slice(-6)}`;
-        const web3Payload = {
-          access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
-          subject: `[USAMont Staffing Request] ${formData.org_name} - ${INDUSTRY_CONFIG[selectedIndustry].label} (${refId})`,
-          from_name: 'USAMont Website',
-          replyto: formData.email,
-          name: formData.contact_name,
-          email: formData.email,
-          "Client Organization": formData.org_name,
-          "Industry Division": INDUSTRY_CONFIG[selectedIndustry].label,
-          "Facility Type": formData.org_type,
-          "Contact Person": `${formData.contact_name} (${formData.job_title})`,
-          "Work Email": formData.email,
-          "Phone Number": formData.phone,
-          "Location": `${formData.city ? `${formData.city}, ` : ''}${formData.state}`,
-          "Work Site Zip Code": formData.site_zip_code,
-          "Target Start Date": formData.expected_start_date,
-          "Target End Date": formData.end_date || 'Full Term',
-          "Hours Per Week": formData.hours_per_week,
-          "Hours Per Day": formData.hours_per_day,
-          "Tax & Payroll Model": formData.tax_model,
-          "Positions & Requirements": positionsFormatted,
-          "Engagement Model": `${formData.contract_duration} • ${formData.work_arrangement}`,
-          "Schedule Type": formData.schedule_type,
-          "Additional Instructions": formData.additional_requirements || 'None',
-          "Reference ID": refId
-        };
+      const w3 = await submitWeb3FormsClient({
+        subject: `[USAMont Staffing Request] ${formData.org_name} - ${INDUSTRY_CONFIG[selectedIndustry].label} (${respReqId})`,
+        replyto: formData.email,
+        name: formData.contact_name,
+        email: formData.email,
+        'Client Organization': formData.org_name,
+        'Industry Division': INDUSTRY_CONFIG[selectedIndustry].label,
+        'Facility Type': formData.org_type,
+        'Contact Person': `${formData.contact_name} (${formData.job_title})`,
+        'Work Email': formData.email,
+        'Phone Number': formData.phone,
+        Location: `${formData.city ? `${formData.city}, ` : ''}${formData.state}`,
+        'Work Site Zip Code': formData.site_zip_code,
+        'Target Start Date': formData.expected_start_date,
+        'Target End Date': formData.end_date || 'Full Term',
+        'Hours Per Week': formData.hours_per_week,
+        'Hours Per Day': formData.hours_per_day,
+        'Tax & Payroll Model': formData.tax_model,
+        'Positions & Requirements': positionsFormatted,
+        'Engagement Model': `${formData.contract_duration} • ${formData.work_arrangement}`,
+        'Schedule Type': formData.schedule_type,
+        'Additional Instructions': formData.additional_requirements || 'None',
+        'Reference ID': respReqId
+      });
 
-        const w3Res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(web3Payload)
-        });
-
-        const w3Data = await w3Res.json().catch(() => null);
-        if (w3Res.ok && w3Data?.success) {
-          isSuccess = true;
-          respReqId = refId;
-        }
-      } catch (w3Err) {
-        console.warn('[Web3Forms fallback error]', w3Err);
+      clientEmailDelivered = w3.success;
+      if (!w3.success) {
+        clientEmailError = w3.message || 'Email relay did not confirm delivery.';
       }
     }
 
     setIsSubmitting(false);
 
+    const isSuccess = !apiRejected && (apiSaved || clientEmailDelivered);
     if (isSuccess) {
+      setSubmitError('');
       setSubmitSuccess(true);
       setConfirmationData({
         leadId: respLeadId,
-        requestId: respReqId
+        requestId: respReqId,
+        emailWarning:
+          !serverEmailDelivered && !clientEmailDelivered && clientEmailError
+            ? `Your staffing request was saved (${respReqId}), but the automated email relay reported: ${clientEmailError}. Please email info@usamont.com if urgent.`
+            : undefined
       });
       window.scrollTo({ top: 100, behavior: 'smooth' });
-    } else {
-      setSubmitError('Unable to transmit request at this time. Please call our direct desk at (888) 587-2668 or email info@usamont.com directly.');
+    } else if (!apiRejected) {
+      setSubmitError(
+        clientEmailError
+          ? `Unable to transmit request (${clientEmailError}). Please email info@usamont.com directly.`
+          : 'Unable to transmit request at this time. Please call our direct desk at (800) 555-8726 or email info@usamont.com directly.'
+      );
     }
   };
 
@@ -507,8 +514,14 @@ export default function RequestStaffForm() {
         </h2>
         
         <p className="text-sm text-[#475569] leading-relaxed mb-6">
-          Thank you for trusting USAMont. Our dedicated {config.label.toLowerCase()} coordinators are reviewing your caseload, facility requirements, and state-specific credential requirements. Notification has been dispatched to <strong>info@usamont.com</strong>.
+          Thank you for trusting USAMont. Our dedicated {config.label.toLowerCase()} coordinators are reviewing your caseload, facility requirements, and state-specific credential requirements. Notification has been logged for <strong>info@usamont.com</strong>.
         </p>
+
+        {confirmationData?.emailWarning && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-6">
+            {confirmationData.emailWarning}
+          </p>
+        )}
 
         <div className="p-5 rounded-2xl bg-[#FBFAF8] border border-slate-200 space-y-2.5 text-xs text-[#012150] mb-8 font-medium">
           <div className="flex justify-between">

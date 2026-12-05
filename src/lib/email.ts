@@ -27,6 +27,30 @@ export interface EmailResult {
   simulated?: boolean;
 }
 
+export interface NotificationDispatchSummary {
+  delivered: boolean;
+  web3Delivered: boolean;
+  resendDelivered: boolean;
+  message?: string;
+}
+
+function buildDispatchSummary(
+  web3Result: { success: boolean; message?: string },
+  emailResults: PromiseSettledResult<EmailResult>[]
+): NotificationDispatchSummary {
+  const internalResult = emailResults[1];
+  const resendDelivered = Boolean(
+    internalResult?.status === 'fulfilled' && internalResult.value.success && !internalResult.value.simulated
+  );
+
+  return {
+    delivered: Boolean(web3Result.success || resendDelivered),
+    web3Delivered: web3Result.success,
+    resendDelivered,
+    message: web3Result.message
+  };
+}
+
 /**
  * Log email delivery attempt to database audit trail
  */
@@ -79,7 +103,8 @@ export async function dispatchToWeb3Forms(
         'Content-Type': 'application/json',
         Accept: 'application/json'
       },
-      body: JSON.stringify(requestBody)
+      body: JSON.stringify(requestBody),
+      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined
     });
 
     const data = await res.json().catch(() => null);
@@ -330,7 +355,7 @@ export async function sendStaffingRequestNotifications(data: {
     `
   );
 
-  await Promise.allSettled([
+  const emailResults = await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
       subject: `Staffing Request Received (${refCode}) — USAMont`,
@@ -348,7 +373,7 @@ export async function sendStaffingRequestNotifications(data: {
     })
   ]);
 
-  return web3Result;
+  return buildDispatchSummary(web3Result, emailResults);
 }
 
 /**
@@ -428,7 +453,7 @@ export async function sendApplicationNotifications(data: {
     `
   );
 
-  await Promise.allSettled([
+  const emailResults = await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
       subject: `Application Received: ${data.job_title} (${data.reference_code})`,
@@ -446,7 +471,7 @@ export async function sendApplicationNotifications(data: {
     })
   ]);
 
-  return web3Result;
+  return buildDispatchSummary(web3Result, emailResults);
 }
 
 /**
@@ -508,7 +533,7 @@ export async function sendContactFormNotifications(data: {
     `
   );
 
-  await Promise.allSettled([
+  const emailResults = await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
       subject: `Inquiry Received (${refCode}) — USAMont`,
@@ -526,5 +551,5 @@ export async function sendContactFormNotifications(data: {
     })
   ]);
 
-  return web3Result;
+  return buildDispatchSummary(web3Result, emailResults);
 }

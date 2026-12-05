@@ -301,7 +301,7 @@ export const POST: APIRoute = async ({ request }) => {
       user_agent: userAgent
     });
 
-    await sendApplicationNotifications({
+    const notifSummary = await sendApplicationNotifications({
       candidate_name: full_name,
       email,
       phone,
@@ -323,7 +323,9 @@ export const POST: APIRoute = async ({ request }) => {
       referenceCode: reference_code,
       reference_code,
       candidate_id,
-      application_id
+      application_id,
+      emailDelivered: notifSummary.delivered,
+      emailProviderStatus: notifSummary.message
     });
   } catch (err: any) {
     console.error('[API apply error]', err);

@@ -151,7 +151,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       user_agent: userAgent
     });
 
-    await sendContactFormNotifications({
+    const notifSummary = await sendContactFormNotifications({
       name,
       email,
       phone,
@@ -165,9 +165,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     if (isJsonRequest) {
       return jsonResponse({
         success: true,
-        message: 'Inquiry dispatched successfully to info@usamont.com.',
+        message: 'Inquiry logged successfully.',
         referenceCode: referenceId,
-        referenceId
+        referenceId,
+        emailDelivered: notifSummary.delivered,
+        emailProviderStatus: notifSummary.message
       });
     }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import SecurityVerification from '@/components/forms/SecurityVerification';
 import ConsentCheckboxes from '@/components/forms/ConsentCheckboxes';
+import { submitWeb3FormsClient } from '@/lib/web3forms-client';
 import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 export default function ContactForm() {
@@ -22,6 +23,7 @@ export default function ContactForm() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [emailWarning, setEmailWarning] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   const handleChange = (
@@ -53,7 +55,10 @@ export default function ContactForm() {
     }
 
     setIsSubmitting(true);
-    let ok = false;
+    setEmailWarning('');
+    let apiSaved = false;
+    let apiRejected = false;
+    let serverEmailDelivered = false;
     let refCode = `CNT-${Date.now().toString().slice(-6)}`;
 
     try {
@@ -64,51 +69,50 @@ export default function ContactForm() {
       });
       const json = await res.json().catch(() => null);
       if (res.ok && json?.success) {
-        ok = true;
+        apiSaved = true;
         refCode = json.referenceCode || json.referenceId || refCode;
+        serverEmailDelivered = Boolean(json.emailDelivered);
+      } else if (res.status >= 400 && res.status < 500) {
+        apiRejected = true;
+        setErrorMsg(json?.error || 'Please review your form details and try again.');
       } else if (json?.error) {
         setErrorMsg(json.error);
       }
     } catch {
-      // Fall through to Web3Forms fallback
+      // Fall through to browser Web3Forms dispatch
     }
 
-    if (!ok) {
-      try {
-        const w3Res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
-            subject: `[USAMont Contact] ${formData.name} - ${formData.topic} (${refCode})`,
-            from_name: 'USAMont Website',
-            replyto: formData.email,
-            name: formData.name,
-            email: formData.email,
-            Phone: formData.phone || 'Not provided',
-            Organization: formData.organization || 'Not provided',
-            Industry: formData.industry,
-            Topic: formData.topic,
-            Message: formData.message,
-            'Reference ID': refCode
-          })
-        });
-        const w3Data = await w3Res.json().catch(() => null);
-        if (w3Res.ok && w3Data?.success) {
-          ok = true;
-          setErrorMsg('');
-        }
-      } catch {
-        // Handled below
+    let clientEmailDelivered = false;
+    let clientEmailError = '';
+    if (!apiRejected && !serverEmailDelivered) {
+      const w3 = await submitWeb3FormsClient({
+        subject: `[USAMont Contact] ${formData.name} - ${formData.topic} (${refCode})`,
+        replyto: formData.email,
+        name: formData.name,
+        email: formData.email,
+        Phone: formData.phone || 'Not provided',
+        Organization: formData.organization || 'Not provided',
+        Industry: formData.industry,
+        Topic: formData.topic,
+        Message: formData.message,
+        'Reference ID': refCode
+      });
+      clientEmailDelivered = w3.success;
+      if (!w3.success) {
+        clientEmailError = w3.message || 'Email relay did not confirm delivery.';
       }
     }
 
+    const ok = !apiRejected && (apiSaved || clientEmailDelivered);
     setIsSubmitting(false);
 
     if (ok) {
+      setErrorMsg('');
+      if (!serverEmailDelivered && !clientEmailDelivered && clientEmailError) {
+        setEmailWarning(
+          `Your inquiry was logged (${refCode}), but the browser email relay returned: ${clientEmailError}. If urgent, please email info@usamont.com directly.`
+        );
+      }
       setSubmittedRef(refCode);
       setFormData((prev) => ({
         ...prev,
@@ -122,8 +126,12 @@ export default function ContactForm() {
         security_verified: false,
         security_answer: ''
       }));
-    } else if (!errorMsg) {
-      setErrorMsg('Unable to send your message right now. Please email info@usamont.com directly.');
+    } else if (!apiRejected) {
+      setErrorMsg(
+        clientEmailError
+          ? `Unable to send your message (${clientEmailError}). Please email info@usamont.com directly.`
+          : 'Unable to send your message right now. Please email info@usamont.com directly.'
+      );
     }
   };
 
@@ -145,9 +153,14 @@ export default function ContactForm() {
           </h3>
           <p className="text-sm text-[#475569] mt-2 leading-relaxed">
             Thank you for reaching out. Your inquiry (Reference:{' '}
-            <strong className="font-mono text-[#012150]">{submittedRef}</strong>) has been delivered to{' '}
+            <strong className="font-mono text-[#012150]">{submittedRef}</strong>) has been logged for{' '}
             <strong>info@usamont.com</strong>. A coordinator will respond within one business day.
           </p>
+          {emailWarning && (
+            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3">
+              {emailWarning}
+            </p>
+          )}
         </div>
         <button
           type="button"

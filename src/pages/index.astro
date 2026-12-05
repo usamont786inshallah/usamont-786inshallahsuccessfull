@@ -1044,7 +1044,9 @@ const homeFaqSchema = {
 
         const formData = new FormData(form);
         const payload = Object.fromEntries(formData.entries());
-        let ok = false;
+        let apiSaved = false;
+        let apiRejected = false;
+        let serverEmailDelivered = false;
         let refId = 'REQ-' + Date.now().toString().slice(-6);
         let errText = 'Failed to submit. Please try again.';
 
@@ -1056,43 +1058,59 @@ const homeFaqSchema = {
           });
           const data = await res.json().catch(() => null);
           if (res.ok && data?.success) {
-            ok = true;
+            apiSaved = true;
             refId = data.referenceCode || data.requestId || refId;
+            serverEmailDelivered = Boolean(data.emailDelivered);
+          } else if (res.status >= 400 && res.status < 500) {
+            apiRejected = true;
+            errText = data?.error || errText;
           } else if (data?.error) {
             errText = data.error;
           }
         } catch (err) {
-          // Network fallback to Web3Forms below
+          // Network fallback to browser Web3Forms below
         }
 
-        if (!ok) {
+        let clientEmailDelivered = false;
+        let clientEmailError = '';
+        if (!apiRejected && !serverEmailDelivered) {
           try {
             const w3Res = await fetch('https://api.web3forms.com/submit', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify({
                 access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
-                subject: '[USAMont Staffing Consultation] ' + (payload.organization_name || 'Client'),
+                subject: '[USAMont Staffing Consultation] ' + (payload.organization_name || 'Client') + ' (' + refId + ')',
                 from_name: 'USAMont Website',
                 replyto: payload.email,
+                name: payload.contact_name,
+                email: payload.email,
                 Industry: payload.industry,
                 Organization: payload.organization_name,
                 Contact: payload.contact_name,
                 Email: payload.email,
                 Phone: payload.phone,
-                Positions: payload.positions_needed
+                Positions: payload.positions_needed,
+                'Reference ID': refId
               })
             });
             const w3Data = await w3Res.json().catch(() => null);
             if (w3Res.ok && w3Data?.success) {
-              ok = true;
+              clientEmailDelivered = true;
+            } else {
+              clientEmailError = w3Data?.message || ('HTTP ' + w3Res.status);
             }
-          } catch {}
+          } catch (w3Err) {
+            clientEmailError = 'Browser email dispatch network error';
+          }
         }
 
+        const ok = !apiRejected && (apiSaved || clientEmailDelivered);
         if (ok) {
           msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-[#FDF2F2] text-[#BC0605] font-bold block border border-[#F8CECE]';
-          msg.innerText = 'Request received! Reference: ' + refId + '. Notification dispatched to info@usamont.com.';
+          msg.innerText = serverEmailDelivered || clientEmailDelivered
+            ? 'Request received! Reference: ' + refId + '. Notification dispatched to info@usamont.com.'
+            : 'Request saved (Ref: ' + refId + '), but email relay returned: ' + (clientEmailError || 'unconfirmed') + '. Please copy info@usamont.com if urgent.';
           form.reset();
         } else {
           msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-red-100 text-red-700 font-bold block';
