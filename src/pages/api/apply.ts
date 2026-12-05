@@ -105,17 +105,35 @@ export const POST: APIRoute = async ({ request }) => {
 
       if (isLiveSupabaseConfigured && supabaseAdmin) {
         try {
-          const bucket = import.meta.env.SUPABASE_STORAGE_BUCKET_RESUMES || 'candidate-resumes';
-          const fileBuffer = await resumeFile.arrayBuffer();
-          const { error: uploadErr } = await supabaseAdmin.storage.from(bucket).upload(cleanFileName, fileBuffer, {
-            contentType: resumeFile.type,
-            upsert: false
-          });
+          const bucket =
+            import.meta.env.SUPABASE_STORAGE_BUCKET_RESUMES ||
+            (typeof process !== 'undefined' ? process.env?.SUPABASE_STORAGE_BUCKET_RESUMES : '') ||
+            'candidate-resumes';
+          const fileBytes = new Uint8Array(await resumeFile.arrayBuffer());
+          const contentType = resumeFile.type || 'application/pdf';
+
+          let { error: uploadErr } = await supabaseAdmin.storage
+            .from(bucket)
+            .upload(cleanFileName, fileBytes, { contentType, upsert: false });
+
+          // Auto-create private bucket if it does not exist yet and retry once
+          if (uploadErr && /not found/i.test(uploadErr.message || '')) {
+            await supabaseAdmin.storage.createBucket(bucket, { public: false }).catch(() => null);
+            const retry = await supabaseAdmin.storage
+              .from(bucket)
+              .upload(cleanFileName, fileBytes, { contentType, upsert: false });
+            uploadErr = retry.error;
+          }
+
           if (!uploadErr) {
             resume_signed_url = await createSignedResumeUrl(resume_file_path, 3600);
+          } else {
+            console.warn('[Storage Upload Error]', uploadErr.message);
+            resume_file_path = '';
           }
         } catch (storageErr) {
           console.warn('[Storage Upload Warning]', storageErr);
+          resume_file_path = '';
         }
       }
     }
@@ -188,7 +206,7 @@ export const POST: APIRoute = async ({ request }) => {
         }
 
         if (candidate_id) {
-          if (resume_file_name) {
+          if (resume_file_name && resume_file_path) {
             await supabaseAdmin.from('candidate_documents').insert({
               candidate_id,
               document_type: 'resume',

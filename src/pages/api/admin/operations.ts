@@ -4,7 +4,7 @@ import {
   getSessionFromCookies,
   CRM_ROLES,
   getDbClientForSession,
-  createSignedResumeUrl,
+  createSignedResumeUrlDetailed,
   logSecurityAudit
 } from '@/lib/auth';
 import { sanitizeText, sanitizeStringArray, generateJobSlug, jsonResponse } from '@/lib/validation';
@@ -329,12 +329,12 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         return jsonResponse({ success: false, error: 'File path is required.', message: 'Validation error' }, 400);
       }
 
-      const signedUrl = await createSignedResumeUrl(file_path, 300);
+      const { signedUrl, reason } = await createSignedResumeUrlDetailed(file_path, 300);
       if (!signedUrl) {
         return jsonResponse(
           {
             success: false,
-            error: 'Signed URL unavailable (live storage requires SUPABASE_SERVICE_ROLE_KEY or uploaded storage object).',
+            error: `Signed URL unavailable (${reason || 'file not found in candidate-resumes storage'}).`,
             message: 'Unavailable'
           },
           404

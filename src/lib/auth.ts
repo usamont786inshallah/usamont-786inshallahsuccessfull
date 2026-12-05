@@ -119,21 +119,43 @@ export function getDbClientForSession(session: SessionUser | null) {
   return null;
 }
 
-export async function createSignedResumeUrl(filePath: string, expiresInSeconds = 300): Promise<string | null> {
-  if (!filePath || !isLiveSupabaseConfigured || !supabaseAdmin) return null;
-  const bucket = import.meta.env.SUPABASE_STORAGE_BUCKET_RESUMES || 'candidate-resumes';
+export async function createSignedResumeUrlDetailed(
+  filePath: string,
+  expiresInSeconds = 300
+): Promise<{ signedUrl: string | null; reason?: string }> {
+  if (!filePath) return { signedUrl: null, reason: 'Empty file path.' };
+  if (!isLiveSupabaseConfigured) return { signedUrl: null, reason: 'Live Supabase is not configured.' };
+  if (!supabaseAdmin) return { signedUrl: null, reason: 'SUPABASE_SERVICE_ROLE_KEY is missing on the server.' };
+
+  const bucket =
+    import.meta.env.SUPABASE_STORAGE_BUCKET_RESUMES ||
+    (typeof process !== 'undefined' ? process.env?.SUPABASE_STORAGE_BUCKET_RESUMES : '') ||
+    'candidate-resumes';
   const normalizedPath = filePath.replace(/^resumes\//, '');
+  const candidatesToTry = normalizedPath !== filePath ? [normalizedPath, filePath] : [normalizedPath];
+
+  let lastReason = 'Storage object not found.';
   try {
-    const { data, error } = await supabaseAdmin.storage
-      .from(bucket)
-      .createSignedUrl(normalizedPath, expiresInSeconds);
-    if (!error && data?.signedUrl) {
-      return data.signedUrl;
+    for (const candidatePath of candidatesToTry) {
+      const { data, error } = await supabaseAdmin.storage
+        .from(bucket)
+        .createSignedUrl(candidatePath, expiresInSeconds);
+      if (!error && data?.signedUrl) {
+        return { signedUrl: data.signedUrl };
+      }
+      if (error?.message) {
+        lastReason = error.message;
+      }
     }
-    return null;
-  } catch {
-    return null;
+    return { signedUrl: null, reason: lastReason };
+  } catch (err: any) {
+    return { signedUrl: null, reason: err?.message || 'Storage error creating signed URL.' };
   }
+}
+
+export async function createSignedResumeUrl(filePath: string, expiresInSeconds = 300): Promise<string | null> {
+  const { signedUrl } = await createSignedResumeUrlDetailed(filePath, expiresInSeconds);
+  return signedUrl;
 }
 
 export async function logSecurityAudit(params: {

@@ -1,9 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Job, ClientLead, StaffingRequest, Candidate, Application, Placement, Profile, StaffingRequestPosition } from '@/types';
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
-const supabaseServiceRoleKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const getEnv = (key: string): string => {
+  const metaVal = (import.meta.env as Record<string, any>)?.[key];
+  if (typeof metaVal === 'string' && metaVal.trim()) return metaVal.trim();
+  if (typeof process !== 'undefined' && process.env?.[key]) return String(process.env[key]).trim();
+  return '';
+};
+
+const supabaseUrl = getEnv('PUBLIC_SUPABASE_URL');
+const supabaseAnonKey = getEnv('PUBLIC_SUPABASE_ANON_KEY');
+const supabaseServiceRoleKey = getEnv('SUPABASE_SERVICE_ROLE_KEY');
 
 export const isLiveSupabaseConfigured = 
   Boolean(supabaseUrl && supabaseUrl.startsWith('http') && !supabaseUrl.includes('mock-instance') && supabaseAnonKey && !supabaseAnonKey.includes('mock-'));
