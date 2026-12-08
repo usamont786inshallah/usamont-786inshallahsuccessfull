@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JobApplyForm from '@/features/applications/JobApplyForm';
+import { Lock } from 'lucide-react';
 ---
 
 <BaseLayout 
@@ -55,12 +56,12 @@ import JobApplyForm from '@/features/applications/JobApplyForm';
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
       
       {/* Interactive Form Island */}
-      <JobApplyForm client:load />
+      <JobApplyForm client:visible />
 
       {/* Trust & Privacy Notice */}
       <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-3 shadow-sm text-left">
         <div class="flex items-center gap-2 text-[#012150] font-bold text-sm">
-          <span class="material-symbols-outlined text-[20px] text-[#BC0605]">lock</span>
+          <Lock class="w-4 h-4 text-[#BC0605] shrink-0" />
           <span>Confidential Candidate Representation</span>
         </div>
         <p class="leading-relaxed">

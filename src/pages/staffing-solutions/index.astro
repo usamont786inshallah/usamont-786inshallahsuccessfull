@@ -6,11 +6,11 @@ import { ArrowRight, Check, ChevronRight, Shield, Award, Users } from 'lucide-re
 const categories = Object.values(PROFESSIONAL_CATEGORIES);
 
 const disciplinePhotos = [
-  '/images/showcase/special-ed-teacher.jpg',
-  '/images/education/slp-therapy.jpg',
-  '/images/education/occupational-therapist.jpg',
-  '/images/education/school-psychologist.jpg',
-  '/images/education/bcba-rbt-parapro.jpg',
+  '/images/showcase/special-ed-teacher.webp',
+  '/images/education/slp-therapy.webp',
+  '/images/education/occupational-therapist.webp',
+  '/images/education/school-psychologist.webp',
+  '/images/education/bcba-rbt-parapro.webp',
 ];
 
 const categoryColorStyles = [
@@ -127,6 +127,7 @@ const breadcrumbSchema = {
                   alt={`${cat.name} professional in educational environment`}
                   width="1000"
                   height="750"
+                  decoding="async"
                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />

@@ -22,77 +22,27 @@ export function initGsapAnimations() {
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     // -------------------------------------------------------------------------
-    // 1. HERO SECTION ENTRANCE TIMELINE
+    // 1. HERO SECTION SUBTLE ENTRANCE (Never hides LCP elements at opacity: 0)
     // -------------------------------------------------------------------------
-    const heroBadge = document.querySelector('[data-gsap="hero-badge"]');
-    if (heroBadge) {
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const heroPhoto = document.querySelector('[data-gsap="hero-photo"]');
+    if (heroPhoto) {
+      gsap.from(heroPhoto, {
+        y: 12,
+        duration: 0.6,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      });
+    }
 
-      heroTl.fromTo(
-        heroBadge,
-        { autoAlpha: 0, y: -16 },
-        { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }
-      );
-
-      const heroTitle = document.querySelector('[data-gsap="hero-title"]');
-      if (heroTitle) {
-        heroTl.fromTo(
-          heroTitle,
-          { autoAlpha: 0, y: 25 },
-          { autoAlpha: 1, y: 0, duration: 0.8 },
-          '-=0.3'
-        );
-      }
-
-      const heroDesc = document.querySelector('[data-gsap="hero-desc"]');
-      if (heroDesc) {
-        heroTl.fromTo(
-          heroDesc,
-          { autoAlpha: 0, y: 20 },
-          { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' },
-          '-=0.4'
-        );
-      }
-
-      const heroCtas = document.querySelectorAll('[data-gsap="hero-cta"]');
-      if (heroCtas.length > 0) {
-        heroTl.fromTo(
-          heroCtas,
-          { autoAlpha: 0, y: 16, scale: 0.96 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.1, ease: 'back.out(1.4)' },
-          '-=0.3'
-        );
-      }
-
-      const heroTrust = document.querySelectorAll('[data-gsap="hero-trust"]');
-      if (heroTrust.length > 0) {
-        heroTl.fromTo(
-          heroTrust,
-          { autoAlpha: 0, y: 15 },
-          { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
-          '-=0.2'
-        );
-      }
-
-      const heroPhoto = document.querySelector('[data-gsap="hero-photo"]');
-      if (heroPhoto) {
-        heroTl.fromTo(
-          heroPhoto,
-          { autoAlpha: 0, scale: 0.94, y: 20 },
-          { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: 'power3.out' },
-          '-=0.8'
-        );
-      }
-
-      const heroCard = document.querySelector('[data-gsap="hero-card"]');
-      if (heroCard) {
-        heroTl.fromTo(
-          heroCard,
-          { autoAlpha: 0, x: -20, scale: 0.96 },
-          { autoAlpha: 1, x: 0, scale: 1, duration: 0.65, ease: 'power3.out' },
-          '-=0.35'
-        );
-      }
+    const heroCard = document.querySelector('[data-gsap="hero-card"]');
+    if (heroCard) {
+      gsap.from(heroCard, {
+        y: 14,
+        duration: 0.55,
+        delay: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      });
     }
 
     // -------------------------------------------------------------------------

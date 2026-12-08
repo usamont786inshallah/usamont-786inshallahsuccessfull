@@ -10,7 +10,14 @@ import {
   getPortalRedirectForRole,
   logSecurityAudit
 } from '@/lib/auth';
-import { sanitizeText, isValidEmail, jsonResponse } from '@/lib/validation';
+import {
+  sanitizeText,
+  isValidEmail,
+  jsonResponse,
+  isLoginRateLimited,
+  recordFailedLoginAttempt,
+  clearFailedLoginAttempts
+} from '@/lib/validation';
 import type { UserRole } from '@/types';
 
 export const POST: APIRoute = async ({ request, cookies }) => {
@@ -26,6 +33,26 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
     if (!isValidEmail(email) || !password || password.length < 6) {
       return jsonResponse({ success: false, error: 'Valid email and password are required.', message: 'Invalid input' }, 400);
+    }
+
+    const rateLimitKey = `${clientIp}:${email}`;
+    const rateStatus = isLoginRateLimited(rateLimitKey);
+    if (rateStatus.limited) {
+      await logSecurityAudit({
+        event_type: 'login_rate_limited',
+        actor_email: email,
+        ip_address: clientIp,
+        user_agent: userAgent,
+        metadata: { portal, retryAfterSeconds: rateStatus.retryAfterSeconds }
+      });
+      return jsonResponse(
+        {
+          success: false,
+          error: `Too many failed sign-in attempts. Please try again in ${Math.ceil(rateStatus.retryAfterSeconds / 60)} minute(s).`,
+          message: 'Rate limit exceeded'
+        },
+        429
+      );
     }
 
     let resolvedUser: {
@@ -46,6 +73,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       });
 
       if (authErr || !authData?.user) {
+        recordFailedLoginAttempt(rateLimitKey);
         await logSecurityAudit({
           event_type: 'admin_login_failed',
           actor_email: email,
@@ -133,6 +161,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         : Boolean(envDevPassword && password === envDevPassword);
 
       if (!profile || !profile.is_active || !isPasswordMatch) {
+        recordFailedLoginAttempt(rateLimitKey);
         await logSecurityAudit({
           event_type: 'admin_login_failed',
           actor_email: email,
@@ -161,7 +190,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
     if (portal === 'admin' && resolvedUser.role === 'job_poster') {
       // Still set their job-portal session or refuse CRM entry and route cleanly to /job-portal/
-      setSessionCookie(cookies, resolvedUser, requestUrl);
+      clearFailedLoginAttempts(rateLimitKey);
+    setSessionCookie(cookies, resolvedUser, requestUrl, request.headers.get('x-forwarded-proto'));
       await logSecurityAudit({
         event_type: 'job_poster_redirected_from_admin_login',
         actor_id: resolvedUser.profileId,
@@ -193,7 +223,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       );
     }
 
-    setSessionCookie(cookies, resolvedUser, requestUrl);
+    clearFailedLoginAttempts(rateLimitKey);
+    setSessionCookie(cookies, resolvedUser, requestUrl, request.headers.get('x-forwarded-proto'));
 
     await logSecurityAudit({
       event_type: 'admin_login_success',

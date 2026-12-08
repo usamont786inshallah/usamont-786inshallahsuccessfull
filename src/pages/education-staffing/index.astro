@@ -14,42 +14,42 @@ const positionShowcase = [
   {
     title: 'Special Education Teachers',
     desc: 'Certified mild/moderate and moderate/severe instructors delivering individualized IEP goals and co-taught classroom support.',
-    image: '/images/showcase/special-ed-teacher.jpg',
+    image: '/images/showcase/special-ed-teacher.webp',
     alt: 'Special education teacher working closely with students at a bright classroom desk',
     href: '/education-staffing/special-education-staffing/'
   },
   {
     title: 'Speech-Language Pathologists (SLPs)',
     desc: 'State-licensed pediatric clinicians conducting diagnostic speech evaluations and direct school therapy services.',
-    image: '/images/education/slp-therapy.jpg',
+    image: '/images/education/slp-therapy.webp',
     alt: 'Speech-language pathologist guiding a young student with language cards',
     href: '/education-staffing/therapy-staffing/'
   },
   {
     title: 'Occupational Therapists (OTs)',
     desc: 'School-based OTs building fine-motor coordination, sensory regulation, and daily classroom accessibility skills.',
-    image: '/images/education/occupational-therapist.jpg',
+    image: '/images/education/occupational-therapist.webp',
     alt: 'Occupational therapist helping an elementary student build fine motor skills',
     href: '/education-staffing/therapy-staffing/'
   },
   {
     title: 'Physical Therapists (PTs)',
     desc: 'Licensed pediatric PTs supporting student gross-motor mobility, posture, and safe movement across campus settings.',
-    image: '/images/education/pediatric-school-pt.jpg',
+    image: '/images/education/pediatric-school-pt.webp',
     alt: 'Physical therapist assisting a child on a school balance beam',
     href: '/education-staffing/therapy-staffing/'
   },
   {
     title: 'School Psychologists',
     desc: 'Credentialed evaluators managing psychoeducational testing batteries, eligibility reviews, and student mental health consultation.',
-    image: '/images/education/school-psychologist.jpg',
+    image: '/images/education/school-psychologist.webp',
     alt: 'School psychologist having an attentive conversation with a student in a counseling office',
     href: '/education-staffing/school-psychology-staffing/'
   },
   {
     title: 'Board-Certified Behavior Analysts (BCBAs)',
     desc: 'Behavior analysts leading Functional Behavior Assessments (FBAs), intervention plans, and campus team coaching.',
-    image: '/images/education/bcba-rbt-parapro.jpg',
+    image: '/images/education/bcba-rbt-parapro.webp',
     alt: 'Behavior analyst mentoring classroom staff and supporting student focus',
     href: '/education-staffing/behavioral-staffing/'
   },
@@ -63,7 +63,7 @@ const positionShowcase = [
   {
     title: 'Paraprofessionals and Aides',
     desc: 'Dependable 1-on-1 instructional aides and classroom support assistants helping teachers keep inclusive classrooms thriving.',
-    image: '/images/education/paraprofessional-aide.jpg',
+    image: '/images/education/paraprofessional-aide.webp',
     alt: 'Classroom paraprofessional sitting beside a student during guided reading',
     href: '/education-staffing/paraprofessional-staffing/'
   }
@@ -94,7 +94,7 @@ const breadcrumbSchema = {
   title={title}
   description={description}
   canonical={canonical}
-  preloadImage="/images/showcase/special-ed-teacher.jpg"
+  preloadImage="/images/showcase/special-ed-teacher.webp"
   jsonLd={[serviceSchema, breadcrumbSchema]}
 >
   {/* Breadcrumb */}
@@ -139,7 +139,7 @@ const breadcrumbSchema = {
         <div class="lg:col-span-6 relative">
           <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[4/3]">
             <img
-              src="/images/showcase/special-ed-teacher.jpg"
+              src="/images/showcase/special-ed-teacher.webp"
               alt="Special education teacher supporting students in a warm American classroom"
               width="1200"
               height="900"
@@ -175,7 +175,8 @@ const breadcrumbSchema = {
                 alt={role.alt}
                 width="900"
                 height="675"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                decoding="async"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>

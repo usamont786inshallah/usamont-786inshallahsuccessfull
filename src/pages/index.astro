@@ -5,7 +5,7 @@ import { SITE_METADATA } from '@/lib/constants';
 import { 
   ArrowRight, Check, ChevronRight, Briefcase, Shield, Clock, FileText, 
   CheckCircle2, Building2, Users, GraduationCap, HeartHandshake, Sparkles,
-  Stethoscope, Factory, HardHat, Award, ArrowUpRight
+  Stethoscope, Factory, HardHat, Award, ArrowUpRight, MapPin
 } from 'lucide-react';
 
 const dbJobs = await fetchPublishedJobs();
@@ -97,7 +97,7 @@ const homeFaqSchema = {
 <BaseLayout 
   title="USAMont — Talent & Workforce Solutions | Education, Healthcare & Industrial Staffing"
   description="Delivering verified talent across K–12 Education, Healthcare & Nursing, and Light Industrial sectors through Contract Staffing, Full-Time Placement, and Per Diem coverage."
-  preloadImage="/images/showcase/special-ed-teacher.jpg"
+  preloadImage="/images/showcase/special-ed-teacher.webp"
   jsonLd={homeFaqSchema}
 >
 
@@ -120,7 +120,7 @@ const homeFaqSchema = {
           </div>
 
           <h1 data-gsap="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[54px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
-            Connecting Businesses with the <span class="text-[#BC0605]">People Who Move Them</span> Forward.
+            Trusted Workforce Solutions for <span class="text-[#BC0605]">Schools, Healthcare Facilities, and Operations</span>.
           </h1>
 
           <p data-gsap="hero-desc" class="text-base sm:text-xl text-[#475569] leading-relaxed max-w-[65ch] font-normal">
@@ -163,7 +163,7 @@ const homeFaqSchema = {
           {/* Primary Editorial Image Frame */}
           <div data-gsap="hero-photo" class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group aspect-[16/11]">
             <img 
-              src="/images/showcase/special-ed-teacher.jpg" 
+              src="/images/showcase/special-ed-teacher.webp" 
               alt="Special education teacher guiding students during classroom instruction"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               loading="eager"
@@ -230,10 +230,11 @@ const homeFaqSchema = {
           <div>
             <div class="aspect-[16/10] relative overflow-hidden">
               <img 
-                src="/images/education/slp-therapy.jpg" 
+                src="/images/education/slp-therapy.webp" 
                 alt="Speech-language pathologist working with an elementary school student"
                 width="1000"
                 height="625"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -245,34 +246,15 @@ const homeFaqSchema = {
                 </span>
               </div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
-                <p class="text-xs font-semibold text-white/90">Public Districts & Cooperatives</p>
+                <p class="text-xs font-semibold text-white/90">Public Districts &amp; Cooperatives</p>
                 <h3 class="text-2xl font-bold font-editorial text-white">Education Staffing</h3>
               </div>
             </div>
 
-            <div class="p-7 space-y-4">
+            <div class="p-7">
               <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Certified special education teachers, pediatric speech/occupational therapists, and behavioral specialists to fulfill mandatory IEP minutes and maintain campus compliance.
+                Certified special education teachers, pediatric speech and occupational therapists, school psychologists, BCBAs, and paraprofessionals supporting student IEP programs.
               </p>
-
-              <div class="space-y-2 pt-2 border-t border-slate-200/80">
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Special Education Teachers (Mild/Mod & Mod/Severe)</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>School-Based Therapy (CCC-SLP, OTR/L, PT)</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Behavioral Intervention (BCBAs & RBTs)</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>School Psychologists & Paraprofessionals</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -289,10 +271,11 @@ const homeFaqSchema = {
           <div>
             <div class="aspect-[16/10] relative overflow-hidden">
               <img 
-                src="/images/showcase/registered-nurse.jpg" 
+                src="/images/showcase/registered-nurse.webp" 
                 alt="Registered nurse smiling beside hospital patient"
                 width="1000"
                 height="625"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -304,34 +287,15 @@ const homeFaqSchema = {
                 </span>
               </div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
-                <p class="text-xs font-semibold text-white/90">Hospitals, ASCs & Clinics</p>
+                <p class="text-xs font-semibold text-white/90">Hospitals, ASCs &amp; Clinics</p>
                 <h3 class="text-2xl font-bold font-editorial text-white">Healthcare Staffing</h3>
               </div>
             </div>
 
-            <div class="p-7 space-y-4">
+            <div class="p-7">
               <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Source 17 verified nursing disciplines and 14 allied health roles. From high-acuity ICU/ER RNs and Nurse Practitioners to Physical Therapists and Rad Techs.
+                Credential-verified Registered Nurses, Nurse Practitioners, LPNs, and Allied Health clinicians for acute care hospitals, surgical centers, and outpatient rehabilitation clinics.
               </p>
-
-              <div class="space-y-2 pt-2 border-t border-slate-200/80">
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Travel & Per-Diem Registered Nurses (ICU, ER, Med-Surg)</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Nurse Practitioners (NP) & LPN/LVNs</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Allied Physical, Occupational & Speech Therapists</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Radiologic, CT, MRI & Medical Lab Technologists</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -348,10 +312,11 @@ const homeFaqSchema = {
           <div>
             <div class="aspect-[16/10] relative overflow-hidden">
               <img 
-                src="/images/showcase/warehouse-operations.jpg" 
+                src="/images/showcase/warehouse-operations.webp" 
                 alt="Warehouse operations specialist checking inventory on tablet"
                 width="1000"
                 height="625"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -363,34 +328,15 @@ const homeFaqSchema = {
                 </span>
               </div>
               <div class="absolute bottom-4 left-4 right-4 text-white">
-                <p class="text-xs font-semibold text-white/90">Supply Chains & Manufacturing</p>
+                <p class="text-xs font-semibold text-white/90">Supply Chains &amp; Manufacturing</p>
                 <h3 class="text-2xl font-bold font-editorial text-white">Light Industrial Staffing</h3>
               </div>
             </div>
 
-            <div class="p-7 space-y-4">
+            <div class="p-7">
               <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Reliable warehouse labor, certified forklift operators, assembly teams, and distribution personnel ready for peak volume, seasonal surges, and temp-to-hire needs.
+                Dependable warehouse associates, certified forklift operators, assembly technicians, and production staff supporting fulfillment centers and manufacturing operations.
               </p>
-
-              <div class="space-y-2 pt-2 border-t border-slate-200/80">
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Warehouse Associate & Inventory Staging</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Certified Forklift & Material Handling Equipment</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Assembly Technicians & Precision Manufacturing</span>
-                </div>
-                <div class="flex items-center text-xs text-[#012150] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605] mr-2"></span>
-                  <span>Quality Control & Final Packaging Associates</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -433,10 +379,11 @@ const homeFaqSchema = {
           <div class="space-y-4">
             <div class="aspect-[4/3] h-64 w-full rounded-2xl overflow-hidden shadow-sm">
               <img 
-                src="/images/showcase/registered-nurse.jpg" 
+                src="/images/showcase/registered-nurse.webp" 
                 alt="Registered nurse assisting a patient in a bright hospital room"
                 width="1000"
                 height="750"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -462,10 +409,11 @@ const homeFaqSchema = {
           <div class="space-y-4">
             <div class="aspect-[4/3] h-64 w-full rounded-2xl overflow-hidden shadow-sm">
               <img 
-                src="/images/showcase/special-ed-teacher.jpg" 
+                src="/images/showcase/special-ed-teacher.webp" 
                 alt="Special education teacher actively working with elementary students"
                 width="1000"
                 height="750"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -491,10 +439,11 @@ const homeFaqSchema = {
           <div class="space-y-4">
             <div class="aspect-[4/3] h-64 w-full rounded-2xl overflow-hidden shadow-sm">
               <img 
-                src="/images/showcase/physical-therapist.jpg" 
+                src="/images/showcase/physical-therapist.webp" 
                 alt="Physical therapist guiding a patient through rehabilitation mobility exercises"
                 width="1000"
                 height="750"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -520,10 +469,11 @@ const homeFaqSchema = {
           <div class="space-y-4">
             <div class="aspect-[4/3] h-64 w-full rounded-2xl overflow-hidden shadow-sm">
               <img 
-                src="/images/showcase/warehouse-operations.jpg" 
+                src="/images/showcase/warehouse-operations.webp" 
                 alt="Warehouse and operations specialist managing inventory in safety gear"
                 width="1000"
                 height="750"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
@@ -747,7 +697,7 @@ const homeFaqSchema = {
               </h3>
 
               <div class="flex items-center gap-1.5 text-xs text-[#475569]">
-                <span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
+                <MapPin class="w-4 h-4 text-slate-400 shrink-0" />
                 <span>{job.location_display || job.location}</span>
               </div>
 

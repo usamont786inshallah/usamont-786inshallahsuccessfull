@@ -30,12 +30,9 @@ const breadcrumbSchema = {
           Disclaimer
         </h1>
         <p class="mt-4 text-sm text-[#475569] leading-relaxed">
-          Entity: <strong>{SITE_METADATA.name}</strong> • {SITE_METADATA.address.full} • Contact:{' '}
+          Entity: <strong>{SITE_METADATA.name}</strong> ({SITE_METADATA.legalName}) • {SITE_METADATA.address.full} • Contact:{' '}
           <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>
         </p>
-        <div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-          <strong>Draft Legal Template Notice:</strong> This disclaimer is a preliminary legal notice template awaiting final review and approval by USAMont corporate counsel.
-        </div>
       </div>
     </div>
   </section>

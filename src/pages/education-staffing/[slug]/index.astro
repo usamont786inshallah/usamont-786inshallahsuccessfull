@@ -8,6 +8,39 @@ const roleData = slug ? EDUCATION_SPECIALTIES[slug] : undefined;
 if (!roleData) {
   return Astro.redirect('/education-staffing/');
 }
+
+const EDUCATION_ROLE_IMAGES: Record<string, { src: string; alt: string }> = {
+  'special-education-staffing': {
+    src: '/images/showcase/special-ed-teacher.webp',
+    alt: 'Special education teacher guiding young students at an elementary classroom table'
+  },
+  'therapy-staffing': {
+    src: '/images/education/slp-therapy.webp',
+    alt: 'School speech-language pathologist conducting interactive therapy with an elementary student'
+  },
+  'behavioral-staffing': {
+    src: '/images/education/bcba-rbt-parapro.webp',
+    alt: 'School behavior specialist encouraging positive classroom engagement with a student'
+  },
+  'school-psychology-staffing': {
+    src: '/images/education/school-psychologist.webp',
+    alt: 'School psychologist having a supportive conversation with a student in a school office'
+  },
+  'classroom-support-staffing': {
+    src: '/images/education/occupational-therapist.webp',
+    alt: 'Educational specialist supporting fine-motor classroom learning activities with a student'
+  },
+  'teacher-staffing': {
+    src: '/images/education/pediatric-school-pt.webp',
+    alt: 'School specialist guiding a student through structured motor and learning activities'
+  },
+  'paraprofessional-staffing': {
+    src: '/images/education/paraprofessional-aide.webp',
+    alt: 'Classroom paraprofessional working alongside an elementary student during guided reading'
+  }
+};
+
+const heroMedia = slug ? EDUCATION_ROLE_IMAGES[slug] : undefined;
 ---
 
-<RoleServicePageTemplate role={roleData} />
+<RoleServicePageTemplate role={roleData} heroImage={heroMedia?.src} heroImageAlt={heroMedia?.alt} />

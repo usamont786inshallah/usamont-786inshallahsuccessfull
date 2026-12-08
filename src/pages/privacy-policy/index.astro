@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_METADATA } from '@/lib/constants';
-import { Shield, MessageSquare, AlertCircle } from 'lucide-react';
+import { Shield, MessageSquare } from 'lucide-react';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -14,8 +14,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title="Privacy Policy & SMS Terms — USAMont"
-  description="Draft privacy policy and SMS communication disclosures for USAMont Talent & Workforce Solutions."
+  title="Privacy Policy & SMS Communications — USAMont"
+  description="Privacy Policy and SMS communication disclosures for USAMont Talent & Workforce Solutions covering data collection, third-party services, cookies, analytics, and opt-out rights."
   jsonLd={breadcrumbSchema}
 >
   {/* Header Section */}
@@ -24,22 +24,15 @@ const breadcrumbSchema = {
       <div class="max-w-3xl space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F2] border border-[#F8CECE] text-[#BC0605] text-xs font-bold tracking-wide">
           <Shield class="w-3.5 h-3.5" />
-          <span class="uppercase tracking-wider">Privacy &amp; Communications Notice</span>
+          <span class="uppercase tracking-wider">Privacy &amp; Communications Policy</span>
         </div>
         <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold tracking-tight">
           Privacy Policy
         </h1>
         <p class="text-sm text-[#475569] leading-relaxed">
-          Entity: <strong>{SITE_METADATA.name}</strong> • {SITE_METADATA.address.full} • Contact:{' '}
+          Entity: <strong>{SITE_METADATA.name}</strong> ({SITE_METADATA.legalName}) • {SITE_METADATA.address.full} • Contact:{' '}
           <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>
         </p>
-
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5 leading-relaxed">
-          <AlertCircle class="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
-          <span>
-            <strong>Draft Legal Template Notice:</strong> This page is a preliminary privacy template published for informational structure and is awaiting final legal review and approval by USAMont corporate counsel.
-          </span>
-        </div>
       </div>
     </div>
   </section>
@@ -50,57 +43,57 @@ const breadcrumbSchema = {
       <div>
         <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">1. Information We Collect</h2>
         <p>
-          When you submit a staffing inquiry, contact message, or candidate profile at <strong>usamont.com</strong>, we collect the contact, employment history, licensure, and resume information you voluntarily submit, along with standard technical logs (such as IP address and browser user agent) for form security and spam prevention.
+          When you submit a client staffing consultation request, contact inquiry, or candidate application on <strong>usamont.com</strong>, we collect the contact, employment history, professional licensure, and resume information you voluntarily provide. We also log consent timestamps and standard request metadata (IP address and browser user agent) to support form security and spam prevention.
         </p>
         <p class="mt-3 p-3.5 rounded-xl bg-[#FDF2F2] border border-[#F8CECE] text-xs text-[#012150] font-medium">
-          Please do not submit patient health information (PHI), student education records, Social Security numbers, or confidential medical documents through public web forms.
+          Do not submit patient health information (PHI), student education records, Social Security numbers, or confidential medical documents through public web forms.
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">2. How Information Is Used</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">2. How We Use Information</h2>
         <ul class="list-disc pl-5 space-y-2 text-[#475569]">
-          <li>Responding to employer staffing inquiries and facility consultation requests.</li>
-          <li>Evaluating candidate applications and coordinating interviews for open roles.</li>
-          <li>Maintaining internal security audit records and consent logs.</li>
+          <li>Reviewing employer staffing inquiries and coordinating candidate submissions.</li>
+          <li>Evaluating candidate applications, credentials, and interview availability for open positions.</li>
+          <li>Maintaining internal security logs, consent records, and administrative audit trails.</li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">3. Cookies &amp; Session Security</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">3. Cookies &amp; Analytics</h2>
         <p>
-          USAMont uses strictly necessary HTTP-only session cookies solely for authenticated staff portal access (<code>/admin/</code> and <code>/job-portal/</code>) and basic browser security. We do not sell personal data to third-party advertising brokers.
+          USAMont uses strictly necessary HTTP-only cookies solely for authenticated internal portal sessions and form integrity. When Google Analytics is configured via environment settings, aggregate traffic metrics (such as page views and referral paths) may be collected without selling personal profiles to advertising brokers. You can control cookies at any time through your browser settings.
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">4. Data Sharing &amp; Retention</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">4. Third-Party Service Providers &amp; Data Sharing</h2>
         <p>
-          Submitted applicant details and resumes are reviewed by authorized USAMont staffing coordinators and shared with prospective hiring organizations only in connection with relevant placement opportunities, or when required by applicable law.
+          To operate this website and coordinate inquiries, USAMont uses trusted infrastructure and communication providers—including cloud hosting (Vercel), encrypted database and private file storage (Supabase), and form notification delivery (Web3Forms / transactional email providers). Submitted candidate profiles and resumes are shared with prospective hiring organizations only in connection with active placement consideration or as required by applicable law.
         </p>
-        <div class="mt-3 p-4 rounded-xl bg-[#FDF2F2] border border-[#F8CECE] text-[#012150]">
-          <p class="font-bold text-xs sm:text-sm text-[#BC0605]">Important SMS Protection</p>
+        <div class="mt-4 p-4 rounded-xl bg-[#FDF2F2] border border-[#F8CECE] text-[#012150]">
+          <p class="font-bold text-xs sm:text-sm text-[#BC0605]">SMS &amp; Mobile Information Protection</p>
           <p class="text-xs text-[#012150] mt-1">
-            Phone numbers and SMS opt-in consent collected by USAMont are never sold, rented, or shared with third parties or affiliates for marketing purposes.
+            No mobile information or SMS opt-in consent data will be shared, sold, or rented to third parties or affiliates for marketing or promotional purposes.
           </p>
         </div>
       </div>
 
-      <div id="sms-terms" class="p-6 sm:p-8 rounded-3xl bg-[#F0F4FA] border border-blue-200/80 space-y-5">
+      <div id="sms-terms" class="p-6 sm:p-8 rounded-3xl bg-[#F0F4FA] border border-blue-200/80 space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#012150] text-xs font-bold uppercase tracking-wider border border-blue-200">
           <MessageSquare class="w-3.5 h-3.5 text-[#BC0605]" />
           <span>Optional SMS &amp; Outreach Terms</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#012150]">SMS Communications Policy</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150]">5. SMS &amp; Outreach Communications</h2>
         <p class="text-xs sm:text-sm text-[#334155]">
-          Providing optional SMS/phone marketing consent on USAMont forms is not required to submit an application or request staffing. If you opt in, you may receive appointment reminders, interview scheduling updates, or job notifications. Message and data rates may apply, and message frequency varies. Reply <strong>STOP</strong> at any time to opt out or <strong>HELP</strong> for assistance.
+          Checking the SMS/outreach box on USAMont forms is completely optional and is not required to submit an inquiry or application. If you opt in, USAMont may send messages regarding staffing services, job opportunities, interview scheduling, or account updates. Message and data rates may apply, and message frequency may vary. Reply <strong>STOP</strong> at any time to opt out, or reply <strong>HELP</strong> (or email <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>) for assistance.
         </p>
       </div>
 
       <div id="ferpa" class="pt-4 border-t border-slate-200 space-y-2">
-        <h2 class="text-xl sm:text-2xl font-bold text-[#012150]">5. Privacy Requests &amp; Contact Information</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#012150]">6. Privacy Requests, Retention &amp; Contact</h2>
         <p>
-          To request updates, export, or deletion of information you submitted, contact:
+          We retain inquiry and application records only as long as reasonably necessary for recruitment coordination, recordkeeping, and legal compliance. To request access, correction, or deletion of submitted information, contact:
         </p>
         <p class="text-xs sm:text-sm font-medium text-[#012150]">
           USAMont — {SITE_METADATA.address.full}<br />

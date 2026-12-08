@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import RequestStaffForm from '@/features/staffing/RequestStaffForm';
+import { ShieldCheck } from 'lucide-react';
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -63,12 +64,12 @@ const breadcrumbSchema = {
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
       
       {/* Interactive Form Island */}
-      <RequestStaffForm client:load />
+      <RequestStaffForm client:visible />
 
       {/* Trust & Assistance Strip */}
       <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-4 shadow-sm text-left">
         <div class="flex items-center gap-2 text-[#012150] font-bold text-sm">
-          <span class="material-symbols-outlined text-[20px] text-[#BC0605]">verified_user</span>
+          <ShieldCheck class="w-5 h-5 text-[#BC0605] shrink-0" />
           <span>Client Intake Protocol &amp; Confidentiality Notice</span>
         </div>
         <p class="leading-relaxed">

@@ -81,9 +81,16 @@ export function getSessionFromCookies(cookies: AstroCookies): SessionUser | null
   return verifySessionCookieValue(raw);
 }
 
-export function setSessionCookie(cookies: AstroCookies, session: Omit<SessionUser, 'exp'>, requestUrl?: URL): void {
+export function setSessionCookie(
+  cookies: AstroCookies,
+  session: Omit<SessionUser, 'exp'>,
+  requestUrl?: URL,
+  forwardedProto?: string | null
+): void {
   const token = createSessionCookieValue(session);
-  const isSecure = requestUrl ? requestUrl.protocol === 'https:' : import.meta.env.PROD;
+  const isSecure =
+    forwardedProto === 'https' ||
+    (requestUrl ? requestUrl.protocol === 'https:' : import.meta.env.PROD);
   cookies.set(SESSION_COOKIE_NAME, token, {
     path: '/',
     httpOnly: true,

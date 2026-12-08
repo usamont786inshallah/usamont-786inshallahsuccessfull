@@ -95,3 +95,39 @@ export function isDuplicateSubmission(key: string, windowMs = 15000): boolean {
   recentSubmissionHashes.set(key, now);
   return false;
 }
+
+// Login brute-force lockout protection (max 5 failed attempts per 15-minute window)
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 5;
+const failedLoginAttempts = new Map<string, { count: number; resetAt: number }>();
+
+export function isLoginRateLimited(key: string): { limited: boolean; retryAfterSeconds: number } {
+  const now = Date.now();
+  for (const [k, entry] of failedLoginAttempts.entries()) {
+    if (now >= entry.resetAt) {
+      failedLoginAttempts.delete(k);
+    }
+  }
+  const record = failedLoginAttempts.get(key);
+  if (!record || now >= record.resetAt) {
+    return { limited: false, retryAfterSeconds: 0 };
+  }
+  if (record.count >= LOGIN_MAX_ATTEMPTS) {
+    return { limited: true, retryAfterSeconds: Math.max(1, Math.ceil((record.resetAt - now) / 1000)) };
+  }
+  return { limited: false, retryAfterSeconds: 0 };
+}
+
+export function recordFailedLoginAttempt(key: string): void {
+  const now = Date.now();
+  const existing = failedLoginAttempts.get(key);
+  if (!existing || now >= existing.resetAt) {
+    failedLoginAttempts.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+  } else {
+    existing.count += 1;
+  }
+}
+
+export function clearFailedLoginAttempts(key: string): void {
+  failedLoginAttempts.delete(key);
+}

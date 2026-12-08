@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JobApplyForm from '@/features/applications/JobApplyForm';
 import { fetchJobBySlug } from '@/lib/supabase';
+import { ArrowLeft, MapPin, Clock, DollarSign, Lock } from 'lucide-react';
 
 const { jobSlug } = Astro.params;
 const job = jobSlug ? await fetchJobBySlug(jobSlug) : null;
@@ -20,7 +21,7 @@ const job = jobSlug ? await fetchJobBySlug(jobSlug) : null;
       <div class="max-w-3xl">
         <div class="flex items-center gap-2 mb-4">
           <a href="/jobs/" class="text-xs font-bold uppercase tracking-wider text-[#2563EB] hover:underline flex items-center gap-1">
-            <span class="material-symbols-outlined text-[14px]">arrow_back</span> Back to Open Roles
+            <ArrowLeft class="w-3.5 h-3.5 shrink-0" /> Back to Open Roles
           </a>
           <span class="text-gray-300">/</span>
           <span class="text-xs font-bold uppercase tracking-wider text-[#475569]">Direct Application</span>
@@ -33,16 +34,16 @@ const job = jobSlug ? await fetchJobBySlug(jobSlug) : null;
         {job && (
           <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#475569]">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F4FA] text-[#2563EB] font-bold">
-              <span class="material-symbols-outlined text-[15px]">location_on</span>
+              <MapPin class="w-3.5 h-3.5 shrink-0" />
               {job.location_display}
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-[#012150] font-semibold">
-              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              <Clock class="w-3.5 h-3.5 shrink-0" />
               {job.employment_type}
             </span>
             {job.salary_range_display && (
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FDF2F2] text-[#BC0605] font-bold">
-                <span class="material-symbols-outlined text-[15px]">payments</span>
+                <DollarSign class="w-3.5 h-3.5 shrink-0" />
                 {job.salary_range_display}
               </span>
             )}
@@ -61,12 +62,12 @@ const job = jobSlug ? await fetchJobBySlug(jobSlug) : null;
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
       
       {/* Interactive Form Island */}
-      <JobApplyForm job={job} client:load />
+      <JobApplyForm job={job} client:visible />
 
       {/* Privacy Guarantee */}
       <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-2 shadow-sm text-left">
         <div class="flex items-center gap-2 text-[#012150] font-bold text-sm">
-          <span class="material-symbols-outlined text-[20px] text-[#BC0605]">lock</span>
+          <Lock class="w-4 h-4 text-[#BC0605] shrink-0" />
           <span>Candidate Confidentiality Standard</span>
         </div>
         <p class="leading-relaxed">

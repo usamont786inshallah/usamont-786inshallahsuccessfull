@@ -30,12 +30,9 @@ const breadcrumbSchema = {
           Terms &amp; Conditions
         </h1>
         <p class="mt-4 text-sm text-[#475569] leading-relaxed">
-          Entity: <strong>{SITE_METADATA.name}</strong> • {SITE_METADATA.address.full} • Contact:{' '}
+          Entity: <strong>{SITE_METADATA.name}</strong> ({SITE_METADATA.legalName}) • {SITE_METADATA.address.full} • Contact:{' '}
           <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>
         </p>
-        <div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-          <strong>Draft Legal Template Notice:</strong> These Terms &amp; Conditions are provided as a standardized website template and are awaiting final corporate counsel review.
-        </div>
       </div>
     </div>
   </section>
@@ -132,7 +129,7 @@ const breadcrumbSchema = {
         </div>
         
         <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
-          We use text messaging to communicate with you about your service. Normal messaging rates apply and the frequency of messages may vary. Mobile Carriers are not liable for delayed or undelivered messages.
+          If you choose to opt in to text communications on USAMont forms, we may use SMS to share scheduling updates or staffing communications. Message and data rates may apply, message frequency varies, and mobile carriers are not responsible for delayed or undelivered messages.
         </p>
 
         <div>
