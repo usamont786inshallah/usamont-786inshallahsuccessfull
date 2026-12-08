@@ -22,115 +22,82 @@ const breadcrumbSchema = {
   description="Connect with USAMont coordinators regarding Education, Healthcare, and Light Industrial staffing contracts, candidate applications, or onboarding inquiries."
   jsonLd={breadcrumbSchema}
 >
-  <section class="border-b border-slate-200/70 bg-[#FBFAF8] pt-12 pb-14 sm:pt-16 sm:pb-16 relative overflow-hidden text-left">
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] border border-[#D0DBEC] text-xs font-bold uppercase tracking-wider text-[#012150] mb-4">
-          <span class="w-2 h-2 rounded-full bg-[#BC0605]"></span>
-          <span>Communication Desks & Inquiries</span>
-        </div>
+  <section class="border-b border-[#E2E8F0] bg-[#FBFAF8] pt-16 pb-16 sm:pt-20 sm:pb-20 text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
+          Contact Us • Katy, Texas
+        </p>
 
-        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
-          Direct Administrative <span class="text-[#BC0605]">Coordination Desk</span>
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.1] text-[#012150] font-bold tracking-tight">
+          Start a Conversation With <span class="text-[#BC0605]">Our Team</span>
         </h1>
 
-        <p class="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-[65ch]">
-          Whether you are coordinating district or hospital staffing needs, or looking for Contract, Full-Time, or Per Diem placements, reach our team directly at <strong>info@usamont.com</strong>.
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-[62ch]">
+          Whether you are hiring for a school, clinic, or warehouse floor—or exploring your next role—you can write to us directly at <strong>info@usamont.com</strong> or send a note below.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-12 sm:py-16 bg-white border-b border-slate-200/70 text-left">
+  <section class="py-16 sm:py-24 bg-white border-b border-[#E2E8F0] text-left">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
       
       {isSubmitted && (
         <div role="status" class="mb-10 max-w-4xl mx-auto bg-[#FDF2F2] border border-[#F8CECE] rounded-2xl p-6 text-[#BC0605] flex items-start gap-4">
           <CheckCircle2 class="w-6 h-6 text-[#BC0605] shrink-0 mt-0.5" />
           <div>
-            <h3 class="font-bold text-base text-[#BC0605]">Inquiry Dispatched Successfully</h3>
+            <h3 class="font-bold text-base text-[#BC0605]">Message Received</h3>
             <p class="mt-1 text-sm text-[#012150] leading-relaxed">
-              Thank you for reaching out. Your message has been sent to info@usamont.com, and a coordinator will reply within one business day.
+              Thank you for reaching out. Your note has been sent to info@usamont.com, and someone from our team will reply within one business day.
             </p>
           </div>
         </div>
       )}
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
-        {/* Left Column: Direct Contact Info */}
-        <div class="lg:col-span-5 space-y-5">
-          <div class="border-b border-slate-200 pb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605]">Direct Channels</span>
-            <h2 class="font-editorial text-2xl text-[#012150] font-bold mt-1">USAMont Coordination Desk</h2>
-            <p class="mt-2 text-xs text-[#475569] leading-relaxed">
-              All client inquiries, staffing requests, and candidate communications route to one monitored inbox.
+        {/* Left Column: Hairline Contact Ledger */}
+        <div class="lg:col-span-5 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+          <div class="py-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">Email</span>
+            <h2 class="font-bold text-lg text-[#012150]">Employers &amp; Candidates</h2>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Every hiring inquiry, application question, and partnership note goes straight to our coordination desk.
+            </p>
+            <a href="mailto:info@usamont.com" class="inline-block text-sm font-bold text-[#BC0605] hover:underline pt-1">
+              info@usamont.com
+            </a>
+          </div>
+
+          <div class="py-6 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">Phone</span>
+            <div class="text-base font-bold text-[#012150] font-mono tabular-nums">
+              {SITE_METADATA.phonePlaceholder}
+            </div>
+            <p class="text-sm text-[#475569]">
+              {SITE_METADATA.hours}
             </p>
           </div>
 
-          <div class="space-y-4">
-            <div class="p-6 rounded-2xl bg-[#FBFAF8] border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#012150] uppercase tracking-wider">Unified Email Desk</span>
-                <Mail class="w-4 h-4 text-[#BC0605]" />
-              </div>
-              <h3 class="font-bold text-base text-[#012150]">Clients, Candidates & Partnerships</h3>
-              <p class="text-xs text-[#475569] leading-relaxed">
-                For staffing requisitions, MSA inquiries, job applications, and credentialing questions across Education, Healthcare, and Light Industrial.
-              </p>
-              <div class="pt-1">
-                <a href="mailto:info@usamont.com" class="text-xs font-bold text-[#BC0605] hover:underline">
-                  info@usamont.com
-                </a>
-              </div>
+          <div class="py-6 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">Office Location</span>
+            <h3 class="font-bold text-base text-[#012150]">USAMont — Katy, Texas</h3>
+            <div class="text-sm text-[#475569] leading-relaxed">
+              3306 S Fry Rd Apt 1013<br />
+              Katy, TX 77450
             </div>
-
-            <div class="p-6 rounded-2xl bg-[#FBFAF8] border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#012150] uppercase tracking-wider">Direct Telephone</span>
-                <Phone class="w-4 h-4 text-[#BC0605]" />
-              </div>
-              <h3 class="font-bold text-base text-[#012150]">Telephone Coordination</h3>
-              <div class="text-sm font-bold text-[#012150] font-mono tabular-nums">
-                {SITE_METADATA.phonePlaceholder}
-              </div>
-              <p class="text-xs text-[#475569]">
-                {SITE_METADATA.hours}
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-[#FBFAF8] border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#012150] uppercase tracking-wider">Corporate Headquarters</span>
-                <MapPin class="w-4 h-4 text-[#BC0605]" />
-              </div>
-              <h3 class="font-bold text-base text-[#012150]">USAMont National Office</h3>
-              <div class="text-xs text-[#334155] font-medium leading-relaxed">
-                3306 S FRY RD APT 1013<br />
-                KATY, TX 77450
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#FBFAF8] border border-slate-200 text-xs text-[#475569] space-y-1">
-            <span class="font-bold text-[#012150] flex items-center gap-1.5">
-              <ShieldCheck class="w-4 h-4 text-[#BC0605]" />
-              Sensitive Information Notice
-            </span>
-            <p class="leading-relaxed text-[11px]">
-              Do not submit patient health information (PHI), Social Security numbers, or confidential medical records through this form.
-            </p>
           </div>
         </div>
 
         {/* Right Column: Interactive Contact Form Island */}
         <div class="lg:col-span-7">
-          <div class="bg-white p-7 sm:p-10 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-            <div class="border-b border-slate-100 pb-5">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605]">General Inquiry</span>
-              <h3 class="font-editorial text-2xl text-[#012150] font-bold mt-1">Send a Direct Message</h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">
-                Complete the fields below to send an immediate notification to info@usamont.com.
+          <div class="bg-[#FBFAF8] p-7 sm:p-10 rounded-2xl border border-[#E2E8F0] space-y-6">
+            <div class="border-b border-[#E2E8F0] pb-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Write to Us</p>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[#012150] font-bold mt-1">Send a Direct Message</h3>
+              <p class="text-sm text-[#475569] mt-1 leading-relaxed">
+                Complete the fields below and our team at info@usamont.com will follow up shortly.
               </p>
             </div>
 

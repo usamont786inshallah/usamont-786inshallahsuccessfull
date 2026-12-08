@@ -31,61 +31,52 @@ const breadcrumbSchema = {
   </div>
 
   {/* Hero Section */}
-  <section class="py-16 sm:py-24 bg-[#FBFAF8] border-b border-slate-200/70 text-left">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+  <section class="py-20 lg:py-28 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       <div class="max-w-3xl space-y-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#BC0605] block">
-          Multi-Industry Workforce Solutions
-        </span>
-        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-[#012150] tracking-tight">
-          Connecting Businesses with the <span class="text-[#BC0605]">People Who Move Them Forward</span>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
+          Where We Work
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.1] font-bold text-[#012150] tracking-tight">
+          Connecting Good Workplaces with the <span class="text-[#BC0605]">People Who Keep Them Moving</span>
         </h1>
-        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
-          USAMont operates specialized staffing divisions tailored to the statutory compliance, licensing requirements, and operational dynamics of modern US education, healthcare, and industrial supply chain organizations.
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-[62ch]">
+          We support K–12 schools, healthcare facilities, and light industrial operations with thoughtful screening, state license checks, and responsive local coordination.
         </p>
       </div>
     </div>
   </section>
 
-  {/* Three Industry Deep-Dive Showcase */}
-  <section class="py-16 sm:py-24 bg-white border-b border-slate-200/70 text-left">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-16">
+  {/* Three Industry Split Rows (Clean Unboxed Editorial Bands) */}
+  <section class="py-20 lg:py-28 bg-white text-left">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
       
-      {/* 1. Education Staffing Division */}
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-8 sm:p-12 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#012150] text-xs font-bold uppercase tracking-wider">
-            <GraduationCap class="w-4 h-4 text-[#BC0605]" />
-            <span>K–12 Academic & Clinical Division</span>
-          </div>
+      {/* 1. Education Staffing */}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-4 max-w-[62ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">K–12 Classrooms &amp; Therapy</p>
           <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#012150]">
-            Education Staffing Solutions
+            Education Staffing
           </h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Partnering with public school districts, charter school networks, and educational cooperatives to eliminate classroom vacancies, fulfill mandatory IEP service minutes, and support special education programs.
+            Partnering with school districts, charter networks, and educational co-ops to connect students with certified special educators, pediatric therapists, school psychologists, and classroom aides.
           </p>
-          <div class="grid grid-cols-2 gap-3 pt-2 text-xs text-[#012150] font-semibold">
-            <span class="flex items-center gap-2">✓ Certified Special Educators</span>
-            <span class="flex items-center gap-2">✓ Pediatric Speech & OTs</span>
-            <span class="flex items-center gap-2">✓ School Psychologists</span>
-            <span class="flex items-center gap-2">✓ 1:1 Paraprofessionals</span>
-          </div>
-          <div class="pt-4 flex items-center gap-4">
-            <a href="/education-staffing/" class="btn-navy py-3 px-6 text-xs font-bold inline-flex items-center gap-2">
-              <span>Explore Education Division</span>
+          <div class="pt-3 flex flex-wrap items-center gap-5">
+            <a href="/education-staffing/" class="btn-navy py-3.5 px-6 text-xs font-bold inline-flex items-center gap-2">
+              <span>Explore Education Staffing</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </a>
             <a href="/request-staff/?industry=education" class="text-xs font-bold text-[#BC0605] hover:underline">
-              Request District Staffing &rarr;
+              Request School Staffing &rarr;
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-[4/3]">
+        <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
           <img 
             src="/images/showcase/special-ed-teacher.webp" 
-            alt="Special educator working with students in modern classroom"
+            alt="Special educator guiding elementary students at a bright classroom table"
             width="1000"
-            height="750"
+            height="625"
             decoding="async"
             class="w-full h-full object-cover"
             loading="lazy"
@@ -93,28 +84,30 @@ const breadcrumbSchema = {
         </div>
       </div>
 
-      {/* 2. Healthcare Staffing Division */}
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 shadow-sm">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDF2F2] text-[#BC0605] text-xs font-bold uppercase tracking-wider">
-            <Stethoscope class="w-4 h-4 text-[#BC0605]" />
-            <span>Hospital & Clinical Workforce</span>
-          </div>
+      {/* 2. Healthcare Staffing */}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-16 border-t border-[#E2E8F0]">
+        <div class="lg:col-span-6 order-2 lg:order-1 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
+          <img 
+            src="/images/showcase/registered-nurse.webp" 
+            alt="Registered nurse speaking warmly with a patient at bedside"
+            width="1000"
+            height="625"
+            decoding="async"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-4 max-w-[62ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Hospitals &amp; Clinics</p>
           <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#012150]">
-            Healthcare Staffing Solutions
+            Healthcare Staffing
           </h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Supplying acute care hospitals, outpatient surgical suites, and rehabilitation health systems with board-certified nursing professionals and licensed allied health practitioners.
+            Supplying hospitals, surgery centers, and rehabilitation clinics with licensed Registered Nurses, Nurse Practitioners, LPNs, and allied health clinicians whose credentials are verified at the source.
           </p>
-          <div class="grid grid-cols-2 gap-3 pt-2 text-xs text-[#012150] font-semibold">
-            <span class="flex items-center gap-2">✓ APRNs & Registered Nurses</span>
-            <span class="flex items-center gap-2">✓ ICU, OR & Travel Nurses</span>
-            <span class="flex items-center gap-2">✓ Physical & Occupational PTs</span>
-            <span class="flex items-center gap-2">✓ Radiology & Lab Technologists</span>
-          </div>
-          <div class="pt-4 flex items-center gap-4">
-            <a href="/healthcare-staffing/" class="btn-red py-3 px-6 text-xs font-bold inline-flex items-center gap-2">
-              <span>Explore Healthcare Division</span>
+          <div class="pt-3 flex flex-wrap items-center gap-5">
+            <a href="/healthcare-staffing/" class="btn-red py-3.5 px-6 text-xs font-bold inline-flex items-center gap-2">
+              <span>Explore Healthcare Staffing</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </a>
             <a href="/request-staff/?industry=healthcare" class="text-xs font-bold text-[#012150] hover:underline">
@@ -122,54 +115,34 @@ const breadcrumbSchema = {
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-[4/3]">
-          <img 
-            src="/images/showcase/registered-nurse.webp" 
-            alt="Registered nurse collaborating with patient in acute hospital setting"
-            width="1000"
-            height="750"
-            decoding="async"
-            class="w-full h-full object-cover"
-            loading="lazy"
-          />
-        </div>
       </div>
 
-      {/* 3. Light Industrial Staffing Division */}
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-8 sm:p-12 rounded-3xl bg-[#FBFAF8] border border-slate-200 shadow-sm">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4FA] text-[#012150] text-xs font-bold uppercase tracking-wider">
-            <Factory class="w-4 h-4 text-[#BC0605]" />
-            <span>Industrial & Supply Chain Operations</span>
-          </div>
+      {/* 3. Light Industrial Staffing */}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-16 border-t border-[#E2E8F0]">
+        <div class="lg:col-span-6 space-y-4 max-w-[62ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Warehouses &amp; Production</p>
           <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#012150]">
-            Light Industrial Staffing Solutions
+            Light Industrial Staffing
           </h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Delivering high-reliability shift talent to fulfillment centers, manufacturing facilities, assembly plants, and regional logistics hubs with rapid deployment and OSHA compliance.
+            Providing dependable, safety-trained associates, forklift operators, assembly technicians, and shipping teams for busy fulfillment centers and manufacturing plants.
           </p>
-          <div class="grid grid-cols-2 gap-3 pt-2 text-xs text-[#012150] font-semibold">
-            <span class="flex items-center gap-2">✓ Certified Forklift Operators</span>
-            <span class="flex items-center gap-2">✓ Assembly &amp; Line Tenders</span>
-            <span class="flex items-center gap-2">✓ Material Handlers &amp; Pickers</span>
-            <span class="flex items-center gap-2">✓ Shipping &amp; Receiving Clerks</span>
-          </div>
-          <div class="pt-4 flex items-center gap-4">
-            <a href="/light-industrial-staffing/" class="btn-navy py-3 px-6 text-xs font-bold inline-flex items-center gap-2">
-              <span>Explore Industrial Division</span>
+          <div class="pt-3 flex flex-wrap items-center gap-5">
+            <a href="/light-industrial-staffing/" class="btn-navy py-3.5 px-6 text-xs font-bold inline-flex items-center gap-2">
+              <span>Explore Industrial Staffing</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </a>
             <a href="/request-staff/?industry=light_industrial" class="text-xs font-bold text-[#BC0605] hover:underline">
-              Request Industrial Staffing &rarr;
+              Request Shift Staffing &rarr;
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 rounded-2xl overflow-hidden shadow-lg border border-slate-200 aspect-[4/3]">
+        <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
           <img 
             src="/images/showcase/warehouse-operations.webp" 
-            alt="Warehouse operations specialist reviewing fulfillment inventory"
+            alt="Warehouse team lead reviewing tablet inventory beside a forklift operator"
             width="1000"
-            height="750"
+            height="625"
             decoding="async"
             class="w-full h-full object-cover"
             loading="lazy"

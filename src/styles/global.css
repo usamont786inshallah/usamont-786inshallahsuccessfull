@@ -98,6 +98,12 @@
     letter-spacing: -0.02em;
   }
 
+  /* Warm Serif Accent for Editorial Pull-Quotes */
+  .font-serif-accent {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+    letter-spacing: -0.01em;
+  }
+
   /* Standard page container */
   .page-container {
     @apply max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12;

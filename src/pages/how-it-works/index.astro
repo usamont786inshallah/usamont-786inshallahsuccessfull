@@ -19,26 +19,23 @@ const breadcrumbSchema = {
   {/* =========================================================================
       1. HERO SECTION
   ========================================================================== */}
-  <section class="py-12 md:py-20 border-b border-gray-100 bg-white relative overflow-hidden text-left">
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#F0F4FA]/30 to-transparent pointer-events-none"></div>
+  <section class="py-20 lg:py-28 border-b border-[#E2E8F0] bg-[#FBFAF8] text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
+          How We Work Together
+        </p>
 
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-      <div class="max-w-3xl space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F0F4FA] border border-[#2563EB]/20 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-          <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
-          <span>Placement Coordination Framework</span>
-        </div>
-
-        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.12] text-[#012150] font-bold tracking-tight">
-          A Predictable, Compliant <span class="text-[#2563EB]">Educational Staffing Process</span>.
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.1] text-[#012150] font-bold tracking-tight">
+          A Thoughtful Hiring Process Built Around <span class="text-[#BC0605]">Your Team</span>.
         </h1>
 
-        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal">
-          We prioritize transparency, student safety, and role-specific vetting at every stage of the staffing relationship. Here is how school districts and USAMont collaborate:
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-[62ch]">
+          We start by listening, check licenses and credentials thoroughly at the source, and keep checking in long after someone joins your classroom, unit, or shift.
         </p>
 
         <div class="pt-2">
-          <a href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center gap-2">
+          <a href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold inline-flex items-center gap-2">
             <span>Request Staffing Support</span>
             <ArrowRight class="w-4 h-4 ml-1" />
           </a>
@@ -48,123 +45,88 @@ const breadcrumbSchema = {
   </section>
 
   {/* =========================================================================
-      2. THE 5-STAGE OPERATIONAL PROTOCOL WITH COLOURFUL INDICATORS
+      2. HAIRLINE-DIVIDED EDITORIAL STAGES
   ========================================================================== */}
-  <section class="py-16 md:py-24 bg-white border-b border-gray-100 text-left">
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+  <section class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
       
-      {/* Stage 1: Sky Blue */}
-      <div class="p-8 sm:p-10 rounded-3xl border-2 border-[#2563EB]/20 bg-[#F0F4FA]/20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
-        <div class="lg:col-span-4">
-          <div class="w-12 h-12 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-extrabold text-base mb-3 shadow-sm">
-            01
-          </div>
-          <span class="text-xs font-bold text-[#2563EB] uppercase tracking-wider block">Stage 01 • Requisition Intake</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150] mt-1">
-            Defining Caseload & Campus Needs
+      {/* Stage 1 */}
+      <div class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-1">
+          <span class="font-serif-accent text-2xl font-bold text-[#BC0605] block">01 • Real Conversation</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#012150]">
+            Tell Us Who You Need
           </h2>
-          <span class="text-xs text-[#475569] mt-1 block font-medium">Timeline: Immediate (24-Hour Review)</span>
+          <span class="text-xs text-[#475569] block font-medium">Usually within one business day</span>
         </div>
-        <div class="lg:col-span-8 space-y-3">
-          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
-            Your district submits vacancy requirements through our client intake portal. You specify needed disciplines (e.g. 2 Special Education Resource Teachers, 1 Pediatric SLP), school campus locations, grade bands, target start dates, and contract duration.
+        <div class="lg:col-span-8 space-y-2 max-w-[62ch]">
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Share your name, organization, and email through our 3-field inquiry form—or write directly to info@usamont.com. A coordinator calls or emails promptly to talk through shift schedules, school calendars, certification needs, and team dynamics.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#012150] space-y-1 shadow-sm">
-            <strong class="font-bold text-[#2563EB] block">Coordination Outcome:</strong>
-            <span>A dedicated USAMont placement coordinator connects with your special education or HR director to confirm caseload nuances, IEP software platforms, and board-approved hourly billing schedules.</span>
-          </div>
         </div>
       </div>
 
-      {/* Stage 2: Coral */}
-      <div class="p-8 sm:p-10 rounded-3xl border-2 border-[#BC0605]/20 bg-[#FDF2F2]/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
-        <div class="lg:col-span-4">
-          <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-extrabold text-base mb-3 shadow-sm">
-            02
-          </div>
-          <span class="text-xs font-bold text-[#BC0605] uppercase tracking-wider block">Stage 02 • Precision Sourcing</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150] mt-1">
-            Targeted Candidate Identification
+      {/* Stage 2 */}
+      <div class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-1">
+          <span class="font-serif-accent text-2xl font-bold text-[#BC0605] block">02 • Thoughtful Screening</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#012150]">
+            Matching Experience &amp; Readiness
           </h2>
-          <span class="text-xs text-[#475569] mt-1 block font-medium">Timeline: 24–48 Business Hours</span>
+          <span class="text-xs text-[#475569] block font-medium">Checked personally by our team</span>
         </div>
-        <div class="lg:col-span-8 space-y-3">
-          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
-            Our talent team matches your specifications against certified educators in our active network. We screen candidates for grade-level experience, behavioral competencies, and pedagogical alignment.
+        <div class="lg:col-span-8 space-y-2 max-w-[62ch]">
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Instead of passing along automated keyword matches, we talk with candidates directly about experience, availability, and commute or schedule preferences before introducing anyone to your supervisors.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#012150] space-y-1 shadow-sm">
-            <strong class="font-bold text-[#BC0605] block">Coordination Outcome:</strong>
-            <span>We provide a curated shortlist of matched candidates with comprehensive CVs, verified credential dates, and clinical interview notes.</span>
-          </div>
         </div>
       </div>
 
-      {/* Stage 3: Warm Yellow */}
-      <div class="p-8 sm:p-10 rounded-3xl border-2 border-[#BC0605]/30 bg-[#F0F4FA]/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
-        <div class="lg:col-span-4">
-          <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-[#012150] flex items-center justify-center font-extrabold text-base mb-3 shadow-sm">
-            03
-          </div>
-          <span class="text-xs font-bold text-[#012150] uppercase tracking-wider block">Stage 03 • District Interviews</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150] mt-1">
-            Principal & Director Interviews
+      {/* Stage 3 */}
+      <div class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-1">
+          <span class="font-serif-accent text-2xl font-bold text-[#BC0605] block">03 • Direct Interviews</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#012150]">
+            Meet Candidates &amp; Decide Together
           </h2>
-          <span class="text-xs text-[#475569] mt-1 block font-medium">Timeline: Scheduled at District Convenience</span>
+          <span class="text-xs text-[#475569] block font-medium">Scheduled at your convenience</span>
         </div>
-        <div class="lg:col-span-8 space-y-3">
-          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
-            Campus leadership conducts direct virtual or on-site interviews. Administrators evaluate pedagogical philosophy, IEP documentation familiarity, and campus culture fit.
+        <div class="lg:col-span-8 space-y-2 max-w-[62ch]">
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Principals, nurse managers, and floor leads meet each candidate directly via video or in person. You always hold the final say on who joins your team.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#012150] space-y-1 shadow-sm">
-            <strong class="font-bold text-[#012150] block">Coordination Outcome:</strong>
-            <span>You maintain final placement decision authority. We never assign a professional without direct district administrative review and formal approval.</span>
-          </div>
         </div>
       </div>
 
-      {/* Stage 4: Fresh Green */}
-      <div class="p-8 sm:p-10 rounded-3xl border-2 border-[#BC0605]/20 bg-[#FDF2F2]/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
-        <div class="lg:col-span-4">
-          <div class="w-12 h-12 rounded-xl bg-[#BC0605] text-white flex items-center justify-center font-extrabold text-base mb-3 shadow-sm">
-            04
-          </div>
-          <span class="text-xs font-bold text-[#BC0605] uppercase tracking-wider block">Stage 04 • Credential Verification</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150] mt-1">
-            Pre-Placement Compliance Audit
+      {/* Stage 4 */}
+      <div class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-1">
+          <span class="font-serif-accent text-2xl font-bold text-[#BC0605] block">04 • Source Verification</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#012150]">
+            Pre-Start Credential Review
           </h2>
-          <span class="text-xs text-[#475569] mt-1 block font-medium">Timeline: Completed Prior to Day One</span>
+          <span class="text-xs text-[#475569] block font-medium">Completed before Day One</span>
         </div>
-        <div class="lg:col-span-8 space-y-3">
-          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
-            Prior to campus arrival, USAMont compiles an audited compliance dossier: active state department of education licenses, FBI and state DOJ fingerprint clearances, TB testing records, and verified references.
+        <div class="lg:col-span-8 space-y-2 max-w-[62ch]">
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            USAMont checks active licenses directly with state education or healthcare boards and coordinates background screening in accordance with your organization’s requirements and applicable law.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#012150] space-y-1 shadow-sm">
-            <strong class="font-bold text-[#BC0605] block">Coordination Outcome:</strong>
-            <span>Your human resources department receives a complete digital credential binder confirming alignment with state education board requirements.</span>
-          </div>
         </div>
       </div>
 
-      {/* Stage 5: Forest Green */}
-      <div class="p-8 sm:p-10 rounded-3xl border-2 border-[#012150]/20 bg-[#012150]/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
-        <div class="lg:col-span-4">
-          <div class="w-12 h-12 rounded-xl bg-[#012150] text-white flex items-center justify-center font-extrabold text-base mb-3 shadow-sm">
-            05
-          </div>
-          <span class="text-xs font-bold text-[#012150] uppercase tracking-wider block">Stage 05 • Ongoing Support</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150] mt-1">
-            Classroom Continuity & Support
+      {/* Stage 5 */}
+      <div class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-1">
+          <span class="font-serif-accent text-2xl font-bold text-[#BC0605] block">05 • After Day One</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#012150]">
+            Ongoing Check-Ins &amp; Payroll Support
           </h2>
-          <span class="text-xs text-[#475569] mt-1 block font-medium">Timeline: Entire Academic Year</span>
+          <span class="text-xs text-[#475569] block font-medium">Backed by our Katy, Texas desk</span>
         </div>
-        <div class="lg:col-span-8 space-y-3">
-          <p class="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
-            Our responsibility continues throughout the academic term. USAMont coordinates weekly payroll, conducts regular check-ins with clinicians, and reviews placement progress with campus supervisors.
+        <div class="lg:col-span-8 space-y-2 max-w-[62ch]">
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Once work begins, USAMont handles payroll administration, statutory tax filings, and regular check-ins with both your supervisor and our placed staff member.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-gray-200 text-xs text-[#012150] space-y-1 shadow-sm">
-            <strong class="font-bold text-[#012150] block">Coordination Outcome:</strong>
-            <span>Consistent student instructional coverage with payroll administration and onboarding coordination handled by USAMont.</span>
-          </div>
         </div>
       </div>
 
@@ -172,25 +134,25 @@ const breadcrumbSchema = {
   </section>
 
   {/* =========================================================================
-      3. ACTION BANNER — STRONG FOREST GREEN
+      3. CLOSING INVITATION
   ========================================================================== */}
-  <section class="py-16 sm:py-20 bg-[#012150] text-white text-center">
-    <div class="max-w-[900px] mx-auto px-5 sm:px-8 space-y-6">
-      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[#FDF2F2] text-xs font-bold uppercase tracking-wider">
-        Get Started Today
-      </span>
-      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white">
-        Ready to Discuss Your District Staffing Needs?
+  <section class="py-20 bg-[#012150] text-white text-center">
+    <div class="max-w-[820px] mx-auto px-5 sm:px-8 space-y-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F8CECE]">
+        Ready to Talk?
+      </p>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-white leading-tight">
+        Tell Us Who You Are Hoping to Hire
       </h2>
-      <p class="text-base text-white/90 max-w-xl mx-auto leading-relaxed">
-        Submit your caseload requirements or schedule an introductory consultation with our regional placement team.
+      <p class="text-base text-white/85 max-w-xl mx-auto leading-relaxed">
+        Share your name, organization, and email—or write directly to info@usamont.com—and a coordinator will follow up shortly.
       </p>
       <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="/request-staff/" class="btn-red py-4 px-8 text-sm font-bold shadow-lg">
-          Submit Staffing Request
+          Request Staffing Support
         </a>
-        <a href="/contact/" class="px-7 py-4 rounded-xl border-2 border-white text-white font-bold text-sm hover:bg-white/10 transition-colors">
-          Contact Coordination Desk
+        <a href="/contact/" class="px-7 py-4 rounded-xl border border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-colors">
+          Contact Our Team
         </a>
       </div>
     </div>
