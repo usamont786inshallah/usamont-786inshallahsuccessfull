@@ -909,10 +909,13 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                         </td>
                         <td className="py-3 px-4">
                           <div className="font-semibold text-slate-900">{lead.contact_name}</div>
-                          <div className="text-[11px] text-slate-500">{lead.job_title || 'Administrator'} • {lead.email}</div>
+                          <div className="text-[11px] text-slate-500">
+                            {lead.job_title ? `${lead.job_title} • ` : ''}
+                            {lead.email}
+                          </div>
                         </td>
                         <td className="py-3 px-4 text-slate-600">
-                          {lead.city ? `${lead.city}, ` : ''}{lead.state}
+                          {[lead.city, lead.state].filter(Boolean).join(', ') || '—'}
                         </td>
                         <td className="py-3 px-4">
                           <select
@@ -984,64 +987,99 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                           {renderIndustryBadge(req.industry)}
                         </div>
                         <h3 className="font-bold text-sm text-[#012150]">
-                          {req.organization_name || req.contact_name} — {req.city ? `${req.city}, ` : ''}{req.state}{req.site_zip_code ? ` (Zip: ${req.site_zip_code})` : ''}
+                          {req.organization_name || req.contact_name}
+                          {[req.city, req.state].filter(Boolean).length
+                            ? ` — ${[req.city, req.state].filter(Boolean).join(', ')}`
+                            : ''}
+                          {req.site_zip_code ? ` (Zip: ${req.site_zip_code})` : ''}
                         </h3>
                         <div className="text-xs text-slate-500 mt-0.5">
-                          Contact: <strong className="text-slate-700">{req.contact_name}</strong> ({req.email} • {req.phone})
+                          Contact: <strong className="text-slate-700">{req.contact_name}</strong> ({req.email}
+                          {req.phone && req.phone !== 'Direct follow-up via email' ? ` • ${req.phone}` : ''})
                         </div>
                       </div>
 
                       <div className="text-right">
                         {renderStatusBadge(req.status)}
                         <div className="text-[11px] text-slate-500 mt-1">
-                          Term: <strong>{req.expected_start_date || 'Immediate'}</strong> {req.end_date ? `to ${req.end_date}` : ''}
+                          {req.expected_start_date ? (
+                            <>
+                              Term: <strong>{req.expected_start_date}</strong>{' '}
+                              {req.end_date ? `to ${req.end_date}` : ''}
+                            </>
+                          ) : (
+                            <>Submitted: {new Date(req.created_at).toLocaleDateString()}</>
+                          )}
                         </div>
                         {(req.hours_per_week || req.hours_per_day) && (
                           <div className="text-[10px] text-slate-500">
-                            {req.hours_per_week} • {req.hours_per_day}
+                            {[req.hours_per_week, req.hours_per_day].filter(Boolean).join(' • ')}
                           </div>
                         )}
                       </div>
                     </div>
 
-                    {/* Position breakdown pills */}
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
-                        Requested Positions Breakdown:
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                        {req.positions?.map((pos, pIdx) => (
-                          <div key={pIdx} className="p-2.5 rounded bg-white border border-slate-200 text-xs shadow-2xs">
-                            <div className="font-bold text-[#012150]">{pos.role_title}</div>
-                            <div className="text-[11px] text-slate-500 mt-0.5">
-                              Category: <span className="capitalize">{pos.category.replace(/_/g, ' ')}</span>
+                    {/* Position breakdown pills (for legacy multi-role requests) */}
+                    {req.positions && req.positions.length > 0 ? (
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
+                          Requested Positions Breakdown:
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          {req.positions.map((pos, pIdx) => (
+                            <div key={pIdx} className="p-2.5 rounded bg-white border border-slate-200 text-xs shadow-2xs">
+                              <div className="font-bold text-[#012150]">{pos.role_title}</div>
+                              <div className="text-[11px] text-slate-500 mt-0.5">
+                                Category: <span className="capitalize">{pos.category.replace(/_/g, ' ')}</span>
+                              </div>
+                              <div className="font-bold text-emerald-700 mt-1">
+                                Needed: {pos.vacancies_needed} vacancy(ies)
+                              </div>
+                              {pos.credentials_required && (
+                                <div className="text-[11px] text-slate-600 mt-1">
+                                  <span className="font-semibold text-slate-700">License:</span> {pos.credentials_required}
+                                </div>
+                              )}
+                              {pos.hourly_budget && (
+                                <div className="text-[11px] text-emerald-800 font-semibold mt-0.5">
+                                  <span>Budget:</span> {pos.hourly_budget}
+                                </div>
+                              )}
+                              {pos.notes && (
+                                <div className="text-[10px] text-slate-500 italic mt-1 border-t border-slate-100 pt-1">
+                                  "{pos.notes}"
+                                </div>
+                              )}
                             </div>
-                            <div className="font-bold text-emerald-700 mt-1">
-                              Needed: {pos.vacancies_needed} vacancy(ies)
-                            </div>
-                            {pos.credentials_required && (
-                              <div className="text-[11px] text-slate-600 mt-1">
-                                <span className="font-semibold text-slate-700">License:</span> {pos.credentials_required}
-                              </div>
-                            )}
-                            {pos.hourly_budget && (
-                              <div className="text-[11px] text-emerald-800 font-semibold mt-0.5">
-                                <span>Budget:</span> {pos.hourly_budget}
-                              </div>
-                            )}
-                            {pos.notes && (
-                              <div className="text-[10px] text-slate-500 italic mt-1 border-t border-slate-100 pt-1">
-                                "{pos.notes}"
-                              </div>
-                            )}
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    ) : (
+                      <div className="p-2.5 rounded bg-white border border-slate-200 text-xs text-slate-600">
+                        Streamlined inquiry submitted
+                        {req.source_page ? (
+                          <>
+                            {' '}from <span className="font-mono text-[#012150]">{req.source_page}</span>
+                          </>
+                        ) : null}
+                        . Ready for coordinator outreach.
+                      </div>
+                    )}
 
                     <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-200 gap-2">
                       <div>
-                        Terms: <strong className="text-slate-700">{req.contract_duration || 'Full Academic Year'}</strong> • Model: <strong className="text-slate-700">{req.work_arrangement || 'On-site'}</strong>
+                        {req.contract_duration || req.work_arrangement ? (
+                          <>
+                            Terms: <strong className="text-slate-700">{req.contract_duration || 'Standard'}</strong>
+                            {req.work_arrangement ? (
+                              <>
+                                {' '}• Model: <strong className="text-slate-700">{req.work_arrangement}</strong>
+                              </>
+                            ) : null}
+                          </>
+                        ) : (
+                          <>Source: <strong className="text-slate-700 font-mono">{req.source_page || '/'}</strong></>
+                        )}
                       </div>
                       <button
                         onClick={() => triggerNotification(`Staffing Order REQ-${req.id.slice(0, 8)} assigned to senior coordinator`)}
@@ -1752,12 +1790,16 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                 <div>
                   <span className="text-slate-400 block text-[10px] font-bold uppercase">Primary Contact</span>
                   <div className="font-bold text-slate-900">{selectedLead.contact_name}</div>
-                  <div className="text-slate-500 text-[11px]">{selectedLead.job_title}</div>
+                  {selectedLead.job_title && (
+                    <div className="text-slate-500 text-[11px]">{selectedLead.job_title}</div>
+                  )}
                 </div>
                 <div>
                   <span className="text-slate-400 block text-[10px] font-bold uppercase">Contact Direct</span>
                   <div className="text-slate-800">{selectedLead.email}</div>
-                  <div className="text-slate-800">{selectedLead.phone}</div>
+                  {selectedLead.phone && selectedLead.phone !== 'Direct follow-up via email' && (
+                    <div className="text-slate-800">{selectedLead.phone}</div>
+                  )}
                 </div>
               </div>
 

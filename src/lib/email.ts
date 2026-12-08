@@ -245,7 +245,9 @@ export async function sendStaffingRequestNotifications(data: {
   city?: string;
   site_zip_code?: string;
   industry?: Industry;
-  positions: {
+  source_page?: string;
+  submitted_at?: string;
+  positions?: {
     role_title: string;
     vacancies_needed: number;
     category?: string;
@@ -265,48 +267,27 @@ export async function sendStaffingRequestNotifications(data: {
   referenceId?: string;
 }) {
   const refCode = data.referenceId || `REQ-${Date.now().toString().slice(-6)}`;
-  const industryLabel =
-    data.industry === 'healthcare'
-      ? 'Healthcare Staffing'
-      : data.industry === 'light_industrial'
-        ? 'Light Industrial Staffing'
-        : 'Education Staffing';
-
-  const positionsDetailString = data.positions
-    .map((p, idx) => {
-      return `Position #${idx + 1}: ${p.role_title} | Headcount: ${p.vacancies_needed} | License/Credential: ${p.credentials_required || 'Standard Licensure'} | Hourly Budget/Rate: ${p.hourly_budget || 'To be discussed'} | Notes: ${p.notes || 'None'}`;
-    })
-    .join('\n\n');
+  const submittedAt = data.submitted_at || new Date().toISOString();
+  const sourcePage = data.source_page || '/';
+  const safePositions = Array.isArray(data.positions) ? data.positions : [];
 
   const web3Result = await dispatchToWeb3Forms(
     {
-      subject: `[USAMont Staffing Request] ${data.org_name} - ${industryLabel} (${refCode})`,
+      subject: `[USAMont Staffing Request] ${data.org_name}`,
       replyto: data.email,
       name: data.contact_name,
       email: data.email,
-      'Reference ID': refCode,
-      'Organization / Facility': data.org_name,
-      'Industry Vertical': industryLabel,
-      'Organization Type': data.org_type || 'Facility',
-      'Contact Person': `${data.contact_name}${data.job_title ? ` (${data.job_title})` : ''}`,
-      'Work Email': data.email,
-      'Direct Phone': data.phone || 'N/A',
-      'City & State': `${data.city ? `${data.city}, ` : ''}${data.state || ''}`,
-      'Work Site Zip Code': data.site_zip_code || 'Not specified',
-      'Target Start Date': data.expected_start_date || 'Immediate',
-      'Target End Date': data.end_date || 'Full Term',
-      'Hours Per Week': data.hours_per_week || 'Standard Full-Time',
-      'Hours Per Day': data.hours_per_day || 'Standard Shift',
-      'Engagement Arrangement': data.tax_model || 'Contract Staffing',
-      'Engagement Model': `${data.contract_duration || 'Contract Assignment'} • ${data.work_arrangement || 'On-site'}`,
-      'Schedule Type': data.schedule_type || 'Full-time',
-      'Requested Positions & Requirements': positionsDetailString,
-      'Additional Instructions': data.notes || 'None'
+      'Reference Code': refCode,
+      'Contact Person Name': data.contact_name,
+      'Organization Name': data.org_name,
+      'Organization Email': data.email,
+      'Source Page': sourcePage,
+      'Submitted At': submittedAt
     },
     'staffing_request_web3forms'
   );
 
-  const positionsSummary = data.positions
+  const positionsSummary = safePositions
     .map(
       (p) =>
         `<li><strong>${p.role_title}</strong>: ${p.vacancies_needed} position(s)${p.credentials_required ? ` (Req: ${p.credentials_required})` : ''}${p.hourly_budget ? ` • Budget: ${p.hourly_budget}` : ''}</li>`
@@ -314,24 +295,19 @@ export async function sendStaffingRequestNotifications(data: {
     .join('');
 
   const clientHtml = formatBrandedEmail(
-    'Staffing Requirement Intake Confirmation',
+    'Staffing Inquiry Confirmation',
     `
-    <span class="badge">${industryLabel}</span>
+    <span class="badge">USAMont Staffing</span>
     <p>Dear ${data.contact_name},</p>
-    <p>Thank you for contacting USAMont. We have logged your staffing inquiry for <strong>${data.org_name}</strong>.</p>
+    <p>Thank you for contacting USAMont. We have received your staffing inquiry for <strong>${data.org_name}</strong>.</p>
     <div class="card">
-      <p style="margin: 0 0 10px 0; font-weight: 700; color: #012150;">Intake Reference: ${refCode}</p>
-      <p style="margin: 0 0 8px 0; font-weight: 600;">Requested Roles:</p>
-      <ul style="margin: 0; padding-left: 20px;">
-        ${positionsSummary}
-      </ul>
-      ${data.expected_start_date ? `<p style="margin: 12px 0 0 0;"><strong>Target Start Date:</strong> ${data.expected_start_date}</p>` : ''}
-      ${data.end_date ? `<p style="margin: 4px 0 0 0;"><strong>Target End Date:</strong> ${data.end_date}</p>` : ''}
-      ${data.hours_per_week ? `<p style="margin: 4px 0 0 0;"><strong>Hours per Week:</strong> ${data.hours_per_week}</p>` : ''}
-      ${data.hours_per_day ? `<p style="margin: 4px 0 0 0;"><strong>Hours per Day:</strong> ${data.hours_per_day}</p>` : ''}
-      ${data.site_zip_code ? `<p style="margin: 4px 0 0 0;"><strong>Work Site Zip:</strong> ${data.site_zip_code}</p>` : ''}
+      <p style="margin: 0 0 8px 0;"><strong>Reference Code:</strong> ${refCode}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Contact Person:</strong> ${data.contact_name}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Organization Name:</strong> ${data.org_name}</p>
+      <p style="margin: 0;"><strong>Organization Email:</strong> ${data.email}</p>
+      ${positionsSummary ? `<p style="margin: 12px 0 6px 0; font-weight: 600;">Requested Roles:</p><ul style="margin: 0; padding-left: 20px;">${positionsSummary}</ul>` : ''}
     </div>
-    <p>Our coordination desk at info@usamont.com is reviewing your specifications and will respond within 1–2 business days.</p>
+    <p>A USAMont representative will reach out to you shortly to discuss your workforce needs.</p>
     <p>Sincerely,<br><strong>USAMont Client Services Team</strong></p>
     `
   );
@@ -339,17 +315,15 @@ export async function sendStaffingRequestNotifications(data: {
   const internalHtml = formatBrandedEmail(
     `NEW STAFFING REQUEST: ${data.org_name}`,
     `
-    <span class="badge">${industryLabel} INTAKE</span>
+    <span class="badge">NEW CLIENT INQUIRY</span>
     <div class="card">
-      <p style="margin: 0 0 8px 0;"><strong>Reference ID:</strong> ${refCode}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Organization:</strong> ${data.org_name} (${data.org_type || 'Facility'})</p>
-      <p style="margin: 0 0 8px 0;"><strong>Location:</strong> ${data.city ? `${data.city}, ` : ''}${data.state || ''} • Zip: ${data.site_zip_code || 'N/A'}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Contact:</strong> ${data.contact_name} (${data.job_title || 'Admin'})</p>
-      <p style="margin: 0 0 8px 0;"><strong>Email / Phone:</strong> ${data.email} / ${data.phone || 'N/A'}</p>
-      <p style="margin: 12px 0 6px 0; font-weight: 700;">Requested Positions:</p>
-      <ul style="margin: 0; padding-left: 20px;">
-        ${positionsSummary}
-      </ul>
+      <p style="margin: 0 0 8px 0;"><strong>Reference Code:</strong> ${refCode}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Contact Person Name:</strong> ${data.contact_name}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Organization Name:</strong> ${data.org_name}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Organization Email:</strong> ${data.email}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Source Page:</strong> ${sourcePage}</p>
+      <p style="margin: 0;"><strong>Submitted At:</strong> ${submittedAt}</p>
+      ${positionsSummary ? `<p style="margin: 12px 0 6px 0; font-weight: 700;">Requested Positions:</p><ul style="margin: 0; padding-left: 20px;">${positionsSummary}</ul>` : ''}
     </div>
     <p><a href="https://usamont.com/admin/" class="btn">Review in Admin CRM</a></p>
     `
@@ -358,18 +332,18 @@ export async function sendStaffingRequestNotifications(data: {
   const emailResults = await Promise.allSettled([
     sendTransactionalEmail({
       to: data.email,
-      subject: `Staffing Request Received (${refCode}) — USAMont`,
+      subject: `Staffing Inquiry Received (${refCode}) — USAMont`,
       html: clientHtml,
       templateName: 'client_staffing_confirmation',
       metadata: { refCode, org: data.org_name }
     }),
     sendTransactionalEmail({
       to: unifiedInboxEmail,
-      subject: `[USAMont Staffing Request] ${data.org_name} (${refCode})`,
+      subject: `[USAMont Staffing Request] ${data.org_name}`,
       html: internalHtml,
       replyTo: data.email,
       templateName: 'staffing_internal_alert',
-      metadata: { refCode, org: data.org_name, industry: data.industry }
+      metadata: { refCode, org: data.org_name, sourcePage }
     })
   ]);
 

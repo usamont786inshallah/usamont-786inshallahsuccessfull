@@ -13,8 +13,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout 
-  title="Request Education Staffing Support | District Intake Portal — USAMont"
-  description="Submit single or multi-vacancy staffing requirements for Special Education Teachers, Speech-Language Pathologists, OTs, School Psychologists, and Paraprofessionals."
+  title="Request Staffing Support | Client Intake Portal — USAMont"
+  description="Submit a quick staffing inquiry to connect with the USAMont coordination team for education, healthcare, and light industrial workforce support."
   jsonLd={breadcrumbSchema}
 >
   {/* Institutional Header Section */}
@@ -33,7 +33,7 @@ const breadcrumbSchema = {
         </h1>
 
         <p class="mt-4 text-base sm:text-lg text-[#475569] font-normal leading-relaxed">
-          Provide your school or district vacancy requirements below. Our clinical and recruitment directors will review caseload profiles, verify state credential requirements, and deliver candidate portfolios within 24 to 48 business hours.
+          Provide your contact person, organization name, and work email below. Our staffing coordination team will reach out directly to discuss your workforce needs and schedule a consultation.
         </p>
 
         {/* Procurement Quick Facts */}
@@ -64,7 +64,7 @@ const breadcrumbSchema = {
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
       
       {/* Interactive Form Island */}
-      <RequestStaffForm client:visible />
+      <RequestStaffForm sourcePage="/request-staff/" client:visible />
 
       {/* Trust & Assistance Strip */}
       <div class="max-w-3xl mx-auto mt-12 bg-white rounded-2xl border border-gray-200 p-6 text-xs text-[#475569] space-y-4 shadow-sm text-left">

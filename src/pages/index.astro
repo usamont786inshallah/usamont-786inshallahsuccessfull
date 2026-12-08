@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import RequestStaffForm from '@/features/staffing/RequestStaffForm';
 import { fetchPublishedJobs } from '@/lib/supabase';
 import { SITE_METADATA } from '@/lib/constants';
 import { 
@@ -875,233 +876,18 @@ const homeFaqSchema = {
               Request a Specialized Staffing Consultation
             </h3>
             <p class="text-sm text-white/85 leading-relaxed font-normal">
-              Tell us your vacancy or surge volume requirements. An industry vertical director will review your specifications and respond within 24 hours.
+              Share your contact person, organization name, and work email below. A USAMont staffing director will reach out directly to discuss your workforce needs.
             </p>
           </div>
 
-          {/* Consultation Form with Industry Selector */}
-          <form id="district-consult-form" class="space-y-3.5 bg-white/10 p-5 rounded-2xl border border-white/15">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Target Industry *</label>
-                <select 
-                  name="industry" 
-                  required 
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                >
-                  <option value="healthcare">Healthcare Staffing (Nursing & Allied)</option>
-                  <option value="education">Education Staffing (K–12 Districts)</option>
-                  <option value="light_industrial">Light Industrial &amp; Warehouse Operations</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Organization / Facility Name *</label>
-                <input 
-                  type="text" 
-                  name="organization_name" 
-                  required 
-                  placeholder="e.g. Memorial Health System / Lincoln USD"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Administrator / Contact Name *</label>
-                <input 
-                  type="text" 
-                  name="contact_name" 
-                  required 
-                  placeholder="e.g. Sarah Jenkins"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Work Email Address *</label>
-                <input 
-                  type="email" 
-                  name="email" 
-                  required 
-                  placeholder="sjenkins@facility.org"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Phone Number *</label>
-                <input 
-                  type="tel" 
-                  name="phone" 
-                  required 
-                  placeholder="(555) 000-0000"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-white/90 mb-1">Positions Needed / Headcount *</label>
-                <input 
-                  type="text" 
-                  name="positions_needed" 
-                  required 
-                  placeholder="e.g. 3 ICU RNs, 2 SPED Teachers, or 10 Forklift Drivers"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#0F172A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#BC0605]"
-                />
-              </div>
-            </div>
-
-            <div class="pt-1 space-y-2.5">
-              <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-300/30 text-[11px] text-amber-100 leading-relaxed">
-                <strong>Notice:</strong> Do not submit patient health information (PHI), Social Security numbers, or confidential medical records through this form.
-              </div>
-
-              <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/10 border border-white/20 text-left">
-                <input 
-                  id="home-privacy-consent"
-                  type="checkbox" 
-                  name="privacy_consent" 
-                  value="true" 
-                  required 
-                  class="mt-0.5 w-4 h-4 rounded border-white/30 text-[#BC0605] focus:ring-[#BC0605] shrink-0 cursor-pointer" 
-                />
-                <label for="home-privacy-consent" class="text-[11px] text-white/90 leading-relaxed cursor-pointer select-none">
-                  <strong class="text-white font-semibold">Required:</strong> I have read and agree to the <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Privacy Policy</a> and <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Terms &amp; Conditions</a>.
-                </label>
-              </div>
-
-              <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/5 border border-white/15 text-left">
-                <input 
-                  id="home-marketing-consent"
-                  type="checkbox" 
-                  name="marketing_consent" 
-                  value="true" 
-                  class="mt-0.5 w-4 h-4 rounded border-white/30 text-[#BC0605] focus:ring-[#BC0605] shrink-0 cursor-pointer" 
-                />
-                <label for="home-marketing-consent" class="text-[11px] text-white/80 leading-relaxed cursor-pointer select-none">
-                  <strong class="text-white font-semibold">Optional (SMS &amp; Outreach Consent):</strong> I agree to receive SMS/text messages, phone calls, and emails from <strong class="text-white font-semibold">USAMont</strong> regarding job opportunities and staffing services. Message and data rates may apply. Message frequency may vary. Reply STOP to opt out and HELP for assistance.
-                </label>
-              </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-              <button 
-                type="submit" 
-                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#BC0605] hover:bg-[#9C0504] text-white font-bold text-xs transition-colors shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap"
-              >
-                <span>Submit Staffing Request</span>
-                <ArrowRight class="w-3.5 h-3.5" />
-              </button>
-              <a href="/request-staff/" class="text-[11px] text-[#D0DBEC] hover:text-white hover:underline whitespace-nowrap">
-                Need multi-role wizard? Open Full Intake &rarr;
-              </a>
-            </div>
-
-            <div id="consult-msg" role="status" class="hidden text-xs py-2.5 px-3 rounded-xl text-center"></div>
-          </form>
+          {/* Streamlined 3-Field Consultation Form */}
+          <RequestStaffForm sourcePage="/" embedded={true} client:visible />
 
         </div>
 
       </div>
     </div>
   </section>
-
-  {/* Client Form AJAX Script with Web3Forms Resilience */}
-  <script is:inline>
-    const form = document.getElementById('district-consult-form');
-    const msg = document.getElementById('consult-msg');
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const originalText = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = 'Sending...';
-        msg.classList.add('hidden');
-
-        const formData = new FormData(form);
-        const payload = Object.fromEntries(formData.entries());
-        payload.privacy_consent = Boolean(form.querySelector('#home-privacy-consent')?.checked);
-        payload.marketing_consent = Boolean(form.querySelector('#home-marketing-consent')?.checked);
-        let apiSaved = false;
-        let apiRejected = false;
-        let serverEmailDelivered = false;
-        let refId = 'REQ-' + Date.now().toString().slice(-6);
-        let errText = 'Failed to submit. Please try again.';
-
-        try {
-          const res = await fetch('/api/staffing-request', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json().catch(() => null);
-          if (res.ok && data?.success) {
-            apiSaved = true;
-            refId = data.referenceCode || data.requestId || refId;
-            serverEmailDelivered = Boolean(data.emailDelivered);
-          } else if (res.status >= 400 && res.status < 500) {
-            apiRejected = true;
-            errText = data?.error || errText;
-          } else if (data?.error) {
-            errText = data.error;
-          }
-        } catch (err) {
-          // Network fallback to browser Web3Forms below
-        }
-
-        let clientEmailDelivered = false;
-        let clientEmailError = '';
-        if (!apiRejected && !serverEmailDelivered) {
-          try {
-            const w3Res = await fetch('https://api.web3forms.com/submit', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify({
-                access_key: 'e61be9ac-6fbf-4a9b-b370-4ebc116eb7fb',
-                subject: '[USAMont Staffing Consultation] ' + (payload.organization_name || 'Client') + ' (' + refId + ')',
-                from_name: 'USAMont Website',
-                replyto: payload.email,
-                name: payload.contact_name,
-                email: payload.email,
-                Industry: payload.industry,
-                Organization: payload.organization_name,
-                Contact: payload.contact_name,
-                Email: payload.email,
-                Phone: payload.phone,
-                Positions: payload.positions_needed,
-                'Reference ID': refId
-              })
-            });
-            const w3Data = await w3Res.json().catch(() => null);
-            if (w3Res.ok && w3Data?.success) {
-              clientEmailDelivered = true;
-            } else {
-              clientEmailError = w3Data?.message || ('HTTP ' + w3Res.status);
-            }
-          } catch (w3Err) {
-            clientEmailError = 'Browser email dispatch network error';
-          }
-        }
-
-        const ok = !apiRejected && (apiSaved || clientEmailDelivered);
-        if (ok) {
-          msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-[#FDF2F2] text-[#BC0605] font-bold block border border-[#F8CECE]';
-          msg.innerText = serverEmailDelivered || clientEmailDelivered
-            ? 'Request received! Reference: ' + refId + '. Notification dispatched to info@usamont.com.'
-            : 'Request saved (Ref: ' + refId + '), but email relay returned: ' + (clientEmailError || 'unconfirmed') + '. Please copy info@usamont.com if urgent.';
-          form.reset();
-        } else {
-          msg.className = 'text-xs py-2.5 px-3 rounded-xl text-center bg-red-100 text-red-700 font-bold block';
-          msg.innerText = errText;
-        }
-
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-      });
-    }
-  </script>
 
   {/* GSAP Client Animations Controller */}
   <script src="../scripts/gsap-init.ts"></script>

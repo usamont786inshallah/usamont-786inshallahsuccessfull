@@ -769,14 +769,15 @@ class MockDataStore {
   // Leads & Staffing Requests
   createLeadAndStaffingRequest(data: {
     contact_name: string;
-    job_title: string;
+    job_title?: string;
     email: string;
-    phone: string;
-    state: string;
-    city: string;
+    phone?: string;
+    state?: string;
+    city?: string;
     org_name: string;
-    org_type: string;
+    org_type?: string;
     industry?: any;
+    source_page?: string;
     site_zip_code?: string;
     expected_start_date?: string;
     end_date?: string;
@@ -786,14 +787,14 @@ class MockDataStore {
     work_arrangement?: string;
     schedule_type?: string;
     additional_requirements?: string;
-    positions: { 
-      category: any; 
-      role_title: string; 
-      vacancies_needed: number; 
+    positions?: {
+      category: any;
+      role_title: string;
+      vacancies_needed: number;
       credentials_required?: string;
       hourly_budget?: string;
-      notes?: string; 
-      industry?: any 
+      notes?: string;
+      industry?: any;
     }[];
     utm_source?: string;
     utm_medium?: string;
@@ -814,14 +815,15 @@ class MockDataStore {
       org_name: data.org_name,
       org_type: data.org_type,
       status: 'new_inquiry',
-      source: 'website_staffing_request',
+      source: data.source_page || 'website_staffing_request',
+      landing_page: data.source_page,
       utm_source: data.utm_source,
       utm_medium: data.utm_medium,
       utm_campaign: data.utm_campaign,
       created_at: new Date().toISOString()
     };
 
-    const requestPositions: StaffingRequestPosition[] = data.positions.map((p, idx) => ({
+    const requestPositions: StaffingRequestPosition[] = (data.positions || []).map((p, idx) => ({
       id: `pos-${Date.now()}-${idx}`,
       staffing_request_id: requestId,
       industry: p.industry || data.industry || 'education',
@@ -839,6 +841,7 @@ class MockDataStore {
       lead_id: leadId,
       industry: data.industry || 'education',
       organization_name: data.org_name,
+      source_page: data.source_page,
       contact_name: data.contact_name,
       email: data.email,
       phone: data.phone,
