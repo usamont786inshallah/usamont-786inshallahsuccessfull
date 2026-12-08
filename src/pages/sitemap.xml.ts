@@ -28,14 +28,9 @@ export const GET: APIRoute = async () => {
     { url: '/resources/', priority: '0.8', changefreq: 'weekly' },
     { url: '/contact/', priority: '0.7', changefreq: 'monthly' },
     
-    // Legacy / Specialized Education Pages
+    // Specialized Education Pillars
     { url: '/schools-districts/', priority: '0.85', changefreq: 'weekly' },
     { url: '/staffing-solutions/', priority: '0.85', changefreq: 'weekly' },
-    { url: '/special-education-staffing/', priority: '0.85', changefreq: 'weekly' },
-    { url: '/therapy-staffing/', priority: '0.85', changefreq: 'weekly' },
-    { url: '/behavioral-staffing/', priority: '0.85', changefreq: 'weekly' },
-    { url: '/school-psychology-staffing/', priority: '0.85', changefreq: 'weekly' },
-    { url: '/classroom-support-staffing/', priority: '0.85', changefreq: 'weekly' },
 
     // Legal & Governance Pages
     { url: '/privacy-policy/', priority: '0.3', changefreq: 'yearly' },

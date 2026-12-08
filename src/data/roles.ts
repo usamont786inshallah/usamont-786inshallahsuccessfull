@@ -63,7 +63,7 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
       'Primary-source state licensing and APRN registry verification prior to presentation',
       'OIG, SAM, and National Practitioner Data Bank (NPDB) exclusion queries',
       'Background checks and clinical screening conducted per client facility requirements and applicable law',
-      'Statutory W-2 payroll administration and compliant 1099 independent contractor engagement options'
+      'Payroll administration and credentialing coordination aligned to each facility agreement'
     ],
     relatedRoles: [
       { title: 'Registered Nurse (RN)', href: '/healthcare-staffing/nursing-staffing/registered-nurse/' },
@@ -76,12 +76,12 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
         a: 'Our team conducts primary-source verification with state boards of nursing, validates DEA registration status where required, checks national certifying boards (ANCC/AANP), and queries exclusion registries prior to submission.'
       },
       {
-        q: 'Can USAMont provide Nurse Practitioners under W-2 contract or 1099 agreements?',
-        a: 'Yes. We coordinate Nurse Practitioner placements on contract assignments, leave coverage engagements, and direct-hire placements under either statutory W-2 or compliant 1099 models.'
+        q: 'What engagement arrangements are available for Nurse Practitioners?',
+        a: 'We coordinate Nurse Practitioner placements for fixed-term Contract Staffing, leave coverage engagements, Per Diem shifts, and Full-Time Placement direct hires.'
       },
       {
-        q: 'How are contractor payroll and credential requirements handled?',
-        a: 'USAMont manages W-2 payroll administration, tax withholdings, and credential verification coordination per each facility agreement, and supports compliant 1099 agreements for independent clinical contractors.'
+        q: 'How are onboarding and credential requirements handled?',
+        a: 'USAMont manages payroll coordination, background screening workflows, and credential verification tracking in accordance with client facility requirements.'
       }
     ]
   },
@@ -120,9 +120,9 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     credentialDistinction: 'RN licensure is granted by state nursing boards upon passing the NCLEX-RN examination. Compact (eNLC) states permit cross-border practice, while non-compact states require single-state licensure endorsement.',
     arrangements: ['Contract / Travel', 'Per-Diem / PRN', 'Temp-to-Hire', 'Direct Hire / Permanent'],
     complianceGuarantee: [
-      'Primary-source Nursys license verification prior to candidate presentation',
+      'Primary-source state nursing board license verification prior to candidate presentation',
       'AHA-approved BLS/ACLS credential validation and competency skills checklists',
-      'W-2 payroll administration, employer tax withholdings, and compliant 1099 contractor options'
+      'Contract Staffing, Per Diem, and Full-Time Placement onboarding coordination'
     ],
     relatedRoles: [
       { title: 'Licensed Practical Nurse (LPN)', href: '/healthcare-staffing/nursing-staffing/licensed-practical-nurse/' },
@@ -174,7 +174,7 @@ export const NURSING_ROLES: Record<string, RoleDetail> = {
     credentialDistinction: 'LPN practice scope is defined by state nursing boards and requires supervision by an RN or licensed physician, differing from independent RN assessment responsibilities.',
     arrangements: ['Contract / Travel', 'Per-Diem / PRN', 'Temp-to-Hire', 'Direct Hire / Permanent'],
     complianceGuarantee: [
-      'Nursys primary-source licensing verification and criminal record clearances per facility requirements',
+      'Primary-source state nursing board licensing verification and criminal record clearances per facility requirements',
       'Clinical competency evaluation and screening coordinated in accordance with client policy and applicable law'
     ],
     relatedRoles: [
@@ -912,7 +912,7 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     qualifications: ['High School Diploma or technical trade school certificate', 'Demonstrated mechanical aptitude and blueprint reading ability', 'Lockout/Tagout (LOTO) and personal protective equipment (PPE) compliance'],
     credentialDistinction: 'Specific positions require NIMS certifications, AWS welding credentials, or certified precision trade training.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['Safety orientation, mechanical aptitude screening, W-2 and 1099 payroll coordination'],
+    complianceGuarantee: ['Safety orientation, mechanical aptitude screening, and onboarding coordination per client policy'],
     relatedRoles: [
       { title: 'Production Staffing', href: '/light-industrial-staffing/production-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
@@ -939,7 +939,7 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
       { title: 'Manufacturing Staffing', href: '/light-industrial-staffing/manufacturing-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
     ],
-    faqs: [{ q: 'How does USAMont ensure low turnover on production shifts?', a: 'Our dedicated on-site coordinators, competitive W-2 payroll, and active retention programs reduce turnover rates.' }]
+    faqs: [{ q: 'How does USAMont support retention on production shifts?', a: 'Dedicated account coordinators, transparent shift scheduling, and clear pre-assignment expectations help stabilize shift attendance.' }]
   },
   'logistics-staffing': {
     slug: 'logistics-staffing',
@@ -978,7 +978,7 @@ export const LIGHT_INDUSTRIAL_SECTORS: Record<string, RoleDetail> = {
     qualifications: ['OSHA Forklift Certification', 'Experience in high-volume distribution facilities', 'Meet site safety and screening requirements'],
     credentialDistinction: 'Industrial high-bay equipment operations require verified equipment-specific certifications.',
     arrangements: ['Contract / Travel', 'Temp-to-Hire', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['Safety record verification, screening per site policy, W-2 payroll administration'],
+    complianceGuarantee: ['Safety record verification and background screening coordinated per site policy'],
     relatedRoles: [
       { title: 'Logistics Staffing', href: '/light-industrial-staffing/logistics-staffing/' },
       { title: 'Warehouse Staffing', href: '/light-industrial-staffing/warehouse-staffing/' }
@@ -1003,7 +1003,7 @@ export const EDUCATION_SPECIALTIES: Record<string, RoleDetail> = {
     qualifications: ['Accredited Bachelor\'s or Master\'s degree in Special Education', 'Active State Teaching License with Special Education Endorsement', 'FBI/DOJ Fingerprint Background Clearance', 'Demonstrated IEP writing competency'],
     credentialDistinction: 'State teaching certifications specify grade bands and disability categorical endorsements (e.g., General Curriculum, Adapted Curriculum).',
     arrangements: ['Contract / Travel', 'Direct Hire / Permanent'],
-    complianceGuarantee: ['100% primary-source state licensing verification and FBI background clearances'],
+    complianceGuarantee: ['Primary-source state licensing verification and FBI background clearances'],
     relatedRoles: [
       { title: 'Classroom Support & Paraprofessionals', href: '/education-staffing/classroom-support-staffing/' },
       { title: 'School-Based Therapy', href: '/education-staffing/therapy-staffing/' }

@@ -15,7 +15,7 @@ if (!slug) {
 
 const job = await fetchJobBySlug(slug);
 
-if (!job || !job.is_active) {
+if (!job || !job.is_active || (job.status && job.status !== 'published')) {
   return Astro.redirect('/jobs/');
 }
 

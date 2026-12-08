@@ -113,31 +113,7 @@ export function initGsapAnimations() {
     }
 
     // -------------------------------------------------------------------------
-    // 3. LIVE ROLLING NUMERICAL COUNTERS
-    // -------------------------------------------------------------------------
-    const counterElements = document.querySelectorAll<HTMLElement>('[data-counter]');
-    counterElements.forEach((counter) => {
-      const targetVal = parseFloat(counter.getAttribute('data-counter') || '0');
-      const suffix = counter.getAttribute('data-counter-suffix') || '';
-      const counterObj = { val: 0 };
-
-      gsap.to(counterObj, {
-        val: targetVal,
-        duration: 1.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: counter,
-          start: 'top 90%',
-          once: true
-        },
-        onUpdate: () => {
-          counter.textContent = `${Math.floor(counterObj.val)}${suffix}`;
-        }
-      });
-    });
-
-    // -------------------------------------------------------------------------
-    // 4. SET INITIAL HIDDEN STATES FOR SCROLL REVEALS
+    // 3. SET INITIAL HIDDEN STATES FOR SCROLL REVEALS
     // -------------------------------------------------------------------------
     const setIfExists = (selector: string, vars: gsap.TweenVars) => {
       const els = document.querySelectorAll(selector);

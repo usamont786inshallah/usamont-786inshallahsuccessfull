@@ -6,11 +6,11 @@ import { ArrowRight, Check, ChevronRight, Shield, Award, Users } from 'lucide-re
 const categories = Object.values(PROFESSIONAL_CATEGORIES);
 
 const disciplinePhotos = [
-  'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80',
-  'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+  '/images/showcase/special-ed-teacher.jpg',
+  '/images/education/slp-therapy.jpg',
+  '/images/education/occupational-therapist.jpg',
+  '/images/education/school-psychologist.jpg',
+  '/images/education/bcba-rbt-parapro.jpg',
 ];
 
 const categoryColorStyles = [
@@ -86,7 +86,7 @@ const breadcrumbSchema = {
                   Discipline 0{idx + 1}
                 </span>
                 <span class="text-xs text-gray-400">•</span>
-                <span class="text-xs text-[#475569] font-semibold">100% W-2 Placement Model</span>
+                <span class="text-xs text-[#475569] font-semibold">Contract &amp; Full-Time Placement</span>
               </div>
 
               <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl text-[#012150] font-bold">
@@ -121,11 +121,13 @@ const breadcrumbSchema = {
             </div>
 
             <div class="lg:col-span-5 space-y-4">
-              <div class="overflow-hidden rounded-2xl border-2 border-white shadow-md bg-white">
+              <div class="overflow-hidden rounded-2xl border-2 border-white shadow-md bg-white aspect-[4/3]">
                 <img 
                   src={disciplinePhotos[idx % disciplinePhotos.length]} 
                   alt={`${cat.name} professional in educational environment`}
-                  class="w-full h-56 sm:h-64 object-cover hover:scale-105 transition-transform duration-300"
+                  width="1000"
+                  height="750"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>

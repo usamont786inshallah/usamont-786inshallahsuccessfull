@@ -292,7 +292,7 @@ export default function ContactForm() {
             className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FBFAF8] text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#012150]/20"
           >
             <option value="Staffing Requirement Inquiry">Staffing Requirement Inquiry</option>
-            <option value="Candidate Career Inquiry">Candidate Career Inquiry (W-2 / 1099)</option>
+            <option value="Candidate Career Inquiry">Candidate Career Inquiry</option>
             <option value="Credentialing & Licensure">Licensing / Credentialing Question</option>
             <option value="General Partnership">General Partnership</option>
           </select>

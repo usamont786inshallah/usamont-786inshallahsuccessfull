@@ -27,11 +27,15 @@ const breadcrumbSchema = {
           <span class="uppercase tracking-wider">LEGAL AGREEMENT & SERVICE TERMS</span>
         </div>
         <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-[#012150] font-bold tracking-tight">
-          Terms & Conditions
+          Terms &amp; Conditions
         </h1>
         <p class="mt-4 text-sm text-[#475569] leading-relaxed">
-          Last updated: June 2025 • Governing the USAMont website and workforce services.
+          Entity: <strong>{SITE_METADATA.name}</strong> • {SITE_METADATA.address.full} • Contact:{' '}
+          <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>
         </p>
+        <div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+          <strong>Draft Legal Template Notice:</strong> These Terms &amp; Conditions are provided as a standardized website template and are awaiting final corporate counsel review.
+        </div>
       </div>
     </div>
   </section>
@@ -150,7 +154,8 @@ const breadcrumbSchema = {
       <div>
         <h2 class="text-xl sm:text-2xl font-bold text-[#012150] mb-3">Contact</h2>
         <p>
-          Questions about these Terms? Email us at <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>.
+          USAMont — {SITE_METADATA.address.full}. Questions about these Terms? Email us at{' '}
+          <a href={`mailto:${SITE_METADATA.primaryEmail}`} class="text-[#BC0605] underline font-semibold">{SITE_METADATA.primaryEmail}</a>.
         </p>
       </div>
 

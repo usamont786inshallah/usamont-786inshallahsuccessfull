@@ -48,7 +48,7 @@ const EMPTY_JOB_FORM: EditableJobForm = {
   state: 'TX',
   zip_code: '',
   location_display: '',
-  employment_type: 'W-2 / 1099 Contract',
+  employment_type: 'Contract Staffing',
   contract_duration: 'Full Academic Year',
   schedule: 'Monday – Friday, 37.5 hrs/wk',
   salary_range_display: '',
@@ -144,7 +144,7 @@ export default function JobPosterPortal({ initialJobs, currentUser }: JobPosterP
       state: job.state || 'TX',
       zip_code: job.zip_code || '',
       location_display: job.location_display || '',
-      employment_type: job.employment_type || 'W-2 / 1099 Contract',
+      employment_type: job.employment_type || 'Contract Staffing',
       contract_duration: job.contract_duration || 'Contract Assignment',
       schedule: job.schedule || job.shift_hours || '',
       salary_range_display: job.salary_range_display || '',
@@ -676,17 +676,15 @@ export default function JobPosterPortal({ initialJobs, currentUser }: JobPosterP
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#012150] block">Employment / Tax Type</label>
+                  <label className="text-xs font-semibold text-[#012150] block">Employment Type</label>
                   <select
                     value={editingForm.employment_type}
                     onChange={(e) => setEditingForm((prev) => ({ ...prev, employment_type: e.target.value }))}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-[#0F172A]"
                   >
-                    <option value="W-2 / 1099 Contract">W-2 or 1099 Contract</option>
-                    <option value="W-2 Direct Contract">W-2 Direct Contract</option>
-                    <option value="1099 Independent Contractor">1099 Independent Contractor</option>
-                    <option value="Full-Time">Full-Time</option>
-                    <option value="Part-Time">Part-Time</option>
+                    <option value="Contract Staffing">Contract Staffing</option>
+                    <option value="Full-Time Placement">Full-Time Placement</option>
+                    <option value="Per Diem / Temporary Staffing">Per Diem / Temporary Staffing</option>
                     <option value="Temp-to-Hire">Temp-to-Hire</option>
                   </select>
                 </div>
@@ -697,7 +695,7 @@ export default function JobPosterPortal({ initialJobs, currentUser }: JobPosterP
                     type="text"
                     value={editingForm.salary_range_display}
                     onChange={(e) => setEditingForm((prev) => ({ ...prev, salary_range_display: e.target.value }))}
-                    placeholder="e.g. $48 – $58 / hour (W-2 or 1099)"
+                    placeholder="e.g. $48 – $58 / hour"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-[#0F172A]"
                   />
                 </div>

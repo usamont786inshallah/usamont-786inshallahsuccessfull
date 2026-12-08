@@ -102,7 +102,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
           ? rawJob.industry
           : 'education',
         category: sanitizeText(rawJob.category, 60) || 'special_education',
-        employment_type: sanitizeText(rawJob.employment_type, 80) || 'W-2 / 1099 Contract',
+        employment_type: sanitizeText(rawJob.employment_type, 80) || 'Contract Staffing',
         state,
         city,
         zip_code,

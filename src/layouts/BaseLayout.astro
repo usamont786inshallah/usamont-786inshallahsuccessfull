@@ -38,7 +38,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
 // High-Authority Knowledge Graph Organization & WebSite Schema
 const baseOrgSchema = {
   '@context': 'https://schema.org',
-  '@type': ['EmploymentAgency', 'EducationalOrganization'],
+  '@type': ['EmploymentAgency', 'Organization'],
   '@id': `${SITE_METADATA.domain}/#organization`,
   name: SITE_METADATA.name,
   legalName: SITE_METADATA.legalName,
@@ -83,7 +83,7 @@ const baseWebSiteSchema = {
   '@type': 'WebSite',
   '@id': `${SITE_METADATA.domain}/#website`,
   url: SITE_METADATA.domain,
-  name: 'USAMont Education Staffing',
+  name: `${SITE_METADATA.name} — ${SITE_METADATA.tagline}`,
   publisher: {
     '@id': `${SITE_METADATA.domain}/#organization`
   }

@@ -47,7 +47,7 @@ export const POST: APIRoute = async ({ request }) => {
     const end_date = sanitizeText(body.end_date, 30);
     const hours_per_week = sanitizeText(body.hours_per_week, 80);
     const hours_per_day = sanitizeText(body.hours_per_day, 80);
-    const tax_model = sanitizeText(body.tax_model, 120) || 'W-2 & 1099 Flexible';
+    const tax_model = sanitizeText(body.tax_model, 120) || 'Contract Staffing';
     const contract_duration = sanitizeText(body.contract_duration, 100) || 'Contract Assignment';
     const work_arrangement = sanitizeText(body.work_arrangement, 100) || 'On-site';
     const schedule_type = sanitizeText(body.schedule_type, 80) || 'Full-time';

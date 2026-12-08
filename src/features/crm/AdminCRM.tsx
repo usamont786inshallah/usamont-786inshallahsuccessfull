@@ -665,12 +665,12 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                   location_display: 'Houston, TX (School-Based)',
                   contract_duration: 'Full Academic Year',
                   schedule: 'Monday – Friday, 37.5 hrs/wk',
-                  salary_range_display: '$48 – $58 / hour (W2)',
+                  salary_range_display: '$48 – $58 / hour (Contract)',
                   description: '',
                   responsibilities: ['Support student IEP goals and academic accommodations', 'Collaborate with multidisciplinary team and campus staff'],
                   requirements: ['Relevant state license or verifiable credential', 'Clean background and fingerprint clearance'],
                   certifications_required: ['Active State License / Certification'],
-                  benefits: ['Weekly W-2 or 1099 direct deposit', 'Dedicated coordinator support'],
+                  benefits: ['Weekly direct deposit payroll', 'Dedicated coordinator support'],
                   is_active: true,
                   is_featured: false
                 });
@@ -1109,7 +1109,7 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                             <div className="text-[11px] text-slate-500">{job.employment_type}</div>
                           </td>
                           <td className="py-3 px-4 font-semibold text-emerald-700">
-                            {job.salary_range_display || 'Hourly W2'}
+                            {job.salary_range_display || 'Hourly Contract Rate'}
                           </td>
                           <td className="py-3 px-4 text-slate-600">
                             {job.schedule}
@@ -1661,7 +1661,7 @@ export default function AdminCRM({ initialData, currentUser }: AdminCRMProps) {
                     type="text"
                     value={editingJob.salary_range_display || ''}
                     onChange={(e) => setEditingJob(prev => ({ ...prev, salary_range_display: e.target.value }))}
-                    placeholder="e.g. $55 – $65 / hour (W2 Direct)"
+                    placeholder="e.g. $55 – $65 / hour (Contract)"
                     className="w-full px-3 py-2 rounded border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#012150]"
                   />
                 </div>

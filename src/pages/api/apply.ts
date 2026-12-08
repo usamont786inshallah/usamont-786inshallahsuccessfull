@@ -45,7 +45,7 @@ export const POST: APIRoute = async ({ request }) => {
     const primary_role = sanitizeText(formData.get('primary_role'), 160) || job_title;
     const years_of_experience = sanitizeText(formData.get('years_of_experience'), 60);
     const highest_education = sanitizeText(formData.get('highest_education'), 100);
-    const tax_preference = sanitizeText(formData.get('tax_preference'), 100) || 'W-2 Direct Payroll';
+    const tax_preference = sanitizeText(formData.get('tax_preference'), 100) || 'Contract Staffing';
     const licenses_held = sanitizeText(formData.get('licenses_held'), 300);
     const certifications_held = sanitizeText(formData.get('certifications_held'), 300);
     const availability_date = sanitizeText(formData.get('availability_date'), 30);

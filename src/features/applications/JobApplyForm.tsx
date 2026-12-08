@@ -21,7 +21,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
     preferred_work_location: job ? job.location_display : '',
     category: job ? job.category : 'special_education',
     primary_role: job ? job.title : '',
-    tax_preference: 'W-2 Direct Payroll',
+    tax_preference: 'Contract Staffing',
     years_of_experience: '3–5 years',
     highest_education: "Master's Degree",
     licenses_held: '',
@@ -178,7 +178,7 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
           Phone: formData.phone,
           State: formData.current_state,
           'Position Applied': job ? job.title : formData.primary_role,
-          'Payroll Preference': formData.tax_preference,
+          'Engagement Preference': formData.tax_preference,
           'Years Experience': formData.years_of_experience,
           'Licenses Held': formData.licenses_held || 'None',
           Certifications: formData.certifications_held || 'None',
@@ -464,16 +464,17 @@ export default function JobApplyForm({ job }: JobApplyFormProps) {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-charcoal block">Preferred Compensation Model</label>
+              <label className="text-xs font-semibold text-charcoal block">Preferred Engagement Type</label>
               <select
                 name="tax_preference"
                 value={formData.tax_preference}
                 onChange={handleInputChange}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-forest/30"
               >
-                <option value="W-2 Direct Payroll">W-2 Direct Payroll (Statutory Tax Withholding)</option>
-                <option value="1099 Independent Contractor">1099 Independent Contractor (Corporate / Specialty LLC)</option>
-                <option value="Open to Either Model">Open to Either (W-2 or 1099)</option>
+                <option value="Contract Staffing">Contract Staffing</option>
+                <option value="Full-Time Placement">Full-Time Placement</option>
+                <option value="Per Diem / Temporary Staffing">Per Diem / Temporary Staffing</option>
+                <option value="Open to All Arrangements">Open to All Arrangements</option>
               </select>
             </div>
 

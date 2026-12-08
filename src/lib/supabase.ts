@@ -47,7 +47,7 @@ const initialJobs: Job[] = [
     location_display: 'Charlotte, NC (School-Based)',
     contract_duration: 'Full Academic Year (2026–2027)',
     schedule: 'Monday – Friday, 37.5 hours/week',
-    salary_range_display: '$44 – $54 / hour (W2 Contract)',
+    salary_range_display: '$44 – $54 / hour (Contract)',
     description: 'Contract opportunity supporting mild-to-moderate K-8 students across resource pull-out and push-in instructional models. In this role, you will collaborate with general education faculty and school multidisciplinary teams to design and implement Individualized Education Programs (IEPs).',
     responsibilities: [
       'Develop, write, and monitor compliance for student IEP goals and progress metrics',
@@ -63,7 +63,7 @@ const initialJobs: Job[] = [
       'Satisfactory completion of comprehensive federal & state criminal background checks'
     ],
     certifications_required: ['North Carolina Teaching License (General Curriculum SPED)'],
-    benefits: ['Weekly W-2 or 1099 direct deposit payroll', 'Dedicated coordinator support', 'Streamlined onboarding'],
+    benefits: ['Weekly direct deposit payroll', 'Dedicated coordinator support', 'Streamlined onboarding'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-15',
@@ -80,7 +80,7 @@ const initialJobs: Job[] = [
     location_display: 'Phoenix, AZ (On-Site District Assignment)',
     contract_duration: 'Academic Year 2026–2027',
     schedule: 'Monday – Friday, 35 hours/week',
-    salary_range_display: '$52 – $62 / hour (W2 Contract)',
+    salary_range_display: '$52 – $62 / hour (Contract)',
     description: 'Immediate contract position for a licensed Speech-Language Pathologist providing comprehensive diagnostic and therapeutic speech-language services for elementary and middle school students.',
     responsibilities: [
       'Conduct speech, language, and pragmatic communication evaluations for students referred for special education',
@@ -95,7 +95,7 @@ const initialJobs: Job[] = [
       'Certificate of Clinical Competence (ASHA CCC-SLP) preferred; strong CF candidates considered'
     ],
     certifications_required: ['ASHA CCC-SLP', 'Arizona State SLP License', 'Arizona IVP Fingerprint Card'],
-    benefits: ['Competitive hourly W-2 or 1099 compensation', 'District onboarding coordination', 'Weekly direct deposit payroll'],
+    benefits: ['Competitive hourly compensation', 'District onboarding coordination', 'Weekly direct deposit payroll'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-01',
@@ -112,7 +112,7 @@ const initialJobs: Job[] = [
     location_display: 'Dallas, TX (Multi-Campus District Itinerant)',
     contract_duration: 'Full School Year',
     schedule: 'Monday – Friday, 37.5 hours/week',
-    salary_range_display: '$48 – $58 / hour (W2 Contract)',
+    salary_range_display: '$48 – $58 / hour (Contract)',
     description: 'Seeking an experienced school-based Occupational Therapist to provide evaluation and intervention services targeting fine motor, visual motor integration, sensory regulation, and self-care accessibility in the educational environment.',
     responsibilities: [
       'Perform functional school-based OT assessments and write objective evaluation reports',
@@ -144,7 +144,7 @@ const initialJobs: Job[] = [
     location_display: 'Metro Atlanta, GA (District Support)',
     contract_duration: 'Semester / Full Year Option',
     schedule: 'Monday – Friday, 40 hours/week',
-    salary_range_display: '$55 – $68 / hour (W2 Contract)',
+    salary_range_display: '$55 – $68 / hour (Contract)',
     description: 'Dynamic opportunity for a certified BCBA to conduct Functional Behavior Assessments (FBAs), author Behavior Intervention Plans (BIPs), and mentor classroom paraprofessionals across specialized autism and emotional support programs.',
     responsibilities: [
       'Conduct Functional Behavior Assessments (FBAs) and structured behavioral observations',
@@ -159,7 +159,7 @@ const initialJobs: Job[] = [
       'Strong interpersonal communication and clinical documentation skills'
     ],
     certifications_required: ['BACB Board Certified Behavior Analyst (BCBA)'],
-    benefits: ['Dedicated administrative coordinator', 'Weekly direct deposit (W-2 or 1099)'],
+    benefits: ['Dedicated administrative coordinator', 'Weekly direct deposit payroll'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-08-20',
@@ -176,7 +176,7 @@ const initialJobs: Job[] = [
     location_display: 'Columbus, OH (District Assignment)',
     contract_duration: 'Full Academic Year',
     schedule: 'Monday – Friday, 35 hours/week',
-    salary_range_display: '$50 – $64 / hour (W2 Contract)',
+    salary_range_display: '$50 – $64 / hour (Contract)',
     description: 'Dedicated school psychologist needed to execute comprehensive psychoeducational assessments, determine special education eligibility, and consult with intervention assistance teams.',
     responsibilities: [
       'Administer cognitive, academic, and behavioral evaluation batteries (WISC-V, Woodcock-Johnson, BASC-3)',
@@ -208,7 +208,7 @@ const initialJobs: Job[] = [
     location_display: 'Denver, CO (Elementary School)',
     contract_duration: 'Academic Year 2026–2027',
     schedule: 'Monday – Friday, 32.5 hours/week',
-    salary_range_display: '$22 – $27 / hour (W2 Contract)',
+    salary_range_display: '$22 – $27 / hour (Contract)',
     description: 'Rewarding school-based position providing 1-on-1 and small group instructional and behavioral support for students with autism and developmental disabilities under teacher supervision.',
     responsibilities: [
       'Assist lead special education teacher in executing small group instruction and guided learning',
@@ -241,7 +241,7 @@ const initialJobs: Job[] = [
     location_display: 'Atlanta, GA (Metro Hospital System)',
     contract_duration: '13-Week Contract Assignment',
     schedule: '3x12-Hour Night Shifts (7 PM – 7 AM)',
-    salary_range_display: '$62 – $74 / hour (W2 Direct)',
+    salary_range_display: '$62 – $74 / hour (Contract)',
     description: 'Immediate acute care travel/contract opportunity for an experienced ICU Registered Nurse. You will provide intensive bedside care to high-acuity medical and surgical patients requiring hemodynamic monitoring and mechanical ventilation.',
     responsibilities: [
       'Manage multiple vasoactive infusions, arterial lines, and invasive hemodynamic monitors',
@@ -254,7 +254,7 @@ const initialJobs: Job[] = [
       'Minimum 2 years of recent acute hospital ICU nursing experience'
     ],
     certifications_required: ['Georgia RN License / eNLC', 'AHA BLS', 'AHA ACLS'],
-    benefits: ['Weekly W-2 or 1099 direct deposit', 'Dedicated staffing coordinator', 'Travel or local assignment options'],
+    benefits: ['Weekly direct deposit', 'Dedicated staffing coordinator', 'Travel or local assignment options'],
     is_active: true,
     is_featured: true,
     application_deadline: '2026-09-01',
@@ -272,7 +272,7 @@ const initialJobs: Job[] = [
     location_display: 'Dallas, TX (DFW Distribution Hub)',
     contract_duration: 'Ongoing / Temp-to-Hire (90 Days)',
     schedule: 'Monday – Friday, 1st Shift (7 AM – 3:30 PM)',
-    salary_range_display: '$21 – $25 / hour (W2 Direct)',
+    salary_range_display: '$21 – $25 / hour (Temp-to-Hire)',
     description: 'High-volume logistics distribution center seeking certified forklift operators for reach trucks, sit-down forklifts, and RF-scanner order replenishment.',
     responsibilities: [
       'Safely operate reach trucks and sit-down electric forklifts in compliance with OSHA standards',

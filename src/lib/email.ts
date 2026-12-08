@@ -297,7 +297,7 @@ export async function sendStaffingRequestNotifications(data: {
       'Target End Date': data.end_date || 'Full Term',
       'Hours Per Week': data.hours_per_week || 'Standard Full-Time',
       'Hours Per Day': data.hours_per_day || 'Standard Shift',
-      'Payroll & Tax Framework': data.tax_model || 'W-2 / 1099 Flexible',
+      'Engagement Arrangement': data.tax_model || 'Contract Staffing',
       'Engagement Model': `${data.contract_duration || 'Contract Assignment'} • ${data.work_arrangement || 'On-site'}`,
       'Schedule Type': data.schedule_type || 'Full-time',
       'Requested Positions & Requirements': positionsDetailString,
@@ -407,7 +407,7 @@ export async function sendApplicationNotifications(data: {
       'Position Applied': data.job_title,
       'Industry Vertical': data.industry || 'General',
       'Location / State': data.current_state || 'N/A',
-      'Tax / Payroll Preference': data.tax_preference || 'W-2 Direct Payroll',
+      'Preferred Engagement': data.tax_preference || 'Contract Staffing',
       'Licenses Held': data.licenses_held || 'None specified',
       Certifications: data.certifications_held || 'None specified',
       'Experience Level': data.years_of_experience || 'N/A',
@@ -445,7 +445,7 @@ export async function sendApplicationNotifications(data: {
       <p style="margin: 0 0 8px 0;"><strong>Candidate:</strong> ${data.candidate_name}</p>
       <p style="margin: 0 0 8px 0;"><strong>Email / Phone:</strong> ${data.email} / ${data.phone || 'N/A'}</p>
       <p style="margin: 0 0 8px 0;"><strong>State:</strong> ${data.current_state || 'N/A'}</p>
-      <p style="margin: 0 0 8px 0;"><strong>Payroll Model:</strong> ${data.tax_preference || 'W-2 Direct Payroll'}</p>
+      <p style="margin: 0 0 8px 0;"><strong>Engagement Preference:</strong> ${data.tax_preference || 'Contract Staffing'}</p>
       <p style="margin: 0 0 8px 0;"><strong>Licenses:</strong> ${data.licenses_held || 'None specified'}</p>
       <p style="margin: 0;"><strong>Resume File:</strong> ${data.resume_file_name || 'Not uploaded'}</p>
     </div>
