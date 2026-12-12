@@ -12,7 +12,7 @@ export const SITE_METADATA = {
   educationEmail: 'info@usamont.com',
   healthcareEmail: 'info@usamont.com',
   industrialEmail: 'info@usamont.com',
-  phonePlaceholder: '(800) 555-8726',
+  linkedinUrl: 'https://www.linkedin.com/company/usamont',
   hours: 'Monday – Friday, 8:00 AM – 5:00 PM EST',
   address: {
     street: '3306 S FRY RD APT 1013',

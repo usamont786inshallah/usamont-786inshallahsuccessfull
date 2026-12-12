@@ -30,28 +30,41 @@ const breadcrumbSchema = {
     </div>
   </div>
 
-  {/* Hero Section */}
-  <section class="py-20 lg:py-28 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+  {/* Hero & Top Wide Classroom Banner */}
+  <section class="py-16 lg:py-24 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
       <div class="max-w-3xl space-y-4">
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
-          Where We Work
+          See How We Help
         </p>
         <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.1] font-bold text-[#012150] tracking-tight">
-          Connecting Good Workplaces with the <span class="text-[#BC0605]">People Who Keep Them Moving</span>
+          Qualified Talent. Dependable Service. <span class="text-[#BC0605]">Lasting Partnerships.</span>
         </h1>
         <p class="text-base sm:text-lg text-[#475569] leading-relaxed font-normal max-w-[62ch]">
-          We support K–12 schools, healthcare facilities, and light industrial operations with thoughtful screening, state license checks, and responsive local coordination.
+          USAMONT connects people with meaningful careers and helps schools, healthcare facilities, and industrial workplaces build stronger teams. Through dependable staffing and lasting partnerships, we help people and organizations grow.
         </p>
+      </div>
+
+      {/* Wide Editorial Classroom Banner */}
+      <div class="w-full overflow-hidden rounded-xl bg-slate-100 aspect-[16/7] sm:aspect-[21/9]">
+        <img
+          src="/images/education/bcba-rbt-parapro.webp"
+          alt="Educator working closely with a young student at a bright classroom table"
+          width="1400"
+          height="600"
+          class="w-full h-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </section>
 
-  {/* Three Industry Split Rows (Clean Unboxed Editorial Bands) */}
+  {/* Three Industry Deep-Dive Sections */}
   <section class="py-20 lg:py-28 bg-white text-left">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
       
-      {/* 1. Education Staffing */}
+      {/* 1. Education Staffing (Distinct Classroom Image — No Duplication of Front-Page Hero) */}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div class="lg:col-span-6 space-y-4 max-w-[62ch]">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">K–12 Classrooms &amp; Therapy</p>
@@ -73,8 +86,8 @@ const breadcrumbSchema = {
         </div>
         <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
           <img 
-            src="/images/showcase/special-ed-teacher.webp" 
-            alt="Special educator guiding elementary students at a bright classroom table"
+            src="/images/education/slp-therapy.webp" 
+            alt="Speech-language pathologist guiding an elementary student in a sunlit classroom"
             width="1000"
             height="625"
             decoding="async"
@@ -98,12 +111,12 @@ const breadcrumbSchema = {
           />
         </div>
         <div class="lg:col-span-6 order-1 lg:order-2 space-y-4 max-w-[62ch]">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Hospitals &amp; Clinics</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Hospitals &amp; Specialty Care</p>
           <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#012150]">
             Healthcare Staffing
           </h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Supplying hospitals, surgery centers, and rehabilitation clinics with licensed Registered Nurses, Nurse Practitioners, LPNs, and allied health clinicians whose credentials are verified at the source.
+            Helping hospitals, clinics and specialized care facilities address workforce shortages with qualified nursing and allied health professionals, supported by comprehensive screening and responsive staffing coordination.
           </p>
           <div class="pt-3 flex flex-wrap items-center gap-5">
             <a href="/healthcare-staffing/" class="btn-red py-3.5 px-6 text-xs font-bold inline-flex items-center gap-2">
@@ -120,12 +133,12 @@ const breadcrumbSchema = {
       {/* 3. Light Industrial Staffing */}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-16 border-t border-[#E2E8F0]">
         <div class="lg:col-span-6 space-y-4 max-w-[62ch]">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Warehouses &amp; Production</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Manufacturing &amp; Supply Chain Operations</p>
           <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#012150]">
             Light Industrial Staffing
           </h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Providing dependable, safety-trained associates, forklift operators, assembly technicians, and shipping teams for busy fulfillment centers and manufacturing plants.
+            Supporting manufacturing, warehousing and distribution operations with carefully screened personnel to enhance productivity, maintain operational continuity and meet evolving workforce demands.
           </p>
           <div class="pt-3 flex flex-wrap items-center gap-5">
             <a href="/light-industrial-staffing/" class="btn-navy py-3.5 px-6 text-xs font-bold inline-flex items-center gap-2">

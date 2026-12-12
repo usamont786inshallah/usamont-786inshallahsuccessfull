@@ -1,148 +1,197 @@
 ---
 import { SITE_METADATA } from '@/lib/constants';
-
-const currentYear = new Date().getFullYear();
+import {
+  Mail,
+  MapPin,
+  ShieldCheck,
+  GraduationCap,
+  Stethoscope,
+  Factory,
+  Linkedin
+} from 'lucide-react';
 ---
 
-<footer class="w-full bg-[#012150] text-[#FBFAF8] border-t border-[#001637] mt-24">
-  <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 pb-14 border-b border-[#FBFAF8]/15">
-      
-      {/* Brand & Mission Column */}
-      <div class="lg:col-span-2 pr-0 lg:pr-8 flex flex-col justify-between space-y-6 text-left">
-        <div class="space-y-4">
-          <a href="/" class="inline-flex items-center group focus:outline-none py-1">
-            <img 
-              src="/images/logo-white.png?v=3" 
-              alt="USAMont Talent & Workforce Solutions" 
-              class="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.01]" 
-              width="155"
-              height="56"
-            />
-          </a>
+<footer class="w-full bg-[#012150] text-[#FBFAF8] border-t border-[#001637] mt-20">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-10">
 
-          <p class="text-sm text-[#FBFAF8]/85 max-w-md leading-relaxed font-normal">
-            USAMont connects American schools, healthcare facilities, and operations teams with dependable, carefully vetted people across the country.
-          </p>
+    {/* 4-Column Desktop Footer Grid */}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-14 text-left">
 
-          <div class="pt-2 text-xs text-[#FBFAF8]/80 space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-[#D0DBEC] font-semibold">Direct Desk:</span>
-              <a href="mailto:info@usamont.com" class="text-[#FBFAF8] hover:text-[#BC0605] hover:underline underline-offset-2 transition-colors">info@usamont.com</a>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-[#D0DBEC] font-semibold">Phone:</span>
-              <span class="text-[#FBFAF8]">{SITE_METADATA.phonePlaceholder}</span>
-            </div>
-            <div class="flex items-start gap-2 pt-1">
-              <span class="text-[#D0DBEC] font-semibold shrink-0">Office:</span>
-              <span class="text-[#FBFAF8]">{SITE_METADATA.address.full}</span>
-            </div>
-          </div>
-        </div>
+      {/* Column 1: Brand Logo & Email-Only Contact Info (vertical hairline on desktop) */}
+      <div class="lg:col-span-4 lg:pr-10 lg:border-r lg:border-[#FBFAF8]/15 flex flex-col justify-start space-y-6">
+        <a href="/" class="inline-flex items-center group focus:outline-none py-1">
+          <img
+            src="/images/logo-white.png?v=3"
+            alt="USAMont — Talent & Workforce Solutions"
+            class="h-14 sm:h-16 w-auto object-contain transition-transform group-hover:scale-[1.01]"
+            width="200"
+            height="72"
+            loading="lazy"
+          />
+        </a>
 
-        <div class="pt-1">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/10 text-xs text-[#D0DBEC] border border-white/15">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#BC0605]"></span>
-            <span>Primary-Source Credential &amp; Privacy Standards</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Staffing Disciplines */}
-      <div class="text-left">
-        <h4 class="text-xs font-bold text-[#FBFAF8] uppercase tracking-wider mb-4">
-          Education &amp; Clinical
-        </h4>
-        <ul class="space-y-2.5 text-xs text-[#FBFAF8]/80">
-          <li>
-            <a href="/education-staffing/special-education-staffing/" class="hover:text-white transition-colors">Special Education Teachers</a>
-          </li>
-          <li>
-            <a href="/education-staffing/therapy-staffing/" class="hover:text-white transition-colors">Speech-Language Pathology (SLP)</a>
-          </li>
-          <li>
-            <a href="/education-staffing/therapy-staffing/" class="hover:text-white transition-colors">Occupational &amp; Physical Therapy</a>
-          </li>
-          <li>
-            <a href="/education-staffing/behavioral-staffing/" class="hover:text-white transition-colors">Behavioral Specialists (BCBA/RBT)</a>
-          </li>
-          <li>
-            <a href="/education-staffing/school-psychology-staffing/" class="hover:text-white transition-colors">School Psychology &amp; Testing</a>
-          </li>
-          <li>
-            <a href="/education-staffing/classroom-support-staffing/" class="hover:text-white transition-colors">Paraprofessionals &amp; Aides</a>
-          </li>
-          <li class="pt-2">
-            <a href="/education-staffing/" class="text-xs font-bold text-[#BC0605] hover:underline">
-              Explore Education Staffing &rarr;
+        <div class="space-y-3.5 text-sm text-[#FBFAF8]/90">
+          <div class="flex items-start gap-3">
+            <Mail class="w-4 h-4 text-[#BC0605] shrink-0 mt-0.5" />
+            <a href="mailto:info@usamont.com" class="hover:text-white hover:underline underline-offset-4 transition-colors font-medium">
+              info@usamont.com
             </a>
-          </li>
-        </ul>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <MapPin class="w-4 h-4 text-[#BC0605] shrink-0 mt-0.5" />
+            <span class="text-[#FBFAF8]/85 leading-relaxed">
+              3306 S FRY ROAD APT 1013,<br />
+              KATY, TX 77450
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <Linkedin class="w-4 h-4 text-[#D0DBEC] shrink-0" />
+            <a
+              href={SITE_METADATA.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-[#D0DBEC] hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              Connect with us on LinkedIn
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* For Districts & Schools */}
-      <div class="text-left">
-        <h4 class="text-xs font-bold text-[#FBFAF8] uppercase tracking-wider mb-4">
-          For Employers
-        </h4>
-        <ul class="space-y-2.5 text-xs text-[#FBFAF8]/80">
-          <li>
-            <a href="/schools-districts/" class="hover:text-white transition-colors">How We Partner with Schools</a>
-          </li>
-          <li>
-            <a href="/how-it-works/" class="hover:text-white transition-colors">Our Hiring Process</a>
-          </li>
-          <li>
-            <a href="/request-staff/" class="hover:text-white transition-colors">Request Staffing Support</a>
-          </li>
-          <li>
-            <a href="/contact/" class="hover:text-white transition-colors">Start a Conversation</a>
-          </li>
-          <li>
-            <a href="/healthcare-staffing/" class="hover:text-white transition-colors">Healthcare Staffing</a>
-          </li>
-          <li>
-            <a href="/light-industrial-staffing/" class="hover:text-white transition-colors">Light Industrial Staffing</a>
-          </li>
-        </ul>
+      {/* Column 2: Industries We Serve & Staffing Solutions */}
+      <div class="lg:col-span-3 space-y-8">
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+            Industries We Serve
+          </h4>
+          <span class="block w-8 h-[2px] bg-[#BC0605] mt-2 mb-4"></span>
+          <ul class="space-y-2.5 text-sm text-[#FBFAF8]/85">
+            <li>
+              <a href="/education-staffing/" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+                <GraduationCap class="w-4 h-4 text-[#D0DBEC]/80 shrink-0" />
+                <span>Education Staffing</span>
+              </a>
+            </li>
+            <li>
+              <a href="/healthcare-staffing/" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+                <Stethoscope class="w-4 h-4 text-[#D0DBEC]/80 shrink-0" />
+                <span>Healthcare Staffing</span>
+              </a>
+            </li>
+            <li>
+              <a href="/light-industrial-staffing/" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+                <Factory class="w-4 h-4 text-[#D0DBEC]/80 shrink-0" />
+                <span>Light Industrial Staffing</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+            Staffing Solutions
+          </h4>
+          <span class="block w-8 h-[2px] bg-[#BC0605] mt-2 mb-4"></span>
+          <ul class="space-y-2 text-sm text-[#FBFAF8]/85">
+            <li>
+              <a href="/staffing-solutions/" class="hover:text-white transition-colors">Contract Staffing</a>
+            </li>
+            <li>
+              <a href="/staffing-solutions/" class="hover:text-white transition-colors">Direct-Hire Placement</a>
+            </li>
+            <li>
+              <a href="/staffing-solutions/" class="hover:text-white transition-colors">Per Diem Staffing</a>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      {/* Company & Trust */}
-      <div class="text-left">
-        <h4 class="text-xs font-bold text-[#FBFAF8] uppercase tracking-wider mb-4">
-          Company & Careers
+      {/* Column 3: For Employers & For Job Seekers */}
+      <div class="lg:col-span-3 space-y-8">
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+            For Employers
+          </h4>
+          <span class="block w-8 h-[2px] bg-[#BC0605] mt-2 mb-4"></span>
+          <ul class="space-y-2 text-sm text-[#FBFAF8]/85">
+            <li>
+              <a href="/about/" class="hover:text-white transition-colors">Why USAMont</a>
+            </li>
+            <li>
+              <a href="/how-it-works/" class="hover:text-white transition-colors">Our Recruitment Process</a>
+            </li>
+            <li>
+              <a href="/request-staff/" class="hover:text-white transition-colors">Request Talent</a>
+            </li>
+            <li>
+              <a href="/disclaimer/" class="hover:text-white transition-colors">Quality &amp; Compliance</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+            For Job Seekers
+          </h4>
+          <span class="block w-8 h-[2px] bg-[#BC0605] mt-2 mb-4"></span>
+          <ul class="space-y-2 text-sm text-[#FBFAF8]/85">
+            <li>
+              <a href="/careers/" class="hover:text-white transition-colors">Explore Careers</a>
+            </li>
+            <li>
+              <a href="/jobs/" class="hover:text-white transition-colors">Search Open Positions</a>
+            </li>
+            <li>
+              <a href="/apply/" class="hover:text-white transition-colors">Join Our Talent Network</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Column 4: Our Company */}
+      <div class="lg:col-span-2">
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+          Our Company
         </h4>
-        <ul class="space-y-2.5 text-xs text-[#FBFAF8]/80">
+        <span class="block w-8 h-[2px] bg-[#BC0605] mt-2 mb-4"></span>
+        <ul class="space-y-2.5 text-sm text-[#FBFAF8]/85">
           <li>
             <a href="/about/" class="hover:text-white transition-colors">About USAMont</a>
           </li>
           <li>
-            <a href="/careers/" class="hover:text-white transition-colors">Careers &amp; Open Roles</a>
+            <a href="/about/#philosophy" class="hover:text-white transition-colors">Vision, Mission &amp; Values</a>
           </li>
           <li>
-            <a href="/jobs/" class="hover:text-white transition-colors">Active Job Board</a>
+            <a href="/about/#commitments" class="hover:text-white transition-colors">Our Core Commitments</a>
           </li>
           <li>
-            <a href="/resources/" class="hover:text-white transition-colors">Staffing Insights & Articles</a>
+            <a href="/contact/" class="hover:text-white transition-colors">Contact Us</a>
           </li>
         </ul>
       </div>
 
     </div>
 
-    {/* Bottom Bar: Copyright & Compliance */}
-    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FBFAF8]/60 text-left">
-      <div>
-        <span>© {currentYear} USAMont — Talent & Workforce Solutions. Equal Opportunity Employer.</span>
+    {/* Middle Trust & Legal Links Bar */}
+    <div class="border-t border-b border-[#FBFAF8]/15 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FBFAF8]/80 text-left">
+      <div class="flex items-center gap-2 font-medium text-[#FBFAF8]/90">
+        <ShieldCheck class="w-4 h-4 text-[#BC0605] shrink-0" />
+        <span>Committed to Quality, Compliance &amp; Ethical Recruitment</span>
       </div>
-      <div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
         <a href="/privacy-policy/" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span class="text-[#FBFAF8]/25">|</span>
         <a href="/terms-and-conditions/" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+        <span class="text-[#FBFAF8]/25">|</span>
         <a href="/disclaimer/" class="hover:text-white transition-colors">Disclaimer</a>
-        <a href="/contact/" class="hover:text-white transition-colors">Compliance Inquiries</a>
       </div>
+    </div>
+
+    {/* Bottom Copyright Bar */}
+    <div class="pt-5 text-center md:text-left text-xs text-[#FBFAF8]/60">
+      © 2026 USAMont. All Rights Reserved.
     </div>
 
   </div>

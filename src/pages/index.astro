@@ -2,12 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import RequestStaffForm from '@/features/staffing/RequestStaffForm';
 import { fetchPublishedJobs } from '@/lib/supabase';
-import { SITE_METADATA } from '@/lib/constants';
-import { 
-  ArrowRight, Check, ChevronRight, Briefcase, Shield, Clock, FileText, 
-  CheckCircle2, Building2, Users, GraduationCap, HeartHandshake, Sparkles,
-  Stethoscope, Factory, HardHat, Award, ArrowUpRight, MapPin
-} from 'lucide-react';
+import { ArrowRight, MapPin, Check } from 'lucide-react';
 
 const dbJobs = await fetchPublishedJobs();
 
@@ -46,124 +41,253 @@ const fallbackJobs = [
 
 const jobsList = (dbJobs && dbJobs.length > 0) ? dbJobs.slice(0, 3) : fallbackJobs;
 
-// Multi-Industry FAQ Schema for Homepage (AEO & Rich Results)
-const homeFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Which workplaces and roles does USAMont support?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'USAMont partners with organizations across K–12 Education (special educators, speech and occupational therapists, school psychologists, BCBAs, and paraprofessionals), Healthcare (Registered Nurses, Nurse Practitioners, LPNs, and allied health clinicians), and Light Industrial operations (warehouse associates, forklift operators, assembly technicians, and shipping teams).'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'What staffing arrangements does USAMont support?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'We coordinate Contract Staffing, Full-Time Placement, and Per Diem or Temporary Staffing tailored to each school, clinical facility, or warehouse schedule.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'How does USAMont check licenses and background credentials?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Candidates undergo primary-source license verification directly through state nursing boards, departments of education, and licensing registries, along with background screening conducted in accordance with your facility requirements and applicable law.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'How soon can our team expect a response after reaching out?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Our staffing coordinators respond promptly—typically within one business day—to talk through your schedule, role expectations, and timeline so we can introduce people who fit your team.'
-      }
-    }
-  ]
-};
+const healthcareTalentRoles = [
+  'Med-Surg RN',
+  'ICU RN',
+  'ER RN',
+  'Telemetry Nurse',
+  'PCU RN',
+  'CCU RN',
+  'Step-Down Unit Nurse',
+  'OR RN',
+  'PACU RN',
+  'Labor & Delivery Nurse',
+  'Radiologic Technologist',
+  'X-Ray Technologist',
+  'MRI Technologist',
+  'CT Technologist',
+  'CNA',
+  'Other Related Staff'
+];
+
+const educationTalentRoles = [
+  {
+    title: 'Special Education Teacher',
+    detail: 'Resource Room, Inclusion, Self-Contained, Mild/Moderate, Moderate/Severe, Extensive Support Needs, etc.'
+  },
+  {
+    title: 'Special Education Para-Professional and Teaching Assistant',
+    detail: ''
+  },
+  {
+    title: 'SLP, SLP-CF, SLP-A',
+    detail: ''
+  },
+  {
+    title: 'OT, COTA',
+    detail: ''
+  },
+  {
+    title: 'PT, PTA',
+    detail: ''
+  },
+  {
+    title: 'School Psychologist, School Social Worker, School Counselor',
+    detail: ''
+  },
+  {
+    title: 'General Education Teachers',
+    detail: 'Early Childhood Teacher, Preschool Teacher, Pre-K Teacher, Kindergarten Teacher, Elementary School Teacher, Primary School Teacher — All Subjects, ELA'
+  }
+];
 ---
 
 <BaseLayout 
-  title="USAMont — People-First Staffing for Education, Healthcare & Light Industrial"
-  description="From K–12 classrooms and patient care units to busy distribution floors, USAMont helps schools, healthcare facilities, and operations teams find dependable people who show up ready to contribute."
+  title="USAMont — Connecting Talent. Advancing Organizations"
+  description="USAMont connects people with meaningful careers and helps schools, healthcare facilities, and industrial workplaces build stronger teams through dependable staffing and lasting partnerships."
   preloadImage="/images/showcase/special-ed-teacher.webp"
-  jsonLd={homeFaqSchema}
 >
 
   {/* =========================================================================
-      1. HERO SECTION — WARM WHITE EDITORIAL SPLIT + CANDID PHOTOGRAPHY
+      1. HERO SECTION — HEADLINE + WIDE EDITORIAL CLASSROOM BANNER
   ========================================================================== */}
-  <section class="relative bg-[#FBFAF8] pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-[#E2E8F0]">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        {/* Left Column: Calm Editorial Typography + 2 Clean CTAs */}
-        <div class="lg:col-span-6 space-y-6 text-left">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
-            Katy, Texas • Nationwide Staffing Partner
-          </p>
+  <section class="relative bg-[#FBFAF8] pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-[#E2E8F0] text-left">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 lg:space-y-12">
 
-          <h1 data-gsap="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[52px] lg:leading-[1.1] text-[#012150] font-bold tracking-tight">
-            Connecting Good Organizations with the <span class="text-[#BC0605]">People Who Keep Them Moving</span>.
-          </h1>
+      <div class="max-w-4xl space-y-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
+          Katy, Texas • Nationwide Staffing Partner
+        </p>
 
-          <p data-gsap="hero-desc" class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-[62ch] font-normal">
-            From K–12 classrooms and patient care units to busy distribution floors, USAMont helps schools, healthcare facilities, and operations teams find dependable people who show up ready to contribute.
-          </p>
+        <h1 data-gsap="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[56px] lg:leading-[1.08] text-[#012150] font-bold tracking-tight">
+          Connecting Talent. <span class="text-[#BC0605]">Advancing Organizations</span>
+        </h1>
 
-          <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
-            <a data-gsap="hero-cta" data-magnetic href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap">
-              <span>Request Staffing Support</span>
-              <ArrowRight class="w-4 h-4" />
-            </a>
-            <a data-gsap="hero-cta" data-magnetic href="/industries/" class="btn-outline-navy py-4 px-6 text-sm font-bold whitespace-nowrap">
-              <span>See How We Help</span>
-            </a>
-          </div>
+        <p data-gsap="hero-desc" class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-[62ch] font-normal">
+          From K–12 classrooms and patient care units to busy distribution floors, USAMont helps schools, healthcare facilities, and operations teams find dependable people who show up ready to contribute.
+        </p>
 
-          <div class="pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#475569]">
-            <div>
-              <span class="font-bold text-[#012150] block">Education, Care &amp; Trades</span>
-              <span>Focused on practical fit</span>
-            </div>
-            <div>
-              <span class="font-bold text-[#012150] block">Checked at the Source</span>
-              <span>State licenses &amp; screening</span>
-            </div>
-            <div>
-              <span class="font-bold text-[#012150] block">Contract &amp; Full-Time</span>
-              <span>Built around your schedule</span>
-            </div>
-          </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+          <a data-gsap="hero-cta" data-magnetic href="/request-staff/" class="btn-red py-4 px-7 text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap">
+            <span>Request Staffing Support</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a data-gsap="hero-cta" data-magnetic href="#see-how-we-help" class="btn-outline-navy py-4 px-6 text-sm font-bold whitespace-nowrap">
+            <span>See How We Help</span>
+          </a>
         </div>
-
-        {/* Right Column: Large Candid Editorial Photograph (Zero Cluttering Badges) */}
-        <div class="lg:col-span-6">
-          <div data-gsap="hero-photo" class="overflow-hidden rounded-2xl aspect-[16/11] bg-slate-100">
-            <img 
-              src="/images/showcase/special-ed-teacher.webp" 
-              alt="Teacher smiling warmly beside two elementary students working together at a sunlit wooden classroom table"
-              class="w-full h-full object-cover"
-              loading="eager"
-              fetchpriority="high"
-              width="1200"
-              height="825"
-            />
-          </div>
-        </div>
-
       </div>
+
+      {/* Full-Container Wide Editorial Classroom Banner */}
+      <div data-gsap="hero-photo" class="w-full overflow-hidden rounded-xl bg-slate-100 aspect-[16/7] sm:aspect-[21/9]">
+        <img 
+          src="/images/showcase/special-ed-teacher.webp" 
+          alt="Teacher smiling warmly beside two elementary students working together at a sunlit wooden classroom table"
+          class="w-full h-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+          width="1400"
+          height="600"
+        />
+      </div>
+
     </div>
   </section>
 
   {/* =========================================================================
-      2. HUMAN STORY / PHILOSOPHY BAND — UNBOXED EDITORIAL SPLIT
+      2. SEE HOW WE HELP — INTERACTIVE 3-TAB SHOWCASE
   ========================================================================== */}
-  <section class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left">
+  <section id="see-how-we-help" class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left scroll-mt-20">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+
+      <div data-gsap-head class="max-w-3xl space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">See How We Help</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] lg:leading-[1.15] text-[#012150] font-bold">
+          Qualified Talent. Dependable Service. Lasting Partnerships.
+        </h2>
+        <p class="text-base text-[#475569] leading-relaxed max-w-[65ch]">
+          USAMONT connects people with meaningful careers and helps schools, healthcare facilities, and industrial workplaces build stronger teams. Through dependable staffing and lasting partnerships, we help people and organizations grow.
+        </p>
+      </div>
+
+      {/* Clean Sector Tab Buttons */}
+      <div role="tablist" aria-label="Industry Staffing Divisions" class="flex flex-wrap gap-3 border-b border-[#E2E8F0] pb-4">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab-target="education"
+          class="help-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-colors bg-[#012150] text-white cursor-pointer"
+        >
+          Education Staffing
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab-target="healthcare"
+          class="help-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-colors bg-[#FBFAF8] text-[#012150] border border-[#E2E8F0] hover:border-[#012150] cursor-pointer"
+        >
+          Healthcare Staffing
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab-target="industrial"
+          class="help-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-colors bg-[#FBFAF8] text-[#012150] border border-[#E2E8F0] hover:border-[#012150] cursor-pointer"
+        >
+          Light Industrial Staffing
+        </button>
+      </div>
+
+      {/* Tab Panel 1: Education Staffing (Distinct K–12 School Photo — Does Not Repeat Front-Page Hero Photo) */}
+      <div data-tab-panel="education" class="help-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-4 max-w-[60ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">K–12 Classrooms &amp; Student Services</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+            Education Staffing
+          </h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Partnering with school districts, charter networks, and educational co-ops to fill special education, general education, speech therapy, occupational therapy, school psychology, and instructional support roles with state-credentialed professionals.
+          </p>
+          <div class="pt-2">
+            <a href="/education-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
+              <span>Explore Education Staffing</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
+          <img
+            src="/images/education/slp-therapy.webp"
+            alt="Speech-language pathologist guiding an elementary student during a sunlit classroom session"
+            width="1000"
+            height="625"
+            decoding="async"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      {/* Tab Panel 2: Healthcare Staffing */}
+      <div data-tab-panel="healthcare" class="help-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-4 max-w-[60ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Hospitals, Clinics &amp; Specialty Care</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+            Healthcare Staffing
+          </h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Helping hospitals, clinics and specialized care facilities address workforce shortages with qualified nursing and allied health professionals, supported by comprehensive screening and responsive staffing coordination.
+          </p>
+          <div class="pt-2">
+            <a href="/healthcare-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
+              <span>Explore Healthcare Staffing</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
+          <img
+            src="/images/showcase/registered-nurse.webp"
+            alt="Registered nurse speaking warmly with a patient at hospital bedside"
+            width="1000"
+            height="625"
+            decoding="async"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      {/* Tab Panel 3: Light Industrial Staffing */}
+      <div data-tab-panel="industrial" class="help-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-4 max-w-[60ch]">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Manufacturing &amp; Supply Chain Operations</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+            Light Industrial Staffing
+          </h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Supporting manufacturing, warehousing and distribution operations with carefully screened personnel to enhance productivity, maintain operational continuity and meet evolving workforce demands.
+          </p>
+          <div class="pt-2">
+            <a href="/light-industrial-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
+              <span>Explore Light Industrial Staffing</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
+          <img
+            src="/images/showcase/warehouse-operations.webp"
+            alt="Warehouse team lead reviewing tablet inventory near a forklift teammate"
+            width="1000"
+            height="625"
+            decoding="async"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  {/* =========================================================================
+      3. OUR PURPOSE — UNBOXED EDITORIAL SPLIT
+  ========================================================================== */}
+  <section class="py-20 lg:py-28 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -183,26 +307,17 @@ const homeFaqSchema = {
 
         <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 max-w-[62ch]">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">
-            Why We Do This
+            Our Purpose
           </p>
           <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.15] text-[#012150] font-bold">
-            Good Staffing Feels Personal Because the Work Is Personal.
+            Beyond Recruitment. Building Lasting Partnerships.
           </h2>
           <p class="text-base text-[#475569] leading-relaxed">
-            Behind every open position is a principal trying to support students before Monday morning, a nurse manager keeping bedside care steady, or a floor lead looking for teammates everyone can count on.
+            Every placement has a purpose — supporting a student's education, improving a patient's care or keeping essential business operations running smoothly.
           </p>
           <p class="text-base text-[#475569] leading-relaxed">
-            We built USAMont to work the way good neighbors and colleagues do: listen first, verify credentials directly with state boards, explain schedules honestly, and stay available long after someone’s first day.
+            At USAMont, we recognize the responsibility that comes with connecting people and organizations. Through thoughtful recruitment, structured screening, transparent communication and ongoing support, we strive to create lasting value for employers and professionals alike.
           </p>
-
-          <blockquote class="pt-6 border-t border-[#E2E8F0]">
-            <p class="font-serif-accent italic text-xl sm:text-2xl text-[#012150] leading-snug">
-              “When someone walks into your school, clinic, or warehouse, they should feel prepared—and you should know we stood behind the introduction.”
-            </p>
-            <footer class="mt-3 text-xs font-semibold text-[#475569]">
-              USAMont Coordination Desk • Katy, Texas
-            </footer>
-          </blockquote>
         </div>
 
       </div>
@@ -210,74 +325,56 @@ const homeFaqSchema = {
   </section>
 
   {/* =========================================================================
-      3. THREE DIVISIONS — CLEAN EDITORIAL GRID (ZERO BULLETS, ZERO BOXES)
+      4. OUR TALENT NETWORK — CLEAN 2-COLUMN STRUCTURED ROLE DIRECTORY
   ========================================================================== */}
-  <section class="py-20 lg:py-28 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
+  <section class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
-      <div data-gsap-head class="max-w-3xl mb-14 space-y-3">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Who We Serve</p>
-        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] lg:leading-[1.15] text-[#012150] font-bold">
-          People-First Staffing Across Education, Healthcare, and Light Industrial
-        </h2>
-        <p class="text-base text-[#475569] leading-relaxed max-w-[62ch]">
-          Every community depends on dedicated classrooms, steady patient care, and reliable hands keeping operations moving.
-        </p>
+      <div data-gsap-head class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Our Talent Network</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#012150] font-bold">
+            The Right Professionals for Every Role
+          </h2>
+        </div>
+        <a href="/request-staff/" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#BC0605] hover:underline whitespace-nowrap">
+          <span>Request Talent Support</span>
+          <ArrowRight class="w-4 h-4 text-[#BC0605]" />
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
         
-        {/* Education Staffing */}
-        <article data-gsap="serve-card" class="flex flex-col justify-between space-y-5 group">
-          <div class="space-y-4">
-            <a href="/education-staffing/" class="block aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/education/slp-therapy.webp" 
-                alt="Speech-language pathologist smiling with a young student during a language session"
-                width="1000"
-                height="625"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                loading="lazy"
-              />
-            </a>
-            <h3 class="font-editorial text-2xl font-bold text-[#012150]">
-              Education Staffing
+        {/* Column 1: Healthcare Staffing */}
+        <article class="space-y-6">
+          <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100">
+            <img 
+              src="/images/showcase/registered-nurse.webp" 
+              alt="Registered nurse collaborating warmly with a patient"
+              width="1000"
+              height="625"
+              decoding="async"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="space-y-2 border-b border-[#E2E8F0] pb-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Healthcare Staffing</p>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+              Nurses and Allied Healthcare Professionals
             </h3>
-            <p class="text-sm text-[#475569] leading-relaxed line-clamp-2">
-              Special education teachers, speech and occupational therapists, school psychologists, BCBAs, and classroom aides who show up for students every day.
-            </p>
           </div>
-          <div>
-            <a href="/education-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
-              <span>Explore Education Staffing</span>
-              <ArrowRight class="w-4 h-4" />
-            </a>
-          </div>
-        </article>
 
-        {/* Healthcare Staffing */}
-        <article data-gsap="serve-card" class="flex flex-col justify-between space-y-5 group">
-          <div class="space-y-4">
-            <a href="/healthcare-staffing/" class="block aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/showcase/registered-nurse.webp" 
-                alt="Registered nurse speaking warmly with a patient at hospital bedside"
-                width="1000"
-                height="625"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                loading="lazy"
-              />
-            </a>
-            <h3 class="font-editorial text-2xl font-bold text-[#012150]">
-              Healthcare Staffing
-            </h3>
-            <p class="text-sm text-[#475569] leading-relaxed line-clamp-2">
-              Licensed Registered Nurses, Nurse Practitioners, LPNs, and allied health clinicians supporting hospitals, surgery centers, and outpatient clinics.
-            </p>
-          </div>
-          <div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#334155]">
+            {healthcareTalentRoles.map((role) => (
+              <li class="flex items-start gap-2.5">
+                <Check class="w-4 h-4 text-[#BC0605] shrink-0 mt-0.5" />
+                <span>{role}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-2">
             <a href="/healthcare-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
               <span>Explore Healthcare Staffing</span>
               <ArrowRight class="w-4 h-4" />
@@ -285,30 +382,45 @@ const homeFaqSchema = {
           </div>
         </article>
 
-        {/* Light Industrial Staffing */}
-        <article data-gsap="serve-card" class="flex flex-col justify-between space-y-5 group">
-          <div class="space-y-4">
-            <a href="/light-industrial-staffing/" class="block aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/showcase/warehouse-operations.webp" 
-                alt="Warehouse team lead reviewing tablet inventory with a forklift teammate in a sunlit aisle"
-                width="1000"
-                height="625"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                loading="lazy"
-              />
-            </a>
-            <h3 class="font-editorial text-2xl font-bold text-[#012150]">
-              Light Industrial Staffing
-            </h3>
-            <p class="text-sm text-[#475569] leading-relaxed line-clamp-2">
-              Dependable warehouse associates, forklift operators, assembly teammates, and shipping crew who keep shifts steady and floors safe.
-            </p>
+        {/* Column 2: Special And General Education Staffing */}
+        <article class="space-y-6">
+          <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100">
+            <img 
+              src="/images/education/paraprofessional-aide.webp" 
+              alt="Educator sitting side-by-side helping a student learn at a classroom desk"
+              width="1000"
+              height="625"
+              decoding="async"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
-          <div>
-            <a href="/light-industrial-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
-              <span>Explore Light Industrial Staffing</span>
+          <div class="space-y-2 border-b border-[#E2E8F0] pb-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Special And General Education Staffing</p>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#012150]">
+              K–12 Educators &amp; Learning Specialists
+            </h3>
+          </div>
+
+          <ul class="space-y-3 text-sm text-[#334155]">
+            {educationTalentRoles.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Check class="w-4 h-4 text-[#BC0605] shrink-0 mt-1" />
+                <div>
+                  <span class="font-semibold text-[#012150]">{item.title}</span>
+                  {item.detail && (
+                    <span class="block text-xs text-[#475569] mt-0.5 leading-relaxed">
+                      ({item.detail})
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-2">
+            <a href="/education-staffing/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
+              <span>Explore Education Staffing</span>
               <ArrowRight class="w-4 h-4" />
             </a>
           </div>
@@ -320,203 +432,9 @@ const homeFaqSchema = {
   </section>
 
   {/* =========================================================================
-      4. THE ROLES WE HELP FILL EVERY DAY — EDITORIAL PHOTO ROW
-  ========================================================================== */}
-  <section class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      
-      <div data-gsap-head class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Daily Focus</p>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#012150] font-bold">
-            The Roles We Help Fill Every Day
-          </h2>
-        </div>
-        <a href="/industries/" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#BC0605] hover:underline whitespace-nowrap">
-          <span>See All Specialties</span>
-          <ArrowRight class="w-4 h-4 text-[#BC0605]" />
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-        
-        {/* Role 1: Registered Nurse */}
-        <article data-gsap="solution-card" class="flex flex-col justify-between pb-6 border-b border-[#E2E8F0] group space-y-4">
-          <div class="space-y-4">
-            <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/showcase/registered-nurse.webp" 
-                alt="Registered nurse listening attentively to a patient"
-                width="1000"
-                height="750"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <p class="text-xs font-semibold text-[#BC0605]">Healthcare • Nursing</p>
-            <h3 class="text-xl font-bold text-[#012150]">Registered Nurses (RNs)</h3>
-            <p class="text-sm text-[#475569] leading-relaxed">
-              Steady bedside care across ICU, ER, Telemetry, and Med-Surg units with state-checked nursing licenses.
-            </p>
-          </div>
-          <a href="/healthcare-staffing/nursing-staffing/registered-nurse/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] inline-flex items-center gap-1.5 transition-colors">
-            <span>RN Staffing Details</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </article>
-
-        {/* Role 2: Special Education Teacher */}
-        <article data-gsap="solution-card" class="flex flex-col justify-between pb-6 border-b border-[#E2E8F0] group space-y-4">
-          <div class="space-y-4">
-            <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/education/paraprofessional-aide.webp" 
-                alt="Educator sitting side-by-side helping a student read and write at a classroom desk"
-                width="1000"
-                height="750"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <p class="text-xs font-semibold text-[#BC0605]">Education • Classrooms</p>
-            <h3 class="text-xl font-bold text-[#012150]">Special Education Teachers</h3>
-            <p class="text-sm text-[#475569] leading-relaxed">
-              Certified educators for resource rooms, inclusion classrooms, and individualized IEP student instruction.
-            </p>
-          </div>
-          <a href="/education-staffing/special-education-staffing/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] inline-flex items-center gap-1.5 transition-colors">
-            <span>Special Education Details</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </article>
-
-        {/* Role 3: School & Clinic Therapists */}
-        <article data-gsap="solution-card" class="flex flex-col justify-between pb-6 border-b border-[#E2E8F0] group space-y-4">
-          <div class="space-y-4">
-            <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/education/occupational-therapist.webp" 
-                alt="Occupational therapist sitting beside an elementary student guiding handwriting skills"
-                width="1000"
-                height="750"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <p class="text-xs font-semibold text-[#BC0605]">Schools &amp; Clinics • Therapy</p>
-            <h3 class="text-xl font-bold text-[#012150]">OT, PT &amp; Speech Therapists</h3>
-            <p class="text-sm text-[#475569] leading-relaxed">
-              Licensed clinicians helping children and adults build speech, mobility, and everyday independence.
-            </p>
-          </div>
-          <a href="/healthcare-staffing/allied-health-staffing/physical-therapist/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] inline-flex items-center gap-1.5 transition-colors">
-            <span>Therapy Roles</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </article>
-
-        {/* Role 4: Warehouse & Operations */}
-        <article data-gsap="solution-card" class="flex flex-col justify-between pb-6 border-b border-[#E2E8F0] group space-y-4">
-          <div class="space-y-4">
-            <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100">
-              <img 
-                src="/images/showcase/warehouse-operations.webp" 
-                alt="Warehouse team lead checking digital orders near a forklift teammate"
-                width="1000"
-                height="750"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <p class="text-xs font-semibold text-[#BC0605]">Light Industrial</p>
-            <h3 class="text-xl font-bold text-[#012150]">Warehouse &amp; Fulfillment</h3>
-            <p class="text-sm text-[#475569] leading-relaxed">
-              Safety-minded forklift operators, assembly teammates, pickers, and shipping leads ready for every shift.
-            </p>
-          </div>
-          <a href="/light-industrial-staffing/warehouse-staffing/" class="text-xs font-bold text-[#012150] group-hover:text-[#BC0605] inline-flex items-center gap-1.5 transition-colors">
-            <span>Warehouse Staffing Details</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  {/* =========================================================================
-      5. HOW WE WORK — NUMBERED EDITORIAL ROWS WITH 1PX HAIRLINES (NO BOXES)
+      5. FEATURED OPEN ROLES — FOR JOB SEEKERS
   ========================================================================== */}
   <section class="py-20 lg:py-28 bg-[#FBFAF8] border-b border-[#E2E8F0] text-left">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-
-        <div data-gsap-head class="lg:col-span-5 space-y-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">How We Work</p>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.15] text-[#012150] font-bold">
-            A Human Partnership, From First Call to Day One
-          </h2>
-          <p class="text-base text-[#475569] leading-relaxed max-w-[62ch]">
-            Good hiring doesn’t happen through automated guesswork. Here is how our team works alongside school principals, nurse managers, and plant directors.
-          </p>
-          <div class="pt-2">
-            <a href="/request-staff/" class="inline-flex items-center gap-2 text-sm font-bold text-[#BC0605] hover:underline">
-              <span>Start a Conversation</span>
-              <ArrowRight class="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-          
-          {/* Step 1 */}
-          <div data-gsap="how-step" class="py-8 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
-            <span class="font-serif-accent text-3xl font-bold text-[#BC0605] shrink-0 leading-none pt-1">01</span>
-            <div class="space-y-2">
-              <h3 class="text-xl font-bold text-[#012150]">We Start With a Real Conversation</h3>
-              <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[62ch]">
-                Tell us who you need, what your shift or school schedule looks like, and what makes someone a good fit for your team.
-              </p>
-            </div>
-          </div>
-
-          {/* Step 2 */}
-          <div data-gsap="how-step" class="py-8 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
-            <span class="font-serif-accent text-3xl font-bold text-[#BC0605] shrink-0 leading-none pt-1">02</span>
-            <div class="space-y-2">
-              <h3 class="text-xl font-bold text-[#012150]">Thoughtful Screening, Not Automated Guesswork</h3>
-              <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[62ch]">
-                We review credentials, experience, and availability carefully so you only meet people genuinely prepared for the environment.
-              </p>
-            </div>
-          </div>
-
-          {/* Step 3 */}
-          <div data-gsap="how-step" class="py-8 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8">
-            <span class="font-serif-accent text-3xl font-bold text-[#BC0605] shrink-0 leading-none pt-1">03</span>
-            <div class="space-y-2">
-              <h3 class="text-xl font-bold text-[#012150]">Ongoing Check-Ins After Day One</h3>
-              <p class="text-sm sm:text-base text-[#475569] leading-relaxed max-w-[62ch]">
-                Once someone steps into your classroom, clinic, or facility, our Katy, Texas team stays accessible and responsive.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  {/* =========================================================================
-      6. FEATURED OPEN ROLES — CLEAN OPEN LISTING
-  ========================================================================== */}
-  <section class="py-20 lg:py-28 bg-white border-b border-[#E2E8F0] text-left">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
       <div data-gsap-head class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -570,63 +488,7 @@ const homeFaqSchema = {
   </section>
 
   {/* =========================================================================
-      7. COMMON QUESTIONS — PLAIN-ENGLISH 2-COLUMN HAIRLINE LIST
-  ========================================================================== */}
-  <section class="py-20 lg:py-28 bg-[#FBFAF8] text-left">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      
-      <div data-gsap-head class="max-w-2xl mb-12 space-y-2">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#BC0605]">Common Questions</p>
-        <h2 class="font-editorial text-3xl sm:text-4xl text-[#012150] font-bold">
-          Straight Answers Before We Talk
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-0 border-t border-[#E2E8F0]">
-        
-        <div class="py-7 border-b border-[#E2E8F0] space-y-2">
-          <h3 class="text-lg font-bold text-[#012150]">
-            Which workplaces does USAMont support?
-          </h3>
-          <p class="text-sm text-[#475569] leading-relaxed">
-            We partner with K–12 public and charter schools (special educators, therapists, psychologists, paraprofessionals), healthcare settings (RNs, NPs, LPNs, and allied clinicians), and light industrial floors (warehouse, assembly, and fulfillment teams).
-          </p>
-        </div>
-
-        <div class="py-7 border-b border-[#E2E8F0] space-y-2">
-          <h3 class="text-lg font-bold text-[#012150]">
-            What hiring arrangements can we use?
-          </h3>
-          <p class="text-sm text-[#475569] leading-relaxed">
-            USAMont coordinates Contract Staffing, Full-Time Placement, and Per Diem or Temporary Staffing tailored to your school calendar, clinical unit, or shift schedule.
-          </p>
-        </div>
-
-        <div class="py-7 border-b border-[#E2E8F0] space-y-2">
-          <h3 class="text-lg font-bold text-[#012150]">
-            How do you check licenses and backgrounds?
-          </h3>
-          <p class="text-sm text-[#475569] leading-relaxed">
-            Every license is checked directly through state nursing boards, departments of education, or licensing registries, alongside background screening carried out according to your facility’s requirements and applicable law.
-          </p>
-        </div>
-
-        <div class="py-7 border-b border-[#E2E8F0] space-y-2">
-          <h3 class="text-lg font-bold text-[#012150]">
-            What happens after a candidate starts?
-          </h3>
-          <p class="text-sm text-[#475569] leading-relaxed">
-            We stay involved. USAMont coordinates onboarding paperwork and payroll administration while our Katy, Texas coordinators check in regularly with both your supervisor and the person on site.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  {/* =========================================================================
-      8. DIRECT HUMAN CONTACT BAND — MIDNIGHT NAVY CLOSING + 3-FIELD FORM
+      6. DIRECT HUMAN CONTACT BAND — EMAIL-ONLY + 3-FIELD FORM
   ========================================================================== */}
   <section class="py-20 lg:py-28 bg-[#012150] text-white text-left">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -639,7 +501,7 @@ const homeFaqSchema = {
               Start a Conversation
             </p>
             <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white leading-tight">
-              Reach Out to Our Katy, Texas Team Directly
+              Reach out to our Team Directly
             </h2>
             <p class="text-sm sm:text-base text-white/85 leading-relaxed font-normal max-w-[54ch]">
               Whether your organization needs dependable staff soon or you are an educator, clinician, or operator looking for your next role, we would be glad to hear from you.
@@ -689,6 +551,30 @@ const homeFaqSchema = {
       </div>
     </div>
   </section>
+
+  {/* Lightweight Tab Controller for "See How We Help" */}
+  <script is:inline>
+    const tabBtns = document.querySelectorAll('.help-tab-btn');
+    const tabPanels = document.querySelectorAll('.help-tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-target');
+        tabBtns.forEach((b) => {
+          const active = b.getAttribute('data-tab-target') === target;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            b.className = 'help-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-colors bg-[#012150] text-white cursor-pointer';
+          } else {
+            b.className = 'help-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold transition-colors bg-[#FBFAF8] text-[#012150] border border-[#E2E8F0] hover:border-[#012150] cursor-pointer';
+          }
+        });
+        tabPanels.forEach((panel) => {
+          const match = panel.getAttribute('data-tab-panel') === target;
+          panel.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
 
   {/* GSAP Client Animations Controller */}
   <script src="../scripts/gsap-init.ts"></script>

@@ -47,7 +47,7 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="flex items-center justify-between gap-2 lg:gap-4 xl:gap-8">
           
-          {/* Brand Logo — Fixed, Never Shrinks */}
+          {/* Brand Logo — Enlarged for Crisp Tagline Visibility */}
           <a 
             href="/" 
             className="shrink-0 flex items-center focus:outline-none focus:ring-2 focus:ring-[#012150]/20 rounded-lg group py-0.5"
@@ -56,9 +56,9 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
             <img 
               src="/images/usamont-logo.png?v=3" 
               alt="USAMont Talent & Workforce Solutions" 
-              className="h-10 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01]" 
-              width="155"
-              height="56"
+              className="h-12 sm:h-14 lg:h-[60px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.01]" 
+              width="190"
+              height="68"
               loading="eager"
             />
           </a>
@@ -238,18 +238,6 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
               Careers
             </a>
 
-            {/* Resources */}
-            <a 
-              href="/resources/" 
-              className={`px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-semibold tracking-tight whitespace-nowrap transition-colors ${
-                isCurrent('/resources') 
-                  ? 'text-[#012150] bg-[#F0F4FA] font-bold' 
-                  : 'text-[#0F172A] hover:text-[#BC0605] hover:bg-slate-50'
-              }`}
-            >
-              Resources
-            </a>
-
             {/* Contact */}
             <a 
               href="/contact/" 
@@ -406,16 +394,6 @@ export default function HeaderNav({ currentPath }: HeaderNavProps) {
                 <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded bg-[#BC0605] text-white">
                   Active
                 </span>
-              </a>
-
-              <a 
-                href="/resources/" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-2.5 px-3 rounded-xl text-sm font-bold ${
-                  currentPath.includes('resources') ? 'text-[#BC0605] bg-[#FDF2F2]' : 'text-[#0F172A] hover:bg-slate-100'
-                }`}
-              >
-                Resources
               </a>
 
               <a 

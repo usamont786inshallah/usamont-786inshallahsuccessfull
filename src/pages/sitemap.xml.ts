@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { fetchPublishedJobs } from '@/lib/supabase';
-import { ARTICLES } from '@/lib/articles';
 import { NURSING_ROLES, ALLIED_HEALTH_ROLES, LIGHT_INDUSTRIAL_SECTORS, EDUCATION_SPECIALTIES } from '@/data/roles';
 
 export const GET: APIRoute = async () => {
@@ -25,7 +24,6 @@ export const GET: APIRoute = async () => {
     { url: '/jobs/', priority: '0.9', changefreq: 'daily' },
     { url: '/how-it-works/', priority: '0.8', changefreq: 'monthly' },
     { url: '/about/', priority: '0.8', changefreq: 'monthly' },
-    { url: '/resources/', priority: '0.8', changefreq: 'weekly' },
     { url: '/contact/', priority: '0.7', changefreq: 'monthly' },
     
     // Specialized Education Pillars
@@ -75,22 +73,13 @@ export const GET: APIRoute = async () => {
     lastmod: j.created_at ? j.created_at.split('T')[0] : today
   }));
 
-  // Dynamic published authoritative articles
-  const articleRoutes = ARTICLES.map(a => ({
-    url: `/resources/${a.slug}/`,
-    priority: '0.75',
-    changefreq: 'monthly',
-    lastmod: a.publishedAt || today
-  }));
-
   const allRoutes = [
     ...coreStaticRoutes,
     ...nursingRoutes,
     ...alliedRoutes,
     ...industrialRoutes,
     ...educationSpecialtyRoutes,
-    ...jobRoutes,
-    ...articleRoutes
+    ...jobRoutes
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
